@@ -25,7 +25,7 @@ $lf_sub    = $lf_sub ?? 'Leave your number and our counsellor will call you back
     <div class="contact-form-group">
       <label for="<?= $lf_id ?>Phone">Mobile number *</label>
       <input type="tel" id="<?= $lf_id ?>Phone" name="phone" required inputmode="tel" autocomplete="tel"
-             maxlength="20" minlength="8" placeholder="e.g. +91 98765 43210" />
+             placeholder="e.g. 98765 43210" />
     </div>
     <button type="submit" class="lead-submit"><span>Call Me Back</span><i class="fa-solid fa-phone-volume"></i></button>
     <p class="lead-note" role="status"></p>
@@ -35,19 +35,6 @@ $lf_sub    = $lf_sub ?? 'Leave your number and our counsellor will call you back
 <?php if (empty($GLOBALS['ck_lead_js_done'])): $GLOBALS['ck_lead_js_done'] = true; ?>
 <script>
   document.addEventListener('DOMContentLoaded', () => {
-    const phoneError = (v) => {
-      v = (v || '').trim();
-      if (!v) return 'Please enter your mobile number.';
-      const digits = v.replace(/\D/g, '');
-      if (!/^\+?[0-9\s()\-]{8,20}$/.test(v) || digits.length < 8 || digits.length > 15)
-        return 'Enter a valid phone number (8-15 digits).';
-      if (/^(\d)\1+$/.test(digits)) return 'That does not look like a real phone number.';
-      const nat = digits.replace(/^(0091|91|0)/, '');
-      const foreign = v.startsWith('+') && !digits.startsWith('91');
-      if (!foreign && nat.length === 10 && !/^[6-9]/.test(nat))
-        return 'Indian mobile numbers start with 6, 7, 8 or 9.';
-      return '';
-    };
     document.querySelectorAll('form[data-lead-form]').forEach((form) => {
       const note = form.querySelector('.lead-note');
       const btn = form.querySelector('.lead-submit');
@@ -55,10 +42,8 @@ $lf_sub    = $lf_sub ?? 'Leave your number and our counsellor will call you back
       const show = (msg, cls) => { note.textContent = msg; note.className = 'lead-note show ' + cls; };
       form.addEventListener('submit', (e) => {
         e.preventDefault();
-        const name = form.elements['name'].value.trim();
-        const err = phoneError(form.elements['phone'].value);
-        if (name.length < 2) { show('Please enter your name.', 'error'); form.elements['name'].focus(); return; }
-        if (err) { show(err, 'error'); form.elements['phone'].focus(); return; }
+        const err = CKV.formError(form);
+        if (err) { show(err, 'error'); (CKV.badEl || form.elements['phone']).focus(); return; }
         btn.disabled = true; label.textContent = 'Sending...';
         fetch('/submit', { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form) })
           .then((r) => r.json())

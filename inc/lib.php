@@ -179,22 +179,26 @@ function ck_check_phone(string $raw): array
     $plus   = str_starts_with(ltrim($raw), '+');
     $digits = preg_replace('/\D/', '', $raw);
 
-    if (strlen($digits) < 8 || strlen($digits) > 15) {
-        return [false, $clean, 'Enter a valid phone number (8–15 digits).'];
-    }
-    // reject obvious junk: all-identical digits, or a well-known fake sequence
-    $last10 = substr($digits, -10);
-    $fakes  = ['1234567890', '0123456789', '9876543210', '0987654321'];
-    if (preg_match('/^(\d)\1{6,}$/', $digits) || in_array($last10, $fakes, true)) {
-        return [false, $clean, 'That does not look like a real phone number.'];
-    }
-
-    // Indian number check when no explicit foreign country code
-    $nat = preg_replace('/^(0091|91|0)/', '', $digits);
-    if (!$plus || str_starts_with($digits, '91')) {
-        if (strlen($nat) === 10 && !preg_match('/^[6-9]/', $nat)) {
-            return [false, $clean, 'Indian mobile numbers start with 6, 7, 8 or 9.'];
+    $intl = $plus && !str_starts_with($digits, '91');   // a foreign number such as +1 415 555 0132
+    if ($intl) {
+        if (strlen($digits) < 10 || strlen($digits) > 15) {
+            return [false, $clean, 'Enter a valid number with country code (10 to 15 digits).'];
         }
+        return [true, $clean ?: $digits, ''];
+    }
+    // Indian mobile: 10 digits, optionally written with a leading 0, 91 or +91
+    $n = strlen($digits);
+    if ($n === 10)                                     $nat = $digits;
+    elseif ($n === 11 && $digits[0] === '0')           $nat = substr($digits, 1);
+    elseif ($n === 12 && str_starts_with($digits, '91')) $nat = substr($digits, 2);
+    else {
+        return [false, $clean, $n < 10 ? 'A mobile number has 10 digits. Please check it.' : 'A mobile number has 10 digits. You have entered too many.'];
+    }
+    if (!preg_match('/^[6-9]/', $nat)) {
+        return [false, $clean, 'Indian mobile numbers start with 6, 7, 8 or 9.'];
+    }
+    if (preg_match('/^(\d){9}$/', $nat) || in_array($nat, ['6789012345', '7890123456', '9876543210', '8765432109', '9123456789'], true)) {
+        return [false, $clean, 'That does not look like a real mobile number.'];
     }
     return [true, $clean ?: $digits, ''];
 }

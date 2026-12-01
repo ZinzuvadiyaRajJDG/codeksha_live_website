@@ -59,8 +59,9 @@
       e.preventDefault();
       note.className = 'fnote';
       note.textContent = '';
-      if (!phone.checkValidity()) {
-        note.textContent = 'Please enter a valid Indian phone number.';
+      var pErr = window.CKV ? CKV.phone(phone.value) : (phone.checkValidity() ? '' : 'Please enter a valid phone number.');
+      if (pErr) {
+        note.textContent = pErr;
         note.classList.add('err');
         phone.focus();
         return;

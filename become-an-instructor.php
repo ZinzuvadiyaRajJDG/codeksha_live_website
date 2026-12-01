@@ -189,20 +189,6 @@
           }));
         }
 
-        const ckPhoneError = (v) => {
-          v = (v || '').trim();
-          if (!v) return 'Please enter your phone number.';
-          const digits = v.replace(/\D/g, '');
-          if (!/^\+?[0-9\s()\-]{8,20}$/.test(v) || digits.length < 8 || digits.length > 15)
-            return 'Enter a valid phone number (8-15 digits).';
-          if (/^(\d)\1+$/.test(digits)) return 'That does not look like a real phone number.';
-          const nat = digits.replace(/^(0091|91|0)/, '');
-          const foreign = v.trim().startsWith('+') && !digits.startsWith('91');
-          if (!foreign && nat.length === 10 && !/^[6-9]/.test(nat))
-            return 'Indian mobile numbers start with 6, 7, 8 or 9.';
-          return '';
-        };
-
         const instructorForm = document.getElementById('instructorForm');
         const instructorFormNote = document.getElementById('instructorFormNote');
         const instPhone = document.getElementById('instPhone');
@@ -212,12 +198,12 @@
         if (instructorForm && instructorFormNote) {
           instructorForm.addEventListener('submit', async (e) => {
             e.preventDefault();
-            const pErr = ckPhoneError(instPhone && instPhone.value);
+            const pErr = CKV.formError(instructorForm);
             if (pErr) {
               instructorFormNote.textContent = pErr;
               instructorFormNote.style.color = '#dc2626';
               instructorFormNote.classList.add('show');
-              if (instPhone) instPhone.focus();
+              (CKV.badEl || instPhone).focus();
               return;
             }
             const btn = instructorForm.querySelector('button[type=submit]');

@@ -15,6 +15,8 @@
     <link rel="stylesheet" href="/style.css?v=<?= $ck_v('style.css') ?>" />
     <link rel="stylesheet" href="/assets/theme.css?v=<?= $ck_v('assets/theme.css') ?>" />
 
+    <script src="/assets/form-validate.js?v=<?= $ck_v('assets/form-validate.js') ?>"></script>
+
     <!-- Microsoft Clarity -->
     <script type="text/javascript">
       (function(c,l,a,r,i,t,y){

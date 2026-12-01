@@ -621,7 +621,7 @@ $highlights = [
         <?php $ck_form_type = 'enquiry'; require __DIR__ . '/form-fields.php'; ?>
         <h3>Request a call back</h3>
         <label>Your name *<input type="text" name="name" required maxlength="100" autocomplete="name" placeholder="Your name"></label>
-        <label>Mobile number *<input type="tel" name="phone" required inputmode="tel" autocomplete="tel" maxlength="20" minlength="8" placeholder="e.g. +91 98765 43210"></label>
+        <label>Mobile number *<input type="tel" name="phone" required inputmode="tel" autocomplete="tel" placeholder="e.g. 98765 43210"></label>
         <label>Course you are interested in<select name="course">
           <option>Full Stack Web Development</option><option>Frontend Development</option><option>Backend Development</option><option>Digital Marketing &amp; SEO</option>
           <option>WordPress Development</option><option>AI &amp; Automation</option><option>UI/UX Design</option><option>Graphic Design</option><option>Not sure yet - help me choose</option>
@@ -638,17 +638,11 @@ $highlights = [
   var form=document.getElementById('consultForm'); if(!form) return;
   var note=document.getElementById('consultNote'), btn=document.getElementById('consultBtn'), label=btn.querySelector('span');
   var town=<?= json_encode($T) ?>;
-  function phoneError(v){v=(v||'').trim();if(!v)return 'Please enter your mobile number.';var d=v.replace(/\D/g,'');
-    if(!/^\+?[0-9\s()\-]{8,20}$/.test(v)||d.length<8||d.length>15)return 'Enter a valid phone number (8-15 digits).';
-    if(/^(\d)\1+$/.test(d))return 'That does not look like a real phone number.';
-    var nat=d.replace(/^(0091|91|0)/,''),foreign=v.charAt(0)==='+'&&d.indexOf('91')!==0;
-    if(!foreign&&nat.length===10&&!/^[6-9]/.test(nat))return 'Indian mobile numbers start with 6, 7, 8 or 9.';return '';}
   function show(m,c){note.textContent=m;note.className='fnote '+c;}
   form.addEventListener('submit',function(e){
     e.preventDefault();
-    var name=form.elements['name'].value.trim(), err=phoneError(form.elements['phone'].value);
-    if(name.length<2){show('Please enter your name.','err');form.elements['name'].focus();return;}
-    if(err){show(err,'err');form.elements['phone'].focus();return;}
+    var err=CKV.formError(form);
+    if(err){show(err,'err');(CKV.badEl||form.elements['phone']).focus();return;}
     btn.disabled=true; label.textContent='Sending...';
     var fd=new FormData(form); fd.set('course', fd.get('course')+' (student from '+town+')');
     fetch('/submit',{method:'POST',headers:{'Accept':'application/json'},body:fd})

@@ -77,13 +77,13 @@ if ($type === 'enquiry') {
 if (!$phoneOk) { $errors[] = 'phone'; $fieldErrors[] = $phoneErr; }
 
 // Walk-in form: the name must be letters (any language) with spaces, dots, apostrophes or hyphens, so "123" is rejected.
-if ($type === 'walkin' && !preg_match('/^[\p{L}\p{M}]+(?:[\s.\'\x{2019}-]+[\p{L}\p{M}]+)*\.?$/u', $name)) {
+if ($name !== '' && !preg_match('/^[\p{L}\p{M}]+(?:[\s.\'\x{2019}-]+[\p{L}\p{M}]+)*\.?$/u', $name)) {
     $errors[] = 'name';
     $fieldErrors[] = 'Please enter your name using letters only.';
 }
 
 // Walk-in form: reject an email whose ending is a common typo (.con, .cmo ...) or is not letters only.
-if ($type === 'walkin' && $email !== '' && !in_array('email', $errors, true)) {
+if ($email !== '' && !in_array('email', $errors, true)) {
     $tld = strtolower(substr(strrchr($email, '.') ?: '', 1));
     if (!preg_match('/^[a-z]{2,24}$/', $tld) || in_array($tld, ['con', 'cmo', 'ocm', 'vom', 'xom', 'coom', 'comm', 'cim', 'clm', 'cpm', 'comn', 'cok', 'nett', 'ney', 'ogr', 'orgg'], true)) {
         $errors[] = 'email';
