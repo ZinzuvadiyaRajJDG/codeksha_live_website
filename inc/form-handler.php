@@ -82,6 +82,15 @@ if ($type === 'walkin' && !preg_match('/^[\p{L}\p{M}]+(?:[\s.\'\x{2019}-]+[\p{L}
     $fieldErrors[] = 'Please enter your name using letters only.';
 }
 
+// Walk-in form: reject an email whose ending is a common typo (.con, .cmo ...) or is not letters only.
+if ($type === 'walkin' && $email !== '' && !in_array('email', $errors, true)) {
+    $tld = strtolower(substr(strrchr($email, '.') ?: '', 1));
+    if (!preg_match('/^[a-z]{2,24}$/', $tld) || in_array($tld, ['con', 'cmo', 'ocm', 'vom', 'xom', 'coom', 'comm', 'cim', 'clm', 'cpm', 'comn', 'cok', 'nett', 'ney', 'ogr', 'orgg'], true)) {
+        $errors[] = 'email';
+        $fieldErrors[] = 'Please check your email address, the ending looks wrong.';
+    }
+}
+
 $field2 = null;
 $extra  = null;   // JSON blob for the walk-in form's extra answers
 if ($type === 'walkin') {

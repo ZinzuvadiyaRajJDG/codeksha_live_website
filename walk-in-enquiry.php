@@ -137,6 +137,9 @@ $opts = static function (string $name, array $items, string $type = 'radio') use
       .wk-err.show { display: flex; gap: 8px; align-items: center; animation: wkShake .4s; }
       .wk-err i { font-size: 14px; }
       @keyframes wkShake { 0%, 100% { transform: none; } 20% { transform: translateX(-7px); } 40% { transform: translateX(7px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
+      .wk-fix { margin-left: 8px; padding: 6px 14px; border: 2px solid var(--ink); border-radius: var(--r-pill); background: var(--blue); color: var(--paper); font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+      .wk-fix:hover { background: var(--blue-deep); }
+      .wk-err.show { flex-wrap: wrap; }
       .wk-note { margin-top: 14px; font-size: 15px; font-weight: 700; color: #d92d20; display: none; }
       .wk-note.show { display: block; }
 
@@ -163,10 +166,22 @@ $opts = static function (string $name, array $items, string $type = 'radio') use
       .wk-done { text-align: center; align-items: center; }
       .wk-tick { width: 92px; height: 92px; border-radius: 50%; background: var(--blue); color: var(--paper); display: inline-flex; align-items: center; justify-content: center; font-size: 42px; margin: 0 auto 18px; box-shadow: 0 0 0 10px var(--blue-tint); animation: wkPop .6s cubic-bezier(.2, 1.6, .4, 1); }
       @keyframes wkPop { from { transform: scale(.2); opacity: 0; } to { transform: none; opacity: 1; } }
-      .wk-done h2 { font-size: clamp(2rem, 8vw, 3.2rem); }
+      .wk-done h2 { font-size: clamp(1.7rem, 6.2vw, 2.6rem); line-height: 1.12; max-width: 16ch; margin-left: auto; margin-right: auto; }
+      .wk-done .wk-done-sub { font-size: 1rem; max-width: 34ch; margin: 12px auto 0; }
       .wk-done p { color: var(--ink-soft); font-size: 1.12rem; line-height: 1.5; margin: 10px auto 0; max-width: 32ch; }
       .wk-done .wk-chips { justify-content: center; }
       .wk-done .wk-batches { text-align: left; width: 100%; max-width: 440px; }
+      .wk-review { margin-top: 26px; width: 100%; max-width: 640px; display: grid; grid-template-columns: 1fr auto; gap: 22px; align-items: center; text-align: left; padding: 22px; background: var(--paper); border: 2px solid var(--ink); border-radius: var(--r-lg); box-shadow: 8px 8px 0 var(--blue); }
+      .wk-review-tag { display: inline-flex; align-items: center; gap: 6px; font-family: var(--f-mono) !important; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--blue); }
+      .wk-review-tag i { color: #f5b301; }
+      .wk-review h3 { font-family: var(--f-display) !important; font-size: clamp(1.4rem, 5vw, 1.9rem); font-weight: 800; letter-spacing: -.025em; line-height: 1.1; margin: 8px 0 8px; }
+      .wk-review h3 em { font-style: normal; background: var(--blue); color: var(--paper); padding: 0 .14em .03em; border-radius: .18em; box-shadow: 0 .06em 0 var(--ink); }
+      .wk-done .wk-review p { margin: 0 0 16px; font-size: 1rem; max-width: none; text-align: left; }
+      .wk-review .wk-btn { min-height: 50px; padding: 0 22px; font-size: 1rem; text-decoration: none; }
+      .wk-review-qr { display: block; text-align: center; text-decoration: none; color: var(--ink); }
+      .wk-review-qr img { width: 190px; height: 190px; border: 2px solid var(--ink); border-radius: var(--r-md); background: #fff; padding: 6px; }
+      .wk-review-qr span { display: block; margin-top: 8px; font-family: var(--f-mono) !important; font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+      @media (max-width: 560px) { .wk-review { grid-template-columns: 1fr; padding: 18px; justify-items: center; text-align: center; } .wk-review-txt { order: 1; } .wk-review-qr { order: 2; } .wk-done .wk-review p { text-align: center; } .wk-review-qr img { width: 210px; height: 210px; } }
       .wk-confetti { position: fixed; inset: 0; pointer-events: none; z-index: 50; overflow: hidden; }
       .wk-confetti span { position: absolute; top: -20px; width: 10px; height: 16px; border-radius: 2px; opacity: .95; animation: wkFall linear forwards; }
       @keyframes wkFall { to { transform: translate3d(var(--dx), 112vh, 0) rotate(var(--rot)); opacity: 1; } }
@@ -268,6 +283,7 @@ $opts = static function (string $name, array $items, string $type = 'radio') use
           <div class="wk-body-q">
             <div class="wk-opts" role="radiogroup" aria-label="What describes you best"><?php $opts('status', $statuses); ?></div>
             <div class="wk-err" role="alert"></div>
+            <div class="wk-act"><button type="button" class="wk-btn pri" data-ok>OK <i class="fa-solid fa-check"></i></button><span class="wk-hintkey">press <kbd>Enter</kbd></span></div>
           </div>
         </section>
 
@@ -310,6 +326,7 @@ $opts = static function (string $name, array $items, string $type = 'radio') use
             </div>
             <div class="wk-pick" id="wkPick" role="status" aria-live="polite"></div>
             <div class="wk-err" role="alert"></div>
+            <div class="wk-act"><button type="button" class="wk-btn pri" data-ok>OK <i class="fa-solid fa-check"></i></button><span class="wk-hintkey">press <kbd>Enter</kbd></span></div>
           </div>
         </section>
 
@@ -319,7 +336,7 @@ $opts = static function (string $name, array $items, string $type = 'radio') use
           <p class="wk-sub">Optional, but it helps us advise you better.</p>
           <div class="wk-body-q">
             <div class="wk-opts" role="radiogroup" aria-label="Your goal"><?php $opts('goal', $goals); ?></div>
-            <div class="wk-act"><button type="button" class="wk-skip" data-skip>Skip</button></div>
+            <div class="wk-act"><button type="button" class="wk-btn pri" data-ok>OK <i class="fa-solid fa-check"></i></button><span class="wk-hintkey">press <kbd>Enter</kbd></span><button type="button" class="wk-skip" data-skip>Skip</button></div>
           </div>
         </section>
 
@@ -329,7 +346,7 @@ $opts = static function (string $name, array $items, string $type = 'radio') use
           <p class="wk-sub">No pressure, just a rough idea.</p>
           <div class="wk-body-q">
             <div class="wk-opts" role="radiogroup" aria-label="When you want to start"><?php $opts('start', $starts); ?></div>
-            <div class="wk-act"><button type="button" class="wk-skip" data-skip>Skip</button></div>
+            <div class="wk-act"><button type="button" class="wk-btn pri" data-ok>OK <i class="fa-solid fa-check"></i></button><span class="wk-hintkey">press <kbd>Enter</kbd></span><button type="button" class="wk-skip" data-skip>Skip</button></div>
           </div>
         </section>
 
@@ -339,7 +356,7 @@ $opts = static function (string $name, array $items, string $type = 'radio') use
           <p class="wk-sub">Just curious!</p>
           <div class="wk-body-q">
             <div class="wk-opts" role="radiogroup" aria-label="How you heard about us"><?php $opts('source', $sources); ?></div>
-            <div class="wk-act"><button type="button" class="wk-skip" data-skip>Skip</button></div>
+            <div class="wk-act"><button type="button" class="wk-btn pri" data-ok>OK <i class="fa-solid fa-check"></i></button><span class="wk-hintkey">press <kbd>Enter</kbd></span><button type="button" class="wk-skip" data-skip>Skip</button></div>
           </div>
         </section>
 
@@ -371,11 +388,22 @@ $opts = static function (string $name, array $items, string $type = 'radio') use
         <section class="wk-q wk-done" data-q="done" data-type="done" role="status" aria-live="polite">
           <div class="wk-tick"><i class="fa-solid fa-check"></i></div>
           <h2 id="wkDoneTitle">Thank you!</h2>
-          <p>Your details are saved. Please take a seat. Our counsellor will be with you shortly.</p>
+          <p class="wk-done-sub">Your details are saved. Please take a seat. Our counsellor will be with you shortly.</p>
           <div class="wk-chips" id="wkRecap"></div>
+          <div class="wk-review">
+            <div class="wk-review-txt">
+              <span class="wk-review-tag"><i class="fa-solid fa-star"></i> Bonus offer</span>
+              <h3>Add a Google review and get <em>another 5% off</em></h3>
+              <p>Scan the QR code with your phone camera, or tap the button to write your review.</p>
+              <a class="wk-btn pri" href="https://g.page/r/CTg4Ouxkm-A5EAI/review" target="_blank" rel="noopener">Write a review <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            </div>
+            <a class="wk-review-qr" href="https://g.page/r/CTg4Ouxkm-A5EAI/review" target="_blank" rel="noopener" aria-label="Scan to add a Google review">
+              <img src="/assets/loc/img/google-review-qr.png" alt="QR code to add a Google review for Codeksha" width="220" height="220" loading="lazy">
+              <span>Scan to review</span>
+            </a>
+          </div>
           <div class="wk-batches"><b>Batch timings &middot; Monday to Friday</b><span><i>Morning</i> 7&ndash;9 AM &middot; 8&ndash;10 AM &middot; 9&ndash;11 AM</span><span><i>Evening</i> 6&ndash;8 PM &middot; 7&ndash;9 PM &middot; 8&ndash;10 PM</span></div>
-          <div class="wk-act" style="justify-content:center"><button type="button" class="wk-btn sec" id="wkAgain">Next student <i class="fa-solid fa-rotate-right"></i></button></div>
-          <p class="wk-foot">Codeksha &middot; A-1110, RK Iconic, Near Sheetal Park, 150 Feet Ring Rd, Rajkot<br><a href="tel:+916355559016">+91 63555 59016</a> &middot; <a href="mailto:info@codeksha.com">info@codeksha.com</a></p>
+                    <p class="wk-foot">Codeksha &middot; A-1110, RK Iconic, Near Sheetal Park, 150 Feet Ring Rd, Rajkot<br><a href="tel:+916355559016">+91 63555 59016</a> &middot; <a href="mailto:info@codeksha.com">info@codeksha.com</a></p>
         </section>
       </form>
     </main>
@@ -391,15 +419,58 @@ $opts = static function (string $name, array $items, string $type = 'radio') use
         var cur = 0, busy = false, interestGroup = <?= json_encode($interestGroup) ?>;
 
         // ---------- validators ----------
+        // Mobile number: digits only. Accepts 10 digits, or 0 + 10 digits, or 91 + 10 digits. Returns the 10-digit number in phoneNat.
+        var phoneNat = '';
         function phoneError(v) {
+          phoneNat = '';
+          var d = (v || '').replace(/\D/g, ''), n = d.length, nat, prefixed = false;
+          if (!n) return 'Please enter your mobile number.';
+          if (n < 10) return 'A mobile number has 10 digits. You have entered ' + n + ', so ' + (10 - n) + ' more to go.';
+          if (n === 10) nat = d;
+          else if (n === 11 && d.charAt(0) === '0') { nat = d.slice(1); prefixed = true; }
+          else if (n === 12 && d.slice(0, 2) === '91') { nat = d.slice(2); prefixed = true; }
+          else if (n === 11) return 'You have entered 11 digits, but a mobile number has 10. Please remove the extra digit.';
+          else return 'You have entered ' + n + ' digits, but a mobile number has 10. Please check it.';
+          if (!/^[6-9]/.test(nat)) return prefixed ? (n === 12 ? 'Your number has 12 digits, so it looks like it starts with the country code 91. The 10-digit number after it must start with 6, 7, 8 or 9.' : 'Your number has 11 digits and starts with 0. The 10 digits after the 0 must start with 6, 7, 8 or 9.') : 'Indian mobile numbers start with 6, 7, 8 or 9.';
+          if (/^(\d)\1{9}$/.test(nat) || ['6789012345', '7890123456', '9876543210', '8765432109', '9123456789'].indexOf(nat) >= 0) return 'That does not look like a real mobile number. Please check it.';
+          phoneNat = nat;
+          return '';
+        }
+
+        // Email: proper syntax, a real-looking ending (.com, .in, .org ...), and "did you mean" help for common typos.
+        var TLDS = {};
+        ('com net org edu gov mil int info biz name pro mobi asia travel jobs aero coop museum xyz online site store tech app dev ai shop blog cloud digital email agency academy school college institute education training solutions services company consulting design studio media news live life world today global zone space website link click top club vip work works fun group team network systems software tools expert guru ninja rocks social city center page one ltd inc llc ' +
+          'ac ad ae af ag ai al am ao aq ar as at au aw ax az ba bb bd be bf bg bh bi bj bm bn bo br bs bt bw by bz ca cc cd cf cg ch ci ck cl cm cn co cr cu cv cw cx cy cz de dj dk dm do dz ec ee eg er es et eu fi fj fk fm fo fr ga gd ge gf gg gh gi gl gm gn gp gq gr gs gt gu gw gy hk hm hn hr ht hu id ie il im in io iq ir is it je jm jo jp ke kg kh ki km kn kp kr kw ky kz la lb lc li lk lr ls lt lu lv ly ma mc md me mg mh mk ml mm mn mo mp mq mr ms mt mu mv mw mx my mz na nc ne nf ng ni nl no np nr nu nz om pa pe pf pg ph pk pl pm pn pr ps pt pw py qa re ro rs ru rw sa sb sc sd se sg sh si sk sl sm sn so sr ss st su sv sx sy sz tc td tf tg th tj tk tl tm tn to tr tt tv tw tz ua ug uk us uy uz va vc ve vg vi vn vu wf ws ye yt za zm zw')
+          .split(' ').forEach(function (t) { TLDS[t] = 1; });
+        var TYPO_TLD = { con: 'com', cmo: 'com', ocm: 'com', vom: 'com', xom: 'com', coom: 'com', comm: 'com', cim: 'com', clm: 'com', cpm: 'com', comn: 'com', cok: 'com', nett: 'net', ney: 'net', ogr: 'org', orgg: 'org' };
+        var TYPO_DOMAIN = { 'gmial.com': 'gmail.com', 'gmai.com': 'gmail.com', 'gamil.com': 'gmail.com', 'gmal.com': 'gmail.com', 'gnail.com': 'gmail.com', 'gmil.com': 'gmail.com', 'gmail.co': 'gmail.com', 'gmaill.com': 'gmail.com', 'gimail.com': 'gmail.com', 'gmail.in': 'gmail.com',
+          'yaho.com': 'yahoo.com', 'yahooo.com': 'yahoo.com', 'yahoo.co': 'yahoo.com', 'yhoo.com': 'yahoo.com', 'hotmial.com': 'hotmail.com', 'hotmai.com': 'hotmail.com', 'hotnail.com': 'hotmail.com', 'hotmail.co': 'hotmail.com',
+          'outlok.com': 'outlook.com', 'outllook.com': 'outlook.com', 'outlook.co': 'outlook.com', 'iclould.com': 'icloud.com', 'icloud.co': 'icloud.com' };
+        var emailFix = '';
+        function emailError(v) {
+          emailFix = '';
           v = (v || '').trim();
-          if (!v) return 'Please enter your mobile number.';
-          var digits = v.replace(/\D/g, '');
-          if (!/^\+?[0-9\s()\-]{8,20}$/.test(v) || digits.length < 8 || digits.length > 15) return 'Enter a valid mobile number (8 to 15 digits).';
-          if (/^(\d)\1+$/.test(digits)) return 'That does not look like a real phone number.';
-          var nat = digits.replace(/^(0091|91|0)/, '');
-          var foreign = v.charAt(0) === '+' && digits.indexOf('91') !== 0;
-          if (!foreign && nat.length === 10 && !/^[6-9]/.test(nat)) return 'Indian mobile numbers start with 6, 7, 8 or 9.';
+          if (!v) return 'Please enter your email address.';
+          if (/\s/.test(v)) return "An email address can't have spaces.";
+          var at = v.split('@');
+          if (at.length < 2) return 'Your email needs an @ sign, like name@gmail.com.';
+          if (at.length > 2) return 'An email address can only have one @ sign.';
+          var local = at[0], domain = at[1].toLowerCase();
+          if (!local) return 'Please type something before the @, like name@gmail.com.';
+          if (local.length > 64 || !/^[A-Za-z0-9._%+-]+$/.test(local)) return 'Before the @ you can only use letters, numbers and . _ % + -';
+          if (/^\.|\.$|\.\./.test(local)) return 'Please check the dots before the @. An email cannot start or end with a dot, or have two dots in a row.';
+          if (!domain) return 'Please type the email provider after the @, like gmail.com.';
+          if (domain.indexOf('.') < 0) return 'The part after the @ needs an ending like .com or .in, for example name@gmail.com.';
+          var labels = domain.split('.');
+          for (var i = 0; i < labels.length; i++) {
+            if (!/^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/.test(labels[i])) return 'Please check the part after the @. It can only have letters, numbers and hyphens, separated by single dots.';
+          }
+          if (TYPO_DOMAIN[domain]) { emailFix = local + '@' + TYPO_DOMAIN[domain]; return 'Did you mean ' + emailFix + '?'; }
+          var tld = labels[labels.length - 1];
+          if (!/^[a-z]{2,24}$/.test(tld)) return 'The email ending (after the last dot) should be letters only, like .com or .in.';
+          if (TYPO_TLD[tld]) { emailFix = local + '@' + labels.slice(0, -1).concat(TYPO_TLD[tld]).join('.'); return 'Did you mean ' + emailFix + '?'; }
+          if (!TLDS[tld]) return '".' + tld + '" does not look like a real email ending. Please check it (for example .com, .in or .org).';
+          if (labels[labels.length - 2].length < 2 && labels.length === 2) return 'That email provider name looks too short. Please check it.';
           return '';
         }
         var NAME_OK = /^[\p{L}\p{M}]+(?:[\s.'’-]+[\p{L}\p{M}]+)*\.?$/u;
@@ -415,7 +486,7 @@ $opts = static function (string $name, array $items, string $type = 'radio') use
           switch (q.dataset.q) {
             case 'name': return nameError($('wkName').value);
             case 'phone': return phoneError($('wkPhone').value);
-            case 'email': return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('wkEmail').value.trim()) ? '' : 'Please enter a valid email address, like name@example.com.';
+            case 'email': return emailError($('wkEmail').value);
             case 'status': return checked('status') ? '' : 'Please tap one option to continue.';
             case 'interest': return form.querySelector('input[name="interest[]"]:checked') ? '' : 'Please pick at least one.';
             case 'course': return checked('course') ? '' : 'Please choose a course to continue.';
@@ -427,7 +498,13 @@ $opts = static function (string $name, array $items, string $type = 'radio') use
           var e = q.querySelector('.wk-err'); if (!e) return;
           e.className = 'wk-err'; void e.offsetWidth;
           e.innerHTML = msg ? '<i class="fa-solid fa-circle-exclamation"></i><span></span>' : '';
-          if (msg) { e.querySelector('span').textContent = msg; e.className = 'wk-err show'; }
+          if (msg) {
+            e.querySelector('span').textContent = msg; e.className = 'wk-err show';
+            if (emailFix && q.dataset.q === 'email') {
+              var b = document.createElement('button'); b.type = 'button'; b.className = 'wk-fix'; b.setAttribute('data-fix', emailFix); b.textContent = 'Yes, use it';
+              e.appendChild(b);
+            }
+          }
         }
 
         // ---------- helpers ----------
@@ -484,6 +561,8 @@ $opts = static function (string $name, array $items, string $type = 'radio') use
             if (msg) { showError(q, msg); var f = q.querySelector('input.wk-in'); if (f) f.focus({ preventScroll: true }); return false; }
           }
           showError(q, '');
+          if (q.dataset.q === 'phone') $('wkPhone').value = phoneNat;                 // 919824567819 / 09824567819 -> 9824567819
+          if (q.dataset.q === 'email') $('wkEmail').value = $('wkEmail').value.trim().toLowerCase();
           if (q.dataset.q === 'name') {   // "riya patel" -> "Riya Patel"
             var nm = $('wkName'); nm.value = nm.value.replace(/\s+/g, ' ').trim().replace(/(^|[\s'’-])(\p{L})/gu, function (m, a, b) { return a + b.toUpperCase(); });
           }
@@ -493,25 +572,22 @@ $opts = static function (string $name, array $items, string $type = 'radio') use
 
         // buttons
         form.addEventListener('click', function (e) {
+          var fx = e.target.closest('[data-fix]');
+          if (fx) { $('wkEmail').value = fx.getAttribute('data-fix'); emailFix = ''; showError(fx.closest('.wk-q'), ''); next(); return; }
           var b = e.target.closest('[data-start],[data-ok],[data-skip]');
           if (!b) return;
           if (b.hasAttribute('data-start')) go(1, 1); else next();
         });
         backBtn.addEventListener('click', function () { var idx = order.indexOf(Qs[cur]); if (idx > 0) go(cur - 1, -1); });
 
-        // auto-advance on single-choice questions (after a short beat so the tap registers)
+        // single-choice: show the "great pick" note for courses; the student moves on with OK / Enter
         form.addEventListener('change', function (e) {
           var t = e.target, q = t.closest('.wk-q'); if (!q) return;
           showError(q, '');
-          if (t.type === 'radio' && q.dataset.type === 'choice' && !busy) {
-            busy = true;
-            if (t.name === 'course') {
-              var p = $('wkPick'), dur = t.dataset.dur;
-              p.innerHTML = '<i class="fa-solid fa-circle-check"></i><span>' + (dur ? 'Great pick! <b>' + esc(t.value) + '</b> &middot; ' + esc(dur) + ' &middot; live classroom in Rajkot' : 'No problem, our counsellor will guide you.') + '</span>';
-              p.classList.add('on');
-            }
-            var idx = cur;
-            setTimeout(function () { if (cur === idx) next(); busy = false; }, t.name === 'course' ? 850 : 380);
+          if (t.type === 'radio' && t.name === 'course') {
+            var p = $('wkPick'), dur = t.dataset.dur;
+            p.innerHTML = '<i class="fa-solid fa-circle-check"></i><span>' + (dur ? 'Great pick! <b>' + esc(t.value) + '</b> &middot; ' + esc(dur) + ' &middot; live classroom in Rajkot' : 'No problem, our counsellor will guide you.') + '</span>';
+            p.classList.add('on');
           }
         });
         // keep digits and symbols out of the name field as the visitor types or pastes
@@ -528,6 +604,7 @@ $opts = static function (string $name, array $items, string $type = 'radio') use
           // tell them only when something other than digits (or a harmless + / space / dash in a pasted number) was removed
           showError(ph.closest('.wk-q'), /[^\d+\s()-]/.test(raw) ? 'Numbers only, please.' : '');
         });
+        $('wkEmail').addEventListener('input', function () { emailFix = ''; showError(this.closest('.wk-q'), ''); });
 
         // keyboard: Enter = next, A/B/C... = pick that option
         document.addEventListener('keydown', function (e) {
@@ -537,8 +614,7 @@ $opts = static function (string $name, array $items, string $type = 'radio') use
             if (tag === 'textarea' || tag === 'button' || tag === 'a') return;
             if (type === 'welcome') { e.preventDefault(); go(1, 1); }
             else if (type === 'consent') { e.preventDefault(); $('wkSubmit').click(); }
-            else if (type !== 'choice') { e.preventDefault(); next(); }
-            else if (checked(q.dataset.q)) { e.preventDefault(); next(); }
+            else { e.preventDefault(); next(); }
             return;
           }
           var isLetter = e.key.length === 1 && /[a-z]/i.test(e.key);
@@ -576,15 +652,15 @@ $opts = static function (string $name, array $items, string $type = 'radio') use
             .then(function (r) { return r.json(); })
             .then(function (d) {
               if (d && d.ok) {
-                $('wkDoneTitle').textContent = firstName() ? 'Thank you, ' + firstName() + '!' : 'Thank you!';
                 var chips = [], c = checked('course');
                 if (c) chips.push('<span><i class="fa-solid fa-graduation-cap"></i> ' + esc(c.value) + '</span>');
                 [].forEach.call(form.querySelectorAll('input[name="interest[]"]:checked'), function (i) { chips.push('<span><i class="fa-solid fa-star"></i> ' + esc(i.value) + '</span>'); });
                 $('wkRecap').innerHTML = chips.join('');
+                $('wkDoneTitle').textContent = 'Thank you, ' + (firstName() || 'friend') + '!';
                 go(Qs.length - 1, 1);
                 bar.style.width = '100%'; bar.classList.remove('zero'); count.textContent = ''; backBtn.hidden = true;
                 confetti();
-                setTimeout(function () { if (Qs[cur].dataset.type === 'done') location.reload(); }, 60000);   // ready for the next student
+                setTimeout(function () { if (Qs[cur].dataset.type === 'done') location.reload(); }, 120000);   // ready for the next student (gives time to scan the review QR)
               } else {
                 var m = (d && d.message) || 'Something went wrong. Please try again.';
                 var target = /phone|mobile|number/i.test(m) ? 'phone' : /email/i.test(m) ? 'email' : /name/i.test(m) ? 'name' : '';
@@ -595,7 +671,6 @@ $opts = static function (string $name, array $items, string $type = 'radio') use
             .catch(function () { note.textContent = 'Network error. Please check your connection and try again.'; note.classList.add('show'); })
             .then(function () { sub.disabled = false; sub.innerHTML = 'Submit <i class="fa-solid fa-paper-plane"></i>'; });
         });
-        $('wkAgain').addEventListener('click', function () { location.reload(); });
 
         // the anti-spam token expires after 2 hours: refresh an untouched form so a tablet left open keeps working
         setTimeout(function () { if (!$('wkName').value && cur <= 1) location.reload(); }, 90 * 60 * 1000);
