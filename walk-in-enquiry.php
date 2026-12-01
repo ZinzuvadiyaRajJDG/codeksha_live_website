@@ -1,23 +1,29 @@
 <?php @include __DIR__ . '/inc/tracker.php'; /* analytics */ ?>
 <?php
 // Walk-in inquiry form: students fill this when they visit the Rajkot office.
-// Saved as form_type "walkin" via /submit (see inc/form-handler.php) and listed in /admin/submissions.php.
+// Typeform-style: one question per screen. Saved as form_type "walkin" via /submit (see inc/form-handler.php)
+// and listed in /admin/walkins.php. Field names are the server contract; do not rename them.
 $courses = [
-    'Web Development' => ['Full Stack Web Development', 'Frontend Development with CMS', 'Backend Development', 'JavaScript', 'MongoDB', 'WordPress Development'],
-    'Digital Marketing' => ['Digital Marketing Pro (SEO + Paid Ads)', 'SEO Foundation (Basic)', 'Advanced SEO & AI Search', 'Google Ads', 'Social Media Marketing'],
-    'Design' => ['Graphic Design & UI/UX', 'UI/UX Design', 'Graphic Design'],
-    'AI & Automation' => ['AI Automation & AI Agents', 'n8n Automation', 'Prompt Engineering'],
+    'Web Development' => ['Full Stack Web Development' => '5 months', 'Frontend Development with CMS' => '3 months', 'Backend Development' => '4 months', 'JavaScript' => '3 months', 'MongoDB' => '3 months', 'WordPress Development' => '3 months'],
+    'Digital Marketing' => ['Digital Marketing Pro (SEO + Paid Ads)' => '4 months', 'SEO Foundation (Basic)' => '3 months', 'Advanced SEO & AI Search' => '3 months', 'Google Ads' => '3 months', 'Social Media Marketing' => '3 months'],
+    'Design' => ['Graphic Design & UI/UX' => '3 months', 'UI/UX Design' => '3 months', 'Graphic Design' => '3 months'],
+    'AI & Automation' => ['AI Automation & AI Agents' => '3 months', 'n8n Automation' => '3 months', 'Prompt Engineering' => '3 months'],
 ];
-$interests = ['Web Development', 'Digital Marketing', 'Design (UI/UX & Graphic)', 'AI & Automation', 'Not sure yet'];
-$statuses  = ['School student', 'College student', 'Graduate', 'Working professional', 'Business owner', 'Other'];
-$goals     = ['Get a job', 'Freelancing', 'Start my own business', 'Upgrade my skills', 'Learn as a hobby'];
-$starts    = ['Immediately', 'Within 1 month', '1-3 months', 'Just exploring'];
-$sources   = ['Google search', 'Instagram', 'Facebook', 'YouTube', 'Friend / family', 'Passing by the office', 'Other'];
+$interestGroup = ['Web Development' => 'Web Development', 'Digital Marketing' => 'Digital Marketing', 'Design (UI/UX & Graphic)' => 'Design', 'AI & Automation' => 'AI & Automation'];
+$statuses  = ['School student' => 'fa-school', 'College student' => 'fa-graduation-cap', 'Graduate' => 'fa-user-graduate', 'Working professional' => 'fa-briefcase', 'Business owner' => 'fa-store', 'Other' => 'fa-ellipsis'];
+$interests = ['Web Development' => 'fa-code', 'Digital Marketing' => 'fa-bullhorn', 'Design (UI/UX & Graphic)' => 'fa-pen-ruler', 'AI & Automation' => 'fa-robot', 'Not sure yet' => 'fa-compass'];
+$goals     = ['Get a job' => 'fa-handshake', 'Freelancing' => 'fa-laptop-code', 'Start my own business' => 'fa-rocket', 'Upgrade my skills' => 'fa-arrow-trend-up', 'Learn as a hobby' => 'fa-heart'];
+$starts    = ['Immediately' => 'fa-bolt', 'Within 1 month' => 'fa-calendar-day', '1-3 months' => 'fa-calendar-week', 'Just exploring' => 'fa-binoculars'];
+$sources   = ['Google search' => 'fa-brands fa-google', 'Instagram' => 'fa-brands fa-instagram', 'Facebook' => 'fa-brands fa-facebook', 'YouTube' => 'fa-brands fa-youtube', 'Friend / family' => 'fa-user-group', 'Passing by the office' => 'fa-person-walking', 'Other' => 'fa-ellipsis'];
 $h = static fn($s) => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
-$chips = static function (string $name, array $opts, string $type = 'radio', bool $req = false) use ($h) {
-    foreach ($opts as $i => $o) {
-        $id = 'wk-' . preg_replace('/[^a-z]+/', '', $name) . $i;
-        echo '<label class="wk-chip" for="' . $id . '"><input type="' . $type . '" id="' . $id . '" name="' . $name . ($type === 'checkbox' ? '[]' : '') . '" value="' . $h($o) . '"' . ($req && $i === 0 ? ' required' : '') . '><span>' . $h($o) . '</span></label>';
+
+/** option cards. $type radio|checkbox. $letters gives A, B, C... keyboard shortcuts. */
+$opts = static function (string $name, array $items, string $type = 'radio') use ($h) {
+    $L = range('A', 'Z'); $n = 0;
+    foreach ($items as $label => $icon) {
+        $icon = str_contains($icon, 'fa-brands') ? $icon : 'fa-solid ' . $icon;
+        echo '<label class="wk-opt"><input type="' . $type . '" name="' . $name . ($type === 'checkbox' ? '[]' : '') . '" value="' . $h($label) . '">'
+           . '<span class="wk-opt-in"><kbd>' . $L[$n++] . '</kbd><i class="' . $icon . ' wk-oi"></i><b>' . $h($label) . '</b><em class="wk-chk fa-solid fa-check"></em></span></label>';
     }
 };
 ?>
@@ -25,94 +31,148 @@ $chips = static function (string $name, array $opts, string $type = 'radio', boo
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Walk-in Inquiry Form | Codeksha Rajkot</title>
-    <meta name="description" content="Visiting Codeksha's Rajkot office? Fill in this short form so our counsellor can help you faster." />
+    <meta name="description" content="Visiting Codeksha's Rajkot office? Answer a few quick questions so our counsellor can help you faster." />
     <meta name="robots" content="noindex, nofollow" />
     <link rel="canonical" href="https://codeksha.com/walk-in-enquiry/" />
-    <meta name="theme-color" content="#2563eb" />
+    <meta name="theme-color" content="#1766FF" />
 
     <?php require __DIR__ . '/inc/partials/head.php'; ?>
 
     <style>
-      /* Walk-in form (tablet at the Rajkot office). Same design system as the rest of the site: /assets/loc/styles.css tokens. */
-      .wk-body { margin: 0; min-height: 100vh; background: var(--blue-mist); font-family: var(--f-body) !important; color: var(--ink); -webkit-text-size-adjust: 100%; }
-      .wk-body *:not(i) { font-family: var(--f-body); }
+      /* Typeform-style walk-in form. Design tokens come from /assets/loc/styles.css. */
+      html { scroll-behavior: auto; }
+      .wk-body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: var(--blue-mist); font-family: var(--f-body) !important; color: var(--ink); -webkit-text-size-adjust: 100%; overflow-x: hidden; }
+      .wk-body *:not(i):not(em) { font-family: var(--f-body); }
       .wk-body h1, .wk-body h2 { font-family: var(--f-display) !important; }
-      .wk-top { background: var(--paper); border-bottom: 2px solid var(--ink); }
-      .wk-top-in { max-width: 720px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
-      .wk-top img { height: 40px; width: auto; display: block; }
-      .wk-top a.wk-call { font-family: var(--f-mono) !important; font-size: 13px; font-weight: 700; color: var(--paper); background: var(--ink); padding: 9px 16px; border-radius: var(--r-pill); text-decoration: none; white-space: nowrap; }
-      .wk-top a.wk-call i { color: #7fa9ff; margin-right: 4px; }
-      .wk-wrap { max-width: 720px; margin: 0 auto; padding: 26px 16px 48px; }
-      .wk-intro h1 { font-size: clamp(2.2rem, 7vw, 3.4rem); line-height: 1; font-weight: 800; letter-spacing: -.035em; margin: 0 0 12px; }
-      .wk-intro h1 span { background: var(--blue); color: var(--paper); padding: 0 .16em .04em; border-radius: .2em; box-shadow: 0 .07em 0 var(--ink); }
-      .wk-intro p { margin: 0 0 22px; color: var(--ink-soft); font-size: 1.05rem; line-height: 1.55; }
-      .wk-card { background: var(--paper); border: 2px solid var(--ink); border-radius: var(--r-lg); padding: 22px 18px 20px; box-shadow: 8px 8px 0 var(--blue); }
-      @media (min-width: 600px) { .wk-card { padding: 32px 34px 30px; } .wk-wrap { padding-top: 40px; } }
+      .wk-body kbd, .wk-mono { font-family: var(--f-mono) !important; }
 
-      .wk-steps { display: flex; gap: 8px; margin-bottom: 8px; }
-      .wk-steps i { flex: 1; height: 8px; border-radius: 8px; background: var(--blue-tint); transition: background .25s; }
-      .wk-steps i.on { background: var(--blue); }
-      .wk-stepname { font-family: var(--f-mono) !important; font-size: 12.5px; font-weight: 700; color: var(--ink-soft); margin: 0 0 20px; letter-spacing: .04em; text-transform: uppercase; }
-      .wk-stepname b { color: var(--blue); }
+      /* top bar + progress */
+      .wk-top { position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 2px solid var(--ink); padding-top: env(safe-area-inset-top, 0px); }
+      .wk-top-in { max-width: 860px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 12px; }
+      .wk-top img { height: 34px; width: auto; display: block; }
+      .wk-top-sp { flex: 1; }
+      .wk-back { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border: 2px solid var(--ink); border-radius: var(--r-pill); background: var(--paper); font-weight: 700; font-size: 14px; cursor: pointer; transition: background .2s, color .2s; }
+      .wk-back:hover { background: var(--ink); color: var(--paper); }
+      .wk-back[hidden] { display: none; }
+      .wk-call { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border-radius: var(--r-pill); background: var(--ink); color: var(--paper); font-family: var(--f-mono) !important; font-size: 12.5px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+      .wk-call i { color: #7fa9ff; }
+      .wk-prog { height: 8px; background: var(--blue-tint); }
+      .wk-prog-bar { height: 100%; width: 0; background: var(--blue); border-right: 2px solid var(--ink); transition: width .45s cubic-bezier(.2, .8, .2, 1); }
+      .wk-prog-bar.zero { border-right: 0; }
+      .wk-count { font-family: var(--f-mono) !important; font-size: 12px; font-weight: 700; letter-spacing: .04em; color: var(--ink-soft); white-space: nowrap; }
 
-      .wk-step { display: none; }
-      .wk-step.on { display: block; animation: wkin .25s ease; }
-      @keyframes wkin { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-      .wk-step h2 { font-size: 1.7rem; font-weight: 800; letter-spacing: -.025em; margin: 0 0 6px; }
-      .wk-sub { margin: 0 0 20px; color: var(--ink-soft); font-size: 15px; }
+      /* stage */
+      .wk-stage { flex: 1; width: 100%; max-width: 860px; margin: 0 auto; padding: 0 16px calc(28px + env(safe-area-inset-bottom, 0px)); display: flex; }
+      #wkForm { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+      .wk-q { display: none; flex: 1; flex-direction: column; justify-content: center; padding: clamp(22px, 5vh, 56px) 0 8px; min-width: 0; }
+      .wk-q.on { display: flex; }
+      .wk-q.on.fwd { animation: qFwd .42s cubic-bezier(.2, .8, .2, 1); }
+      .wk-q.on.rev { animation: qRev .42s cubic-bezier(.2, .8, .2, 1); }
+      @keyframes qFwd { from { opacity: 0; transform: translateY(34px); } to { opacity: 1; transform: none; } }
+      @keyframes qRev { from { opacity: 0; transform: translateY(-34px); } to { opacity: 1; transform: none; } }
 
-      .wk-f { margin-bottom: 20px; }
-      .wk-f > label, .wk-f > .wk-lbl { display: block; font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
-      .wk-f small { font-weight: 500; color: var(--ink-soft); }
-      .wk-f input[type=text], .wk-f input[type=email], .wk-f input[type=tel], .wk-f select, .wk-f textarea {
-        width: 100%; box-sizing: border-box; min-height: 54px; padding: 13px 16px; border: 2px solid var(--ink); border-radius: var(--r-md);
-        font: inherit; font-size: 16px; /* 16px stops iOS zooming in on focus */ color: var(--ink); background: var(--paper); transition: border-color .2s, box-shadow .2s; }
-      .wk-f textarea { min-height: 100px; resize: vertical; }
-      .wk-f input::placeholder, .wk-f textarea::placeholder { color: rgba(0, 0, 0, .4); }
-      .wk-f input:focus, .wk-f select:focus, .wk-f textarea:focus { outline: 3px solid var(--blue); outline-offset: 2px; border-color: var(--blue); }
-      .wk-f select { -webkit-appearance: none; appearance: none; padding-right: 46px; background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%231766FF' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 14px center; }
-      .wk-f.bad input, .wk-f.bad select, .wk-f.bad textarea { border-color: #d92d20; }
-      .wk-f.bad .wk-chips .wk-chip span { border-color: #f3a39c; }
-      .wk-err { display: none; color: #d92d20; font-size: 13.5px; font-weight: 700; margin-top: 7px; }
-      .wk-f.bad .wk-err { display: block; }
+      .wk-qh { display: flex; gap: 12px; align-items: baseline; margin: 0 0 6px; }
+      .wk-qn { flex: none; font-family: var(--f-mono) !important; font-weight: 700; font-size: .95rem; color: var(--blue); white-space: nowrap; }
+      .wk-qn i { font-size: .75em; margin-left: 4px; }
+      .wk-q h2 { font-size: clamp(1.65rem, 5.6vw, 2.7rem); font-weight: 800; line-height: 1.08; letter-spacing: -.03em; margin: 0; }
+      .wk-q h2 em { font-style: normal; background: var(--blue); color: var(--paper); padding: 0 .14em .03em; border-radius: .18em; box-shadow: 0 .06em 0 var(--ink); }
+      .wk-sub { margin: 8px 0 0 0; padding-left: 0; color: var(--ink-soft); font-size: clamp(.98rem, 3.4vw, 1.12rem); line-height: 1.5; }
+      .wk-body-q { margin-top: clamp(20px, 4vh, 34px); }
 
-      .wk-chips { display: flex; flex-wrap: wrap; gap: 9px; }
-      .wk-chip { position: relative; cursor: pointer; }
-      .wk-chip input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
-      .wk-chip span { display: inline-flex; align-items: center; min-height: 46px; padding: 10px 18px; border: 2px solid var(--ink); border-radius: var(--r-pill); font-size: 15px; font-weight: 700; color: var(--ink); background: var(--paper); transition: all .15s; user-select: none; }
-      .wk-chip:hover span { background: var(--blue-tint); color: var(--blue); }
-      .wk-chip input:checked + span { background: var(--blue); border-color: var(--blue); color: var(--paper); box-shadow: 0 3px 0 var(--ink); }
-      .wk-chip input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 2px; }
+      /* big underline inputs */
+      .wk-in { width: 100%; box-sizing: border-box; display: block; border: 0; border-bottom: 3px solid var(--ink); border-radius: 0; background: transparent; padding: 10px 0 12px; font: inherit; font-weight: 700; font-size: clamp(1.45rem, 6vw, 2.1rem); color: var(--ink); caret-color: var(--blue); outline: none; transition: border-color .2s; -webkit-appearance: none; appearance: none; }
+      .wk-in::placeholder { color: rgba(0, 0, 0, .26); font-weight: 500; }
+      .wk-in:focus { border-bottom-color: var(--blue); }
+      textarea.wk-in { min-height: 130px; resize: none; font-size: clamp(1.15rem, 4.6vw, 1.5rem); font-weight: 500; line-height: 1.4; }
+      .wk-pair { display: grid; gap: 22px; }
+      .wk-lab { display: block; font-family: var(--f-mono) !important; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 2px; }
+      .wk-hint { margin-top: 10px; font-size: 14px; color: var(--ink-soft); }
 
-      .wk-consent { display: flex; gap: 12px; align-items: flex-start; padding: 16px; background: var(--blue-mist); border: 2px solid var(--ink); border-radius: var(--r-md); cursor: pointer; font-size: 14.5px; line-height: 1.45; color: var(--ink); }
-      .wk-consent input { width: 22px; height: 22px; flex: none; margin: 1px 0 0; accent-color: var(--blue); }
-      .wk-f.bad .wk-consent { border-color: #d92d20; }
+      /* option cards */
+      .wk-opts { display: grid; gap: 10px; grid-template-columns: 1fr; }
+      @media (min-width: 560px) { .wk-opts { grid-template-columns: 1fr 1fr; } }
+      .wk-opt { position: relative; display: block; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+      .wk-opt input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+      .wk-opt-in { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 10px 14px; border: 2px solid var(--ink); border-radius: var(--r-md); background: var(--paper); font-size: 1.02rem; font-weight: 700; line-height: 1.25; transition: background .15s, color .15s, transform .2s cubic-bezier(.2, .8, .2, 1), box-shadow .2s; user-select: none; }
+      .wk-opt-in b { flex: 1; font-weight: 700; }
+      .wk-opt-in small { font-weight: 500; font-size: .8rem; opacity: .7; white-space: nowrap; }
+      .wk-opt-in kbd { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border: 2px solid var(--ink); border-radius: 7px; font-size: 12px; font-weight: 700; background: var(--paper); color: var(--ink); }
+      .wk-oi { flex: none; width: 22px; text-align: center; color: var(--blue); font-size: 1.05rem; }
+      .wk-chk { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--paper); color: var(--blue); display: inline-flex; align-items: center; justify-content: center; font-size: 12px; opacity: 0; transform: scale(.4); transition: opacity .15s, transform .25s cubic-bezier(.2, 1.6, .4, 1); }
+      .wk-opt:hover .wk-opt-in { background: var(--blue-tint); transform: translateY(-2px); box-shadow: 0 4px 0 var(--ink); }
+      .wk-opt input:checked + .wk-opt-in { background: var(--blue); border-color: var(--ink); color: var(--paper); box-shadow: 0 4px 0 var(--ink); transform: translateY(-2px); }
+      .wk-opt input:checked + .wk-opt-in .wk-oi { color: var(--paper); }
+      .wk-opt input:checked + .wk-opt-in kbd { background: var(--paper); }
+      .wk-opt input:checked + .wk-opt-in .wk-chk { opacity: 1; transform: none; }
+      .wk-opt input:focus-visible + .wk-opt-in { outline: 3px solid var(--blue); outline-offset: 3px; }
+      @media (hover: none) { .wk-opt-in kbd { display: none; } .wk-opt:hover .wk-opt-in { transform: none; box-shadow: none; background: var(--paper); } .wk-opt input:checked + .wk-opt-in { background: var(--blue); } .wk-hintkey { display: none !important; } }
 
-      .wk-nav { display: flex; gap: 12px; margin-top: 26px; }
-      .wk-btn { flex: 1; min-height: 56px; border: 0; border-radius: var(--r-pill); font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s, background .25s, color .25s; }
-      .wk-btn:active { transform: scale(.98); }
-      .wk-btn.pri { background: var(--blue); color: var(--paper); box-shadow: 0 10px 24px -10px rgba(23,102,255,.8), inset 0 -3px 0 rgba(0,0,0,.18); }
-      .wk-btn.pri:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -12px rgba(23,102,255,.9), inset 0 -3px 0 rgba(0,0,0,.18); }
+      .wk-gh { grid-column: 1 / -1; font-family: var(--f-mono) !important; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--blue); margin: 10px 0 0; display: flex; align-items: center; gap: 8px; }
+      .wk-gh:first-child { margin-top: 0; }
+      .wk-gh::after { content: ""; flex: 1; height: 2px; background: var(--blue-tint); }
+      .wk-gh.faded { color: var(--ink-soft); }
+      .wk-pick { margin-top: 16px; min-height: 52px; display: none; align-items: center; gap: 10px; padding: 12px 14px; border: 2px dashed var(--blue); border-radius: var(--r-md); background: var(--blue-tint); font-weight: 700; }
+      .wk-pick.on { display: flex; animation: qFwd .35s ease; }
+      .wk-pick i { color: var(--blue); }
+
+      /* actions */
+      .wk-act { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: clamp(22px, 4vh, 34px); }
+      .wk-btn { min-height: 56px; padding: 0 30px; border: 0; border-radius: var(--r-pill); font: inherit; font-size: 1.05rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 10px; transition: transform .25s cubic-bezier(.2, .8, .2, 1), box-shadow .25s; }
+      .wk-btn.pri { background: var(--blue); color: var(--paper); box-shadow: 0 10px 24px -10px rgba(23, 102, 255, .8), inset 0 -3px 0 rgba(0, 0, 0, .18); }
+      .wk-btn.pri:hover { transform: translateY(-2px); }
+      .wk-btn.pri:active { transform: scale(.98); }
       .wk-btn.pri:disabled { opacity: .65; cursor: wait; transform: none; }
-      .wk-btn.sec { flex: 0 0 auto; padding: 0 26px; background: var(--paper); color: var(--ink); border: 2px solid var(--ink); }
+      .wk-btn.big { min-height: 62px; padding: 0 38px; font-size: 1.15rem; }
+      .wk-btn.sec { background: var(--paper); color: var(--ink); border: 2px solid var(--ink); }
       .wk-btn.sec:hover { background: var(--ink); color: var(--paper); }
-      .wk-note { margin-top: 14px; font-size: 14px; font-weight: 700; color: #d92d20; display: none; text-align: center; }
+      .wk-hintkey { font-size: 13px; color: var(--ink-soft); }
+      .wk-hintkey kbd { display: inline-block; padding: 1px 7px; border: 2px solid var(--ink); border-radius: 6px; font-size: 11px; font-weight: 700; background: var(--paper); color: var(--ink); }
+      .wk-skip { background: none; border: 0; padding: 8px 2px; font-weight: 700; font-size: 15px; color: var(--ink-soft); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+      .wk-skip:hover { color: var(--blue); }
+
+      /* errors */
+      .wk-err { display: none; margin-top: 12px; color: #d92d20; font-size: 15px; font-weight: 700; }
+      .wk-err.show { display: flex; gap: 8px; align-items: center; animation: wkShake .4s; }
+      .wk-err i { font-size: 14px; }
+      @keyframes wkShake { 0%, 100% { transform: none; } 20% { transform: translateX(-7px); } 40% { transform: translateX(7px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
+      .wk-note { margin-top: 14px; font-size: 15px; font-weight: 700; color: #d92d20; display: none; }
       .wk-note.show { display: block; }
 
-      .wk-done { display: none; text-align: center; padding: 18px 4px 6px; }
-      .wk-done.on { display: block; animation: wkin .3s ease; }
-      .wk-tick { width: 80px; height: 80px; border-radius: 50%; background: var(--blue); color: var(--paper); display: inline-flex; align-items: center; justify-content: center; font-size: 36px; margin-bottom: 16px; box-shadow: 0 0 0 8px var(--blue-tint); }
-      .wk-done h2 { font-size: 2rem; font-weight: 800; letter-spacing: -.03em; margin: 0 0 8px; }
-      .wk-done p { color: var(--ink-soft); font-size: 1.05rem; line-height: 1.5; margin: 0 0 24px; }
-      .wk-foot { text-align: center; margin-top: 24px; font-size: 14px; color: var(--ink-soft); line-height: 1.7; }
-      .wk-foot a { color: var(--blue); font-weight: 700; text-decoration: none; }
-      .wk-batches { margin-top: 24px; background: var(--ink); color: var(--paper); border-radius: var(--r-md); padding: 16px 18px; display: grid; gap: 6px; font-size: 14px; }
-      .wk-batches b { font-family: var(--f-mono) !important; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #7fa9ff; }
+      /* welcome + done */
+      .wk-hero { text-align: left; }
+      .wk-3d { display: block; width: clamp(120px, 34vw, 170px); height: auto; margin: 0 0 6px -6px; overflow: visible; animation: wkFloat 3.4s ease-in-out infinite; transform-origin: 50% 80%; }
+      @keyframes wkFloat { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-10px) rotate(3deg); } }
+      .wk-hero h1 { font-size: clamp(2.5rem, 10vw, 4.6rem); font-weight: 800; line-height: .98; letter-spacing: -.04em; margin: 8px 0 14px; }
+      .wk-hero h1 span { background: var(--blue); color: var(--paper); padding: 0 .16em .04em; border-radius: .2em; box-shadow: 0 .07em 0 var(--ink); }
+      .wk-hero p { color: var(--ink-soft); font-size: clamp(1.05rem, 3.8vw, 1.25rem); line-height: 1.5; max-width: 34ch; margin: 0; }
+      .wk-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+      .wk-chips span { display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border: 2px solid var(--ink); border-radius: var(--r-pill); background: var(--paper); font-size: 13.5px; font-weight: 700; }
+      .wk-chips i { color: var(--blue); }
+      .wk-batches { margin-top: 24px; background: var(--ink); color: var(--paper); border-radius: var(--r-md); padding: 15px 17px; display: grid; gap: 5px; font-size: 14px; }
+      .wk-batches b { font-family: var(--f-mono) !important; font-size: 11.5px; letter-spacing: .07em; text-transform: uppercase; color: #7fa9ff; }
       .wk-batches i { font-style: normal; font-weight: 700; margin-right: 6px; }
+      .wk-foot { margin-top: 22px; font-size: 13.5px; color: var(--ink-soft); line-height: 1.7; }
+      .wk-foot a { color: var(--blue); font-weight: 700; text-decoration: none; }
+
+      .wk-consent { display: flex; gap: 14px; align-items: flex-start; padding: 18px; border: 2px solid var(--ink); border-radius: var(--r-md); background: var(--paper); cursor: pointer; font-size: 1.02rem; line-height: 1.45; font-weight: 500; transition: background .15s; }
+      .wk-consent:hover { background: var(--blue-tint); }
+      .wk-consent input { flex: none; width: 26px; height: 26px; margin: 1px 0 0; accent-color: var(--blue); }
+
+      .wk-done { text-align: center; align-items: center; }
+      .wk-tick { width: 92px; height: 92px; border-radius: 50%; background: var(--blue); color: var(--paper); display: inline-flex; align-items: center; justify-content: center; font-size: 42px; margin: 0 auto 18px; box-shadow: 0 0 0 10px var(--blue-tint); animation: wkPop .6s cubic-bezier(.2, 1.6, .4, 1); }
+      @keyframes wkPop { from { transform: scale(.2); opacity: 0; } to { transform: none; opacity: 1; } }
+      .wk-done h2 { font-size: clamp(2rem, 8vw, 3.2rem); }
+      .wk-done p { color: var(--ink-soft); font-size: 1.12rem; line-height: 1.5; margin: 10px auto 0; max-width: 32ch; }
+      .wk-done .wk-chips { justify-content: center; }
+      .wk-done .wk-batches { text-align: left; width: 100%; max-width: 440px; }
+      .wk-confetti { position: fixed; inset: 0; pointer-events: none; z-index: 50; overflow: hidden; }
+      .wk-confetti span { position: absolute; top: -20px; width: 10px; height: 16px; border-radius: 2px; opacity: .95; animation: wkFall linear forwards; }
+      @keyframes wkFall { to { transform: translate3d(var(--dx), 112vh, 0) rotate(var(--rot)); opacity: 1; } }
       .wk-hp { position: absolute; left: -9999px; }
-      @media (prefers-reduced-motion: reduce) { .wk-step.on, .wk-done.on { animation: none; } }
+      @media (prefers-reduced-motion: reduce) { .wk-q.on, .wk-pick.on, .wk-tick, .wk-3d, .wk-err.show { animation: none; } .wk-confetti { display: none; } }
+      @media (max-width: 420px) { .wk-call span { display: none; } .wk-top img { height: 30px; } }
     </style>
   </head>
   <body class="wk-body">
@@ -120,246 +180,426 @@ $chips = static function (string $name, array $opts, string $type = 'radio', boo
     <header class="wk-top">
       <div class="wk-top-in">
         <a href="/" aria-label="Codeksha home"><img src="/assets/loc/img/codeksha-logo.png" alt="Codeksha" width="102" height="40"></a>
-        <a class="wk-call" href="tel:+916355559016"><i class="fa-solid fa-phone"></i> +91 63555 59016</a>
+        <span class="wk-top-sp"></span>
+        <span class="wk-count" id="wkCount" aria-live="polite"></span>
+        <button type="button" class="wk-back" id="wkBack" hidden aria-label="Go back one question"><i class="fa-solid fa-arrow-up"></i> Back</button>
+        <a class="wk-call" href="tel:+916355559016" aria-label="Call Codeksha"><i class="fa-solid fa-phone"></i> <span>+91 63555 59016</span></a>
       </div>
+      <div class="wk-prog" aria-hidden="true"><div class="wk-prog-bar zero" id="wkBar"></div></div>
     </header>
 
-    <main class="wk-wrap">
-      <div class="wk-intro">
-        <h1>Welcome to <span>Codeksha</span> &#128075;</h1>
-        <p>Thanks for visiting our Rajkot office. Fill in this quick form (about a minute) so our counsellor can guide you better.</p>
-      </div>
+    <main class="wk-stage">
+      <form id="wkForm" method="post" action="/submit" novalidate autocomplete="on">
+        <?php $ck_form_type = 'walkin'; require __DIR__ . '/inc/form-fields.php'; ?>
 
-      <div class="wk-card">
-        <form id="wkForm" method="post" action="/submit" novalidate autocomplete="on">
-          <?php $ck_form_type = 'walkin'; require __DIR__ . '/inc/form-fields.php'; ?>
+        <!-- 0 · WELCOME -->
+        <section class="wk-q wk-hero on fwd" data-q="welcome" data-type="welcome">
+          <svg class="wk-3d" viewBox="0 0 240 210" width="150" height="131" role="img" aria-label="Graduation cap" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="cTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b97ff"/><stop offset=".55" stop-color="#1766FF"/><stop offset="1" stop-color="#0A47C2"/></linearGradient>
+              <linearGradient id="cSideL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0A47C2"/><stop offset="1" stop-color="#083a9c"/></linearGradient>
+              <linearGradient id="cSideR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#062c78"/><stop offset="1" stop-color="#0a3a96"/></linearGradient>
+              <linearGradient id="cBase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1766FF"/><stop offset="1" stop-color="#062c78"/></linearGradient>
+              <linearGradient id="cTas" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe27a"/><stop offset=".5" stop-color="#FFD43B"/><stop offset="1" stop-color="#e0a800"/></linearGradient>
+              <radialGradient id="cShine" cx=".3" cy=".25" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+              <filter id="cBlur" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="7"/></filter>
+            </defs>
+            <ellipse cx="120" cy="190" rx="78" ry="10" fill="#0A47C2" opacity=".28" filter="url(#cBlur)"/>
+            <path d="M62 104 V146 Q120 184 178 146 V104 L120 128 Z" fill="url(#cBase)" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M62 104 V146 Q90 163 120 168 V128 Z" fill="#fff" opacity=".1"/>
+            <path d="M18 80 L120 120 V134 L18 94 Z" fill="url(#cSideL)" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M222 80 L120 120 V134 L222 94 Z" fill="url(#cSideR)" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M120 38 L222 80 L120 120 L18 80 Z" fill="url(#cTop)" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M120 38 L222 80 L120 120 L18 80 Z" fill="url(#cShine)"/>
+            <path d="M120 52 L196 80 L120 108 L44 80 Z" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="120" cy="80" r="7" fill="#FFD43B" stroke="#000" stroke-width="3"/>
+            <path d="M120 80 L196 98 V138" fill="none" stroke="#000" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M120 80 L196 98 V138" fill="none" stroke="url(#cTas)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M188 136 H204 L208 168 H184 Z" fill="url(#cTas)" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M191 140 L190 164 M196 140 V166 M201 140 L202 164" stroke="#b78500" stroke-width="2" stroke-linecap="round"/>
+            <ellipse cx="196" cy="136" rx="9" ry="4" fill="#ffe27a" stroke="#000" stroke-width="3"/>
+          </svg>
+          <h1>Welcome to <span>Codeksha</span></h1>
+          <p>Thanks for visiting our Rajkot office. A few quick questions and our counsellor will know exactly how to help you.</p>
+          <div class="wk-chips"><span><i class="fa-regular fa-clock"></i> About 1 minute</span><span><i class="fa-solid fa-hand-pointer"></i> Mostly just taps</span><span><i class="fa-solid fa-lock"></i> Your details stay private</span></div>
+          <div class="wk-act">
+            <button type="button" class="wk-btn pri big" data-start>Let's start <i class="fa-solid fa-arrow-right"></i></button>
+            <span class="wk-hintkey">press <kbd>Enter</kbd></span>
+          </div>
+          <div class="wk-batches"><b>Batch timings &middot; Monday to Friday</b><span><i>Morning</i> 7&ndash;9 AM &middot; 8&ndash;10 AM &middot; 9&ndash;11 AM</span><span><i>Evening</i> 6&ndash;8 PM &middot; 7&ndash;9 PM &middot; 8&ndash;10 PM</span></div>
+        </section>
 
-          <div id="wkFlow">
-            <div class="wk-steps" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
-            <p class="wk-stepname" id="wkStepName">Step <b>1</b> of 3 &middot; About you</p>
+        <!-- 1 · NAME -->
+        <section class="wk-q" data-q="name" data-type="text" data-req data-title="First things first, what's your <em>full name</em>?">
+          <div class="wk-qh"><span class="wk-qn"><b class="wk-n"></b><i class="fa-solid fa-arrow-right"></i></span><h2></h2></div>
+          <div class="wk-body-q">
+            <input class="wk-in" type="text" id="wkName" name="name" maxlength="100" autocomplete="name" autocapitalize="words" placeholder="Type your name here" enterkeyhint="next" aria-label="Your full name">
+            <div class="wk-err" role="alert"></div>
+            <div class="wk-act"><button type="button" class="wk-btn pri" data-ok>OK <i class="fa-solid fa-check"></i></button><span class="wk-hintkey">press <kbd>Enter</kbd></span></div>
+          </div>
+        </section>
 
-            <!-- STEP 1 -->
-            <section class="wk-step on" data-step="1">
-              <h2>Let's start with you</h2>
-              <p class="wk-sub">So we can find you when it's your turn.</p>
-              <div class="wk-f" data-req>
-                <label for="wkName">Full name</label>
-                <input type="text" id="wkName" name="name" maxlength="100" autocomplete="name" placeholder="e.g. Riya Patel" enterkeyhint="next">
-                <div class="wk-err" id="wkNameErr">Please enter your full name.</div>
-              </div>
-              <div class="wk-f" data-req>
-                <label for="wkPhone">Mobile number</label>
-                <input type="tel" id="wkPhone" name="phone" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="e.g. 98765 43210" enterkeyhint="next">
-                <div class="wk-err" id="wkPhoneErr">Please enter your mobile number.</div>
-              </div>
-              <div class="wk-f" data-req>
-                <label for="wkEmail">Email address</label>
-                <input type="email" id="wkEmail" name="email" maxlength="190" inputmode="email" autocomplete="email" placeholder="you@example.com" enterkeyhint="next">
-                <div class="wk-err">Please enter a valid email address.</div>
-              </div>
-              <div class="wk-f" data-req data-group="status">
-                <span class="wk-lbl" id="lblStatus">I am currently a&hellip;</span>
-                <div class="wk-chips" role="radiogroup" aria-labelledby="lblStatus"><?php $chips('status', $statuses); ?></div>
-                <div class="wk-err">Please pick one.</div>
-              </div>
-              <div class="wk-f">
-                <label for="wkQual">Qualification / college <small>(optional)</small></label>
-                <input type="text" id="wkQual" name="qualification" maxlength="150" placeholder="e.g. BCA, 2nd year, RK University">
-              </div>
-              <div class="wk-f">
-                <label for="wkCity">City / area <small>(optional)</small></label>
-                <input type="text" id="wkCity" name="city" maxlength="100" autocomplete="address-level2" placeholder="e.g. Rajkot, Morbi, Gondal">
-              </div>
-            </section>
+        <!-- 2 · PHONE -->
+        <section class="wk-q" data-q="phone" data-type="text" data-req data-title="Nice to meet you, <em>{name}</em>! What's your mobile number?">
+          <div class="wk-qh"><span class="wk-qn"><b class="wk-n"></b><i class="fa-solid fa-arrow-right"></i></span><h2></h2></div>
+          <p class="wk-sub">Our counsellor will use it to call you back with fees and batch details.</p>
+          <div class="wk-body-q">
+            <input class="wk-in" type="tel" id="wkPhone" name="phone" inputmode="numeric" pattern="[0-9]*" autocomplete="tel-national" placeholder="9876543210" enterkeyhint="next" aria-label="Your mobile number">
+            <div class="wk-err" role="alert"></div>
+            <div class="wk-act"><button type="button" class="wk-btn pri" data-ok>OK <i class="fa-solid fa-check"></i></button><span class="wk-hintkey">press <kbd>Enter</kbd></span></div>
+          </div>
+        </section>
 
-            <!-- STEP 2 -->
-            <section class="wk-step" data-step="2">
-              <h2>What would you like to learn?</h2>
-              <p class="wk-sub">Pick anything that interests you. You can choose more than one.</p>
-              <div class="wk-f" data-req data-group="interest">
-                <span class="wk-lbl" id="lblInterest">Areas you are interested in</span>
-                <div class="wk-chips" aria-labelledby="lblInterest"><?php $chips('interest', $interests, 'checkbox'); ?></div>
-                <div class="wk-err">Please choose at least one.</div>
-              </div>
-              <div class="wk-f" data-req>
-                <label for="wkCourse">Which course are you inquiring about?</label>
-                <select id="wkCourse" name="course">
-                  <option value="" selected disabled>Select a course</option>
-                  <?php foreach ($courses as $group => $list): ?>
-                    <optgroup label="<?= $h($group) ?>"><?php foreach ($list as $c): ?><option><?= $h($c) ?></option><?php endforeach; ?></optgroup>
-                  <?php endforeach; ?>
-                  <option>Not sure yet - need guidance</option>
-                </select>
-                <div class="wk-err">Please select a course.</div>
-              </div>
-              <div class="wk-f">
-                <span class="wk-lbl" id="lblGoal">What is your goal? <small>(optional)</small></span>
-                <div class="wk-chips" role="radiogroup" aria-labelledby="lblGoal"><?php $chips('goal', $goals); ?></div>
-              </div>
-            </section>
+        <!-- 3 · EMAIL -->
+        <section class="wk-q" data-q="email" data-type="text" data-req data-title="And your <em>email</em>, {name}?">
+          <div class="wk-qh"><span class="wk-qn"><b class="wk-n"></b><i class="fa-solid fa-arrow-right"></i></span><h2></h2></div>
+          <p class="wk-sub">We'll only use it to send your course details.</p>
+          <div class="wk-body-q">
+            <input class="wk-in" type="email" id="wkEmail" name="email" maxlength="190" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="name@example.com" enterkeyhint="next" aria-label="Your email address">
+            <div class="wk-err" role="alert"></div>
+            <div class="wk-act"><button type="button" class="wk-btn pri" data-ok>OK <i class="fa-solid fa-check"></i></button><span class="wk-hintkey">press <kbd>Enter</kbd></span></div>
+          </div>
+        </section>
 
-            <!-- STEP 3 -->
-            <section class="wk-step" data-step="3">
-              <h2>Almost done</h2>
-              <p class="wk-sub">A few last details help us guide you better.</p>
-              <div class="wk-f">
-                <span class="wk-lbl" id="lblStart">When do you want to start? <small>(optional)</small></span>
-                <div class="wk-chips" role="radiogroup" aria-labelledby="lblStart"><?php $chips('start', $starts); ?></div>
-              </div>
-              <div class="wk-f">
-                <span class="wk-lbl" id="lblSource">How did you hear about us? <small>(optional)</small></span>
-                <div class="wk-chips" role="radiogroup" aria-labelledby="lblSource"><?php $chips('source', $sources); ?></div>
-              </div>
-              <div class="wk-f">
-                <label for="wkMsg">Anything else you'd like to ask? <small>(optional)</small></label>
-                <textarea id="wkMsg" name="message" maxlength="4000" placeholder="Fees, timings, placements, anything&hellip;"></textarea>
-              </div>
-              <div class="wk-f" data-req data-group="consent">
-                <label class="wk-consent" for="wkConsent">
-                  <input type="checkbox" id="wkConsent" name="consent" value="1">
-                  <span>I agree that Codeksha may contact me by phone, WhatsApp or email about courses. We never share your details.</span>
-                </label>
-                <div class="wk-err">Please tick this box so we can contact you.</div>
-              </div>
-            </section>
+        <!-- 4 · STATUS -->
+        <section class="wk-q" data-q="status" data-type="choice" data-req data-title="{name}, what describes you <em>best</em> right now?">
+          <div class="wk-qh"><span class="wk-qn"><b class="wk-n"></b><i class="fa-solid fa-arrow-right"></i></span><h2></h2></div>
+          <p class="wk-sub">Tap one.</p>
+          <div class="wk-body-q">
+            <div class="wk-opts" role="radiogroup" aria-label="What describes you best"><?php $opts('status', $statuses); ?></div>
+            <div class="wk-err" role="alert"></div>
+          </div>
+        </section>
 
-            <div class="wk-nav">
-              <button type="button" class="wk-btn sec" id="wkBack" hidden>Back</button>
-              <button type="button" class="wk-btn pri" id="wkNext">Continue</button>
-              <button type="submit" class="wk-btn pri" id="wkSubmit" hidden>Submit</button>
+        <!-- 5 · ABOUT (optional) -->
+        <section class="wk-q" data-q="about" data-type="text" data-title="Tell us a bit about your <em>studies</em>">
+          <div class="wk-qh"><span class="wk-qn"><b class="wk-n"></b><i class="fa-solid fa-arrow-right"></i></span><h2></h2></div>
+          <p class="wk-sub">Both optional. This just helps us suggest the right course.</p>
+          <div class="wk-body-q wk-pair">
+            <div><label class="wk-lab" for="wkQual">Qualification / college</label><input class="wk-in" type="text" id="wkQual" name="qualification" maxlength="150" placeholder="e.g. BCA, 2nd year, RK University" enterkeyhint="next"></div>
+            <div><label class="wk-lab" for="wkCity">City / area</label><input class="wk-in" type="text" id="wkCity" name="city" maxlength="100" autocomplete="address-level2" placeholder="e.g. Rajkot, Morbi, Gondal" enterkeyhint="next"></div>
+            <div class="wk-act" style="margin-top:4px"><button type="button" class="wk-btn pri" data-ok>OK <i class="fa-solid fa-check"></i></button><button type="button" class="wk-skip" data-skip>Skip</button></div>
+          </div>
+        </section>
+
+        <!-- 6 · INTEREST -->
+        <section class="wk-q" data-q="interest" data-type="multi" data-req data-title="What would you love to <em>learn</em>?">
+          <div class="wk-qh"><span class="wk-qn"><b class="wk-n"></b><i class="fa-solid fa-arrow-right"></i></span><h2></h2></div>
+          <p class="wk-sub">Pick as many as you like.</p>
+          <div class="wk-body-q">
+            <div class="wk-opts" role="group" aria-label="Areas you are interested in"><?php $opts('interest', $interests, 'checkbox'); ?></div>
+            <div class="wk-err" role="alert"></div>
+            <div class="wk-act"><button type="button" class="wk-btn pri" data-ok>Continue <i class="fa-solid fa-arrow-right"></i></button><span class="wk-hintkey">press <kbd>Enter</kbd></span></div>
+          </div>
+        </section>
+
+        <!-- 7 · COURSE -->
+        <section class="wk-q" data-q="course" data-type="choice" data-req data-title="Which course caught your <em>eye</em>?">
+          <div class="wk-qh"><span class="wk-qn"><b class="wk-n"></b><i class="fa-solid fa-arrow-right"></i></span><h2></h2></div>
+          <p class="wk-sub">Tap one. Not sure yet? Pick the last option and we'll guide you.</p>
+          <div class="wk-body-q">
+            <div class="wk-opts" id="wkCourses" role="radiogroup" aria-label="Course you are inquiring about">
+              <?php $L = range('A', 'Z'); $n = 0; foreach ($courses as $group => $list): ?>
+                <div class="wk-gh" data-group="<?= $h($group) ?>"><?= $h($group) ?></div>
+                <?php foreach ($list as $c => $dur): ?>
+                  <label class="wk-opt" data-group="<?= $h($group) ?>"><input type="radio" name="course" value="<?= $h($c) ?>" data-dur="<?= $h($dur) ?>"><span class="wk-opt-in"><kbd><?= $L[$n++] ?></kbd><b><?= $h($c) ?></b><small><?= $h($dur) ?></small><em class="wk-chk fa-solid fa-check"></em></span></label>
+                <?php endforeach; ?>
+              <?php endforeach; ?>
+              <div class="wk-gh" data-group="_">Not decided?</div>
+              <label class="wk-opt" data-group="_"><input type="radio" name="course" value="Not sure yet - need guidance" data-dur=""><span class="wk-opt-in"><kbd><?= $L[$n++] ?></kbd><b>Not sure yet, I need guidance</b><em class="wk-chk fa-solid fa-check"></em></span></label>
             </div>
+            <div class="wk-pick" id="wkPick" role="status" aria-live="polite"></div>
+            <div class="wk-err" role="alert"></div>
+          </div>
+        </section>
+
+        <!-- 8 · GOAL (optional) -->
+        <section class="wk-q" data-q="goal" data-type="choice" data-title="What's your big <em>goal</em>?">
+          <div class="wk-qh"><span class="wk-qn"><b class="wk-n"></b><i class="fa-solid fa-arrow-right"></i></span><h2></h2></div>
+          <p class="wk-sub">Optional, but it helps us advise you better.</p>
+          <div class="wk-body-q">
+            <div class="wk-opts" role="radiogroup" aria-label="Your goal"><?php $opts('goal', $goals); ?></div>
+            <div class="wk-act"><button type="button" class="wk-skip" data-skip>Skip</button></div>
+          </div>
+        </section>
+
+        <!-- 9 · START (optional) -->
+        <section class="wk-q" data-q="start" data-type="choice" data-title="When would you like to <em>start</em>?">
+          <div class="wk-qh"><span class="wk-qn"><b class="wk-n"></b><i class="fa-solid fa-arrow-right"></i></span><h2></h2></div>
+          <p class="wk-sub">No pressure, just a rough idea.</p>
+          <div class="wk-body-q">
+            <div class="wk-opts" role="radiogroup" aria-label="When you want to start"><?php $opts('start', $starts); ?></div>
+            <div class="wk-act"><button type="button" class="wk-skip" data-skip>Skip</button></div>
+          </div>
+        </section>
+
+        <!-- 10 · SOURCE (optional) -->
+        <section class="wk-q" data-q="source" data-type="choice" data-title="How did you find <em>Codeksha</em>?">
+          <div class="wk-qh"><span class="wk-qn"><b class="wk-n"></b><i class="fa-solid fa-arrow-right"></i></span><h2></h2></div>
+          <p class="wk-sub">Just curious!</p>
+          <div class="wk-body-q">
+            <div class="wk-opts" role="radiogroup" aria-label="How you heard about us"><?php $opts('source', $sources); ?></div>
+            <div class="wk-act"><button type="button" class="wk-skip" data-skip>Skip</button></div>
+          </div>
+        </section>
+
+        <!-- 11 · MESSAGE (optional) -->
+        <section class="wk-q" data-q="message" data-type="textarea" data-title="Anything you'd like to <em>ask</em> us?">
+          <div class="wk-qh"><span class="wk-qn"><b class="wk-n"></b><i class="fa-solid fa-arrow-right"></i></span><h2></h2></div>
+          <p class="wk-sub">Fees, timings, placements, anything. Optional.</p>
+          <div class="wk-body-q">
+            <textarea class="wk-in" id="wkMsg" name="message" maxlength="4000" placeholder="Type your question here" aria-label="Your question"></textarea>
+            <div class="wk-act"><button type="button" class="wk-btn pri" data-ok>OK <i class="fa-solid fa-check"></i></button><button type="button" class="wk-skip" data-skip>Skip</button></div>
+          </div>
+        </section>
+
+        <!-- 12 · CONSENT + SUBMIT -->
+        <section class="wk-q" data-q="consent" data-type="consent" data-req data-title="Last step, {name}! Can we <em>contact</em> you?">
+          <div class="wk-qh"><span class="wk-qn"><b class="wk-n"></b><i class="fa-solid fa-arrow-right"></i></span><h2></h2></div>
+          <div class="wk-body-q">
+            <label class="wk-consent" for="wkConsent">
+              <input type="checkbox" id="wkConsent" name="consent" value="1">
+              <span>Yes, Codeksha may contact me by phone, WhatsApp or email about courses. We never share your details.</span>
+            </label>
+            <div class="wk-err" role="alert"></div>
+            <div class="wk-act"><button type="submit" class="wk-btn pri big" id="wkSubmit">Submit <i class="fa-solid fa-paper-plane"></i></button></div>
             <p class="wk-note" id="wkNote" role="alert"></p>
           </div>
+        </section>
 
-          <div class="wk-done" id="wkDone" role="status" aria-live="polite">
-            <div class="wk-tick"><i class="fa-solid fa-check"></i></div>
-            <h2 id="wkDoneTitle">Thank you!</h2>
-            <p>Your details are saved. Please take a seat &mdash; our counsellor will be with you shortly.</p>
-            <button type="button" class="wk-btn sec" id="wkAgain" style="width:100%">Submit another response</button>
-          </div>
-        </form>
-      </div>
-
-      <div class="wk-batches"><b>Batch timings &middot; Monday to Friday</b><span><i>Morning</i> 7&ndash;9 AM &middot; 8&ndash;10 AM &middot; 9&ndash;11 AM</span><span><i>Evening</i> 6&ndash;8 PM &middot; 7&ndash;9 PM &middot; 8&ndash;10 PM</span></div>
-      <p class="wk-foot">Codeksha &middot; A-1110, RK Iconic, Near Sheetal Park, 150 Feet Ring Rd, Rajkot<br>
-        <a href="tel:+916355559016">+91 63555 59016</a> &middot; <a href="mailto:info@codeksha.com">info@codeksha.com</a></p>
+        <!-- DONE -->
+        <section class="wk-q wk-done" data-q="done" data-type="done" role="status" aria-live="polite">
+          <div class="wk-tick"><i class="fa-solid fa-check"></i></div>
+          <h2 id="wkDoneTitle">Thank you!</h2>
+          <p>Your details are saved. Please take a seat. Our counsellor will be with you shortly.</p>
+          <div class="wk-chips" id="wkRecap"></div>
+          <div class="wk-batches"><b>Batch timings &middot; Monday to Friday</b><span><i>Morning</i> 7&ndash;9 AM &middot; 8&ndash;10 AM &middot; 9&ndash;11 AM</span><span><i>Evening</i> 6&ndash;8 PM &middot; 7&ndash;9 PM &middot; 8&ndash;10 PM</span></div>
+          <div class="wk-act" style="justify-content:center"><button type="button" class="wk-btn sec" id="wkAgain">Next student <i class="fa-solid fa-rotate-right"></i></button></div>
+          <p class="wk-foot">Codeksha &middot; A-1110, RK Iconic, Near Sheetal Park, 150 Feet Ring Rd, Rajkot<br><a href="tel:+916355559016">+91 63555 59016</a> &middot; <a href="mailto:info@codeksha.com">info@codeksha.com</a></p>
+        </section>
+      </form>
     </main>
 
     <script>
       (function () {
         var form = document.getElementById('wkForm');
-        var steps = [].slice.call(form.querySelectorAll('.wk-step'));
-        var bars = form.querySelectorAll('.wk-steps i');
-        var names = ['About you', 'Your interest', 'Final details'];
-        var cur = 0;
+        var Qs = [].slice.call(form.querySelectorAll('.wk-q'));
+        var order = Qs.filter(function (q) { var t = q.dataset.type; return t !== 'welcome' && t !== 'done'; });   // numbered questions
+        var TOTAL = order.length;
+        var bar = document.getElementById('wkBar'), count = document.getElementById('wkCount'), backBtn = document.getElementById('wkBack');
         var $ = function (id) { return document.getElementById(id); };
-        var back = $('wkBack'), next = $('wkNext'), submit = $('wkSubmit'), note = $('wkNote');
+        var cur = 0, busy = false, interestGroup = <?= json_encode($interestGroup) ?>;
 
+        // ---------- validators ----------
         function phoneError(v) {
           v = (v || '').trim();
           if (!v) return 'Please enter your mobile number.';
           var digits = v.replace(/\D/g, '');
-          if (!/^\+?[0-9\s()\-]{8,20}$/.test(v) || digits.length < 8 || digits.length > 15) return 'Enter a valid mobile number (8-15 digits).';
+          if (!/^\+?[0-9\s()\-]{8,20}$/.test(v) || digits.length < 8 || digits.length > 15) return 'Enter a valid mobile number (8 to 15 digits).';
           if (/^(\d)\1+$/.test(digits)) return 'That does not look like a real phone number.';
           var nat = digits.replace(/^(0091|91|0)/, '');
           var foreign = v.charAt(0) === '+' && digits.indexOf('91') !== 0;
           if (!foreign && nat.length === 10 && !/^[6-9]/.test(nat)) return 'Indian mobile numbers start with 6, 7, 8 or 9.';
           return '';
         }
-
-        // Names: letters (any language) with spaces, dots, apostrophes and hyphens. No digits or other symbols.
         var NAME_OK = /^[\p{L}\p{M}]+(?:[\s.'’-]+[\p{L}\p{M}]+)*\.?$/u;
         function nameError(v) {
           v = (v || '').replace(/\s+/g, ' ').trim();
           if (v.length < 2) return 'Please enter your full name.';
           if (/\d/.test(v)) return 'Your name can only have letters, not numbers.';
-          if (!NAME_OK.test(v)) return "Please use letters only (spaces, dots, apostrophes and hyphens are fine).";
+          if (!NAME_OK.test(v)) return 'Please use letters only (spaces, dots, apostrophes and hyphens are fine).';
           return '';
         }
-
-        function setBad(box, bad, msg) {
-          box.classList.toggle('bad', bad);
-          if (bad && msg) { var e = box.querySelector('.wk-err'); if (e) e.textContent = msg; }
-        }
-        function validStep(i) {
-          var ok = true, first = null;
-          [].forEach.call(steps[i].querySelectorAll('.wk-f[data-req]'), function (box) {
-            var bad = false, msg = '';
-            var g = box.getAttribute('data-group');
-            if (g === 'status') bad = !form.querySelector('input[name=status]:checked');
-            else if (g === 'interest') bad = !form.querySelector('input[name="interest[]"]:checked');
-            else if (g === 'consent') bad = !$('wkConsent').checked;
-            else {
-              var el = box.querySelector('input,select');
-              var v = (el.value || '').trim();
-              if (el.id === 'wkName') { msg = nameError(v); bad = !!msg; }
-              else if (el.id === 'wkPhone') { msg = phoneError(v); bad = !!msg; }
-              else if (el.id === 'wkEmail') bad = !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
-              else bad = !v;
-            }
-            setBad(box, bad, msg);
-            if (bad) { ok = false; if (!first) first = box; }
-          });
-          if (first) {
-            first.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            var f = first.querySelector('input:not([type=radio]):not([type=checkbox]),select');
-            if (f) f.focus({ preventScroll: true });
+        function checked(name) { return form.querySelector('input[name="' + name + '"]:checked'); }
+        function errorFor(q) {
+          switch (q.dataset.q) {
+            case 'name': return nameError($('wkName').value);
+            case 'phone': return phoneError($('wkPhone').value);
+            case 'email': return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('wkEmail').value.trim()) ? '' : 'Please enter a valid email address, like name@example.com.';
+            case 'status': return checked('status') ? '' : 'Please tap one option to continue.';
+            case 'interest': return form.querySelector('input[name="interest[]"]:checked') ? '' : 'Please pick at least one.';
+            case 'course': return checked('course') ? '' : 'Please choose a course to continue.';
+            case 'consent': return $('wkConsent').checked ? '' : 'Please tick the box so we can contact you.';
           }
-          return ok;
+          return '';
         }
-        function show(i) {
-          cur = i;
-          steps.forEach(function (s, n) { s.classList.toggle('on', n === i); });
-          [].forEach.call(bars, function (b, n) { b.classList.toggle('on', n <= i); });
-          $('wkStepName').innerHTML = 'Step <b>' + (i + 1) + '</b> of 3 &middot; ' + names[i];
-          back.hidden = i === 0;
-          next.hidden = i === steps.length - 1;
-          submit.hidden = i !== steps.length - 1;
-          note.classList.remove('show');
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+        function showError(q, msg) {
+          var e = q.querySelector('.wk-err'); if (!e) return;
+          e.className = 'wk-err'; void e.offsetWidth;
+          e.innerHTML = msg ? '<i class="fa-solid fa-circle-exclamation"></i><span></span>' : '';
+          if (msg) { e.querySelector('span').textContent = msg; e.className = 'wk-err show'; }
         }
-        next.addEventListener('click', function () { if (validStep(cur)) show(cur + 1); });
-        back.addEventListener('click', function () { if (cur > 0) show(cur - 1); });
-        // Enter key moves forward instead of submitting early
-        form.addEventListener('keydown', function (e) {
-          if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA' && cur < steps.length - 1) { e.preventDefault(); next.click(); }
+
+        // ---------- helpers ----------
+        function firstName() { var n = ($('wkName').value || '').replace(/\s+/g, ' ').trim().split(' ')[0] || ''; return n.charAt(0).toUpperCase() + n.slice(1); }
+        function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+        function setTitles() {
+          var fn = esc(firstName() || 'there');
+          order.forEach(function (q, i) {
+            q.querySelector('.wk-n').textContent = i + 1;
+            q.querySelector('h2').innerHTML = (q.dataset.title || '').replace(/\{name\}/g, fn);
+          });
+        }
+        function progress(i) {
+          var n = Qs[i].dataset.type;
+          var idx = order.indexOf(Qs[i]);
+          var pct = n === 'done' ? 100 : idx < 0 ? 0 : Math.round(idx / TOTAL * 100);
+          bar.style.width = pct + '%'; bar.classList.toggle('zero', pct === 0);
+          count.textContent = idx >= 0 ? (idx + 1) + ' / ' + TOTAL : '';
+          backBtn.hidden = !(idx > 0);
+        }
+        // put the courses the visitor asked about first, other groups after
+        function arrangeCourses() {
+          var box = $('wkCourses'), picked = [].map.call(form.querySelectorAll('input[name="interest[]"]:checked'), function (i) { return interestGroup[i.value]; }).filter(Boolean);
+          var groups = [].slice.call(box.querySelectorAll('.wk-gh')).filter(function (g) { return g.dataset.group !== '_'; });
+          var rank = function (g) { return picked.indexOf(g.dataset.group) >= 0 ? 0 : 1; };
+          groups.sort(function (a, b) { return rank(a) - rank(b); });
+          var tail = box.querySelector('.wk-gh[data-group="_"]');
+          var L = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', n = 0;
+          groups.forEach(function (g) {
+            g.classList.toggle('faded', picked.length > 0 && rank(g) === 1);
+            box.insertBefore(g, tail);
+            [].slice.call(box.querySelectorAll('.wk-opt[data-group="' + g.dataset.group.replace(/"/g, '') + '"]')).forEach(function (o) { box.insertBefore(o, tail); });
+          });
+          [].forEach.call(box.querySelectorAll('.wk-opt kbd'), function (k) { k.textContent = L.charAt(n++); });
+          // letters follow the on-screen order
+        }
+
+        // ---------- navigation ----------
+        function go(i, dir) {
+          if (i < 0 || i >= Qs.length) return;
+          setTitles();
+          if (Qs[i].dataset.q === 'course') arrangeCourses();
+          Qs.forEach(function (q, n) { q.classList.remove('on', 'fwd', 'rev'); if (n === i) q.classList.add('on', dir < 0 ? 'rev' : 'fwd'); });
+          cur = i; busy = false;
+          progress(i);
+          window.scrollTo(0, 0);
+          var f = Qs[i].querySelector('input.wk-in, textarea.wk-in');
+          if (f) setTimeout(function () { f.focus({ preventScroll: true }); }, 360);
+        }
+        function next() {
+          var q = Qs[cur];
+          if (q.dataset.req !== undefined) {
+            var msg = errorFor(q);
+            if (msg) { showError(q, msg); var f = q.querySelector('input.wk-in'); if (f) f.focus({ preventScroll: true }); return false; }
+          }
+          showError(q, '');
+          if (q.dataset.q === 'name') {   // "riya patel" -> "Riya Patel"
+            var nm = $('wkName'); nm.value = nm.value.replace(/\s+/g, ' ').trim().replace(/(^|[\s'’-])(\p{L})/gu, function (m, a, b) { return a + b.toUpperCase(); });
+          }
+          if (cur < Qs.length - 1) go(cur + 1, 1);
+          return true;
+        }
+
+        // buttons
+        form.addEventListener('click', function (e) {
+          var b = e.target.closest('[data-start],[data-ok],[data-skip]');
+          if (!b) return;
+          if (b.hasAttribute('data-start')) go(1, 1); else next();
+        });
+        backBtn.addEventListener('click', function () { var idx = order.indexOf(Qs[cur]); if (idx > 0) go(cur - 1, -1); });
+
+        // auto-advance on single-choice questions (after a short beat so the tap registers)
+        form.addEventListener('change', function (e) {
+          var t = e.target, q = t.closest('.wk-q'); if (!q) return;
+          showError(q, '');
+          if (t.type === 'radio' && q.dataset.type === 'choice' && !busy) {
+            busy = true;
+            if (t.name === 'course') {
+              var p = $('wkPick'), dur = t.dataset.dur;
+              p.innerHTML = '<i class="fa-solid fa-circle-check"></i><span>' + (dur ? 'Great pick! <b>' + esc(t.value) + '</b> &middot; ' + esc(dur) + ' &middot; live classroom in Rajkot' : 'No problem, our counsellor will guide you.') + '</span>';
+              p.classList.add('on');
+            }
+            var idx = cur;
+            setTimeout(function () { if (cur === idx) next(); busy = false; }, t.name === 'course' ? 850 : 380);
+          }
         });
         // keep digits and symbols out of the name field as the visitor types or pastes
         $('wkName').addEventListener('input', function () {
           var clean = this.value.replace(/[^\p{L}\p{M}\s.'’-]/gu, '');
-          if (clean !== this.value) { var box = this.closest('.wk-f'); this.value = clean; setTimeout(function () { setBad(box, true, 'Your name can only have letters, not numbers.'); }, 0); }
+          if (clean !== this.value) { this.value = clean; showError(this.closest('.wk-q'), 'Your name can only have letters, not numbers.'); }
         });
-        // clear red state as the visitor fixes a field
-        form.addEventListener('input', function (e) { var b = e.target.closest('.wk-f'); if (b) b.classList.remove('bad'); });
-        form.addEventListener('change', function (e) { var b = e.target.closest('.wk-f'); if (b) b.classList.remove('bad'); });
+        $('wkName').addEventListener('input', function () { setTitles(); });
+        // mobile number: digits only (typed, pasted or autofilled). "+91 98245 67819" becomes 919824567819.
+        var ph = $('wkPhone');
+        ph.addEventListener('input', function () {
+          var raw = ph.value, clean = raw.replace(/\D/g, '').slice(0, 12);
+          if (clean !== raw) ph.value = clean;
+          // tell them only when something other than digits (or a harmless + / space / dash in a pasted number) was removed
+          showError(ph.closest('.wk-q'), /[^\d+\s()-]/.test(raw) ? 'Numbers only, please.' : '');
+        });
 
+        // keyboard: Enter = next, A/B/C... = pick that option
+        document.addEventListener('keydown', function (e) {
+          if (Qs[cur].dataset.type === 'done' || e.ctrlKey || e.metaKey || e.altKey) return;
+          var tag = (e.target.tagName || '').toLowerCase(), q = Qs[cur], type = q.dataset.type;
+          if (e.key === 'Enter') {
+            if (tag === 'textarea' || tag === 'button' || tag === 'a') return;
+            if (type === 'welcome') { e.preventDefault(); go(1, 1); }
+            else if (type === 'consent') { e.preventDefault(); $('wkSubmit').click(); }
+            else if (type !== 'choice') { e.preventDefault(); next(); }
+            else if (checked(q.dataset.q)) { e.preventDefault(); next(); }
+            return;
+          }
+          var isLetter = e.key.length === 1 && /[a-z]/i.test(e.key);
+          var typing = tag === 'textarea' || (tag === 'input' && ['radio', 'checkbox'].indexOf(e.target.type) < 0);
+          if (isLetter && (type === 'choice' || type === 'multi') && !typing) {
+            var i = e.key.toUpperCase().charCodeAt(0) - 65, opts = [].slice.call(q.querySelectorAll('.wk-opt'));
+            if (opts[i]) { e.preventDefault(); opts[i].querySelector('input').click(); }
+          }
+        });
+
+        // ---------- submit ----------
+        function confetti() {
+          var box = document.createElement('div'); box.className = 'wk-confetti'; document.body.appendChild(box);
+          var cols = ['#1766FF', '#7fa9ff', '#FFD43B', '#000', '#fff'];
+          for (var k = 0; k < 70; k++) {
+            var s = document.createElement('span');
+            s.style.left = Math.random() * 100 + 'vw'; s.style.background = cols[k % cols.length];
+            s.style.border = '1px solid rgba(0,0,0,.35)';
+            s.style.setProperty('--dx', (Math.random() * 200 - 100) + 'px'); s.style.setProperty('--rot', (Math.random() * 900 - 450) + 'deg');
+            s.style.animationDuration = (2.2 + Math.random() * 1.8) + 's'; s.style.animationDelay = (Math.random() * .5) + 's';
+            box.appendChild(s);
+          }
+          setTimeout(function () { box.remove(); }, 5200);
+        }
         form.addEventListener('submit', function (e) {
           e.preventDefault();
-          for (var i = 0; i < steps.length; i++) { if (!validStep(i)) { show(i); validStep(i); return; } }
-          submit.disabled = true; submit.textContent = 'Sending...';
+          for (var i = 0; i < order.length; i++) {
+            var msg = order[i].dataset.req !== undefined ? errorFor(order[i]) : '';
+            if (msg) { go(Qs.indexOf(order[i]), -1); showError(order[i], msg); return; }
+          }
+          var sub = $('wkSubmit'), note = $('wkNote');
+          note.classList.remove('show');
+          sub.disabled = true; sub.innerHTML = 'Sending&hellip;';
           fetch('/submit', { method: 'POST', headers: { 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' }, body: new FormData(form) })
             .then(function (r) { return r.json(); })
             .then(function (d) {
               if (d && d.ok) {
-                var first = ($('wkName').value || '').trim().split(/\s+/)[0];
-                $('wkDoneTitle').textContent = first ? 'Thank you, ' + first + '!' : 'Thank you!';
-                $('wkFlow').style.display = 'none';
-                $('wkDone').classList.add('on');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-                setTimeout(function () { if ($('wkDone').classList.contains('on')) location.reload(); }, 60000); // ready for the next student
+                $('wkDoneTitle').textContent = firstName() ? 'Thank you, ' + firstName() + '!' : 'Thank you!';
+                var chips = [], c = checked('course');
+                if (c) chips.push('<span><i class="fa-solid fa-graduation-cap"></i> ' + esc(c.value) + '</span>');
+                [].forEach.call(form.querySelectorAll('input[name="interest[]"]:checked'), function (i) { chips.push('<span><i class="fa-solid fa-star"></i> ' + esc(i.value) + '</span>'); });
+                $('wkRecap').innerHTML = chips.join('');
+                go(Qs.length - 1, 1);
+                bar.style.width = '100%'; bar.classList.remove('zero'); count.textContent = ''; backBtn.hidden = true;
+                confetti();
+                setTimeout(function () { if (Qs[cur].dataset.type === 'done') location.reload(); }, 60000);   // ready for the next student
               } else {
-                note.textContent = (d && d.message) || 'Something went wrong. Please try again.';
-                note.classList.add('show');
+                var m = (d && d.message) || 'Something went wrong. Please try again.';
+                var target = /phone|mobile|number/i.test(m) ? 'phone' : /email/i.test(m) ? 'email' : /name/i.test(m) ? 'name' : '';
+                if (target) { var q = form.querySelector('.wk-q[data-q="' + target + '"]'); go(Qs.indexOf(q), -1); showError(q, m); }
+                else { note.textContent = m; note.classList.add('show'); }
               }
             })
             .catch(function () { note.textContent = 'Network error. Please check your connection and try again.'; note.classList.add('show'); })
-            .then(function () { submit.disabled = false; submit.textContent = 'Submit'; });
+            .then(function () { sub.disabled = false; sub.innerHTML = 'Submit <i class="fa-solid fa-paper-plane"></i>'; });
         });
         $('wkAgain').addEventListener('click', function () { location.reload(); });
 
         // the anti-spam token expires after 2 hours: refresh an untouched form so a tablet left open keeps working
-        setTimeout(function () { if (!$('wkName').value && cur === 0) location.reload(); }, 90 * 60 * 1000);
-        if (window.lucide) lucide.createIcons();
+        setTimeout(function () { if (!$('wkName').value && cur <= 1) location.reload(); }, 90 * 60 * 1000);
+        setTitles(); progress(0);
       })();
     </script>
   </body>
