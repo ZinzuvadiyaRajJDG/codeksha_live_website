@@ -33,31 +33,29 @@
       <a href="/" class="logo" aria-label="Codeksha home"><img src="/assets/loc/img/codeksha-logo.png" alt="Codeksha" width="102" height="40"></a>
       <ul class="nav-links">
         <li><a href="/">Home</a></li>
-        <li><a href="/about-us/">About</a></li>
-        <li><a href="#courses">Courses</a></li>
-        <li><a href="#categories">Categories</a></li>
-        <li><a href="#mentors">Mentors</a></li>
-        <li><a href="#stories">Reviews</a></li>
-        <li><a href="#faq">FAQs</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="/about-us/">About Us</a></li>
+        <li><a href="/courses/">All Courses</a></li>
+        <li><a href="/gallery/">Gallery</a></li>
+        <li><a href="/faqs/">FAQs</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/contact/">Contact</a></li>
       </ul>
       <div class="nav-cta">
-        <a href="#contact" class="btn btn-blue">Book a Free Demo <span class="arr">→</span></a>
+        <a href="/book-demo/" class="btn btn-blue">Book a Free Demo <span class="arr">→</span></a>
         <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span></button>
       </div>
     </nav>
     <div class="mobile-menu" id="mobileMenu" hidden>
       <ul>
         <li><a href="/">Home <span>→</span></a></li>
-        <li><a href="/about-us/">About <span>→</span></a></li>
-        <li><a href="#courses">Courses <span>→</span></a></li>
-        <li><a href="#categories">Categories <span>→</span></a></li>
-        <li><a href="#mentors">Mentors <span>→</span></a></li>
-        <li><a href="#stories">Reviews <span>→</span></a></li>
-        <li><a href="#faq">FAQs <span>→</span></a></li>
-        <li><a href="#contact">Contact <span>→</span></a></li>
+        <li><a href="/about-us/">About Us <span>→</span></a></li>
+        <li><a href="/courses/">All Courses <span>→</span></a></li>
+        <li><a href="/gallery/">Gallery <span>→</span></a></li>
+        <li><a href="/faqs/">FAQs <span>→</span></a></li>
+        <li><a href="/blog/">Blog <span>→</span></a></li>
+        <li><a href="/contact/">Contact <span>→</span></a></li>
       </ul>
-      <a href="#contact" class="btn btn-blue">Book a Free Demo <span class="arr">→</span></a>
+      <a href="/book-demo/" class="btn btn-blue">Book a Free Demo <span class="arr">→</span></a>
     </div>
   </div>
 </header>
@@ -75,10 +73,10 @@
         <a href="#courses" class="btn btn-line">Explore Courses</a>
       </div>
       <div class="proof">
-        <div class="stars" aria-label="Rated 4.85 out of 5">
+        <div class="stars" aria-label="Rated 5 out of 5">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4L1.5 9.6 9 8.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4L1.5 9.6 9 8.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4L1.5 9.6 9 8.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4L1.5 9.6 9 8.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4L1.5 9.6 9 8.9z"/></svg>
         </div>
-        <p class="proof-txt"><b>4.85</b> rating · <mark class="hl">15+ Real Developers</mark> will teach you</p>
+        <p class="proof-txt"><b>5</b> rating · <mark class="hl">15+ Courses</mark> to choose from</p>
       </div>
       <div class="chips" aria-label="What you'll learn">
         <span class="chip">HTML/CSS</span><span class="chip">JavaScript</span><span class="chip">PHP</span><span class="chip">Laravel</span><span class="chip">WordPress</span><span class="chip">APIs</span><span class="chip">SEO</span><span class="chip">AI tools</span>
@@ -103,6 +101,7 @@
       <div class="float f3"><span class="dot"></span> Live class · Rajkot centre</div>
     </div>
   </div>
+  <?php require __DIR__ . '/partials/mascot-walker.php'; ?>
 </section>
 
 <div class="ticker-zone" aria-hidden="true">
@@ -124,10 +123,9 @@
       <h2 class="h-sec">Start your IT career at <em>Codeksha</em>.</h2>
       <p class="lede">Our training centre is at <?= e($ADDRESS) ?>. <?= e($ucf($SHARED)) ?> means live, project-based courses there, taught by developers with 5+ years of IT experience.</p>
     </div>
-    <div class="stats reveal">
-      <div class="stat"><span class="mono">// since day one</span><div class="stat-num"><span data-count="10">10</span><sup>+</sup></div><p class="stat-lab">Years of experience training developers</p></div>
-      <div class="stat"><span class="mono">// your teachers</span><div class="stat-num"><span data-count="15">15</span><sup>+</sup></div><p class="stat-lab"><mark class="hl">Real Developers</mark> will teach you at Codeksha</p></div>
-      <div class="stat"><span class="mono">// out of 5</span><div class="stat-num"><span data-count="4.85" data-dec="2">4.85</span><sup>★</sup></div><p class="stat-lab">Average rating from our learners</p></div>
+    <div class="stats stats-3 reveal">
+      <div class="stat"><span class="mono">// our courses</span><div class="stat-num"><span data-count="15">15</span><sup>+</sup></div><p class="stat-lab"><mark class="hl">Courses</mark> to choose from at Codeksha</p></div>
+      <div class="stat"><span class="mono">// out of 5</span><div class="stat-num"><span data-count="5">5</span><sup>★</sup></div><p class="stat-lab">Average rating from our learners</p></div>
       <div class="stat certified"><span class="mono">// on completion</span>
         <div class="seal" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="circ" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><g class="ring"><text font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#7fa9ff" letter-spacing="2.2"><textPath href="#circ">CODEKSHA · SKILL · CERTIFIED · </textPath></text></g><circle cx="50" cy="50" r="24" fill="#1766FF"/><path d="M39 50l7 7 15-15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <p class="stat-lab"><b style="color:#fff;font-family:var(--f-display);font-size:1.4rem;display:block;line-height:1.1">Codeksha Skill Certified</b>A certificate when you complete your course</p></div>
@@ -432,7 +430,7 @@
 </section>
 
 <!-- ============ 06b CURRICULUM ============ -->
-<section class="section" id="curriculum" style="padding-top:0">
+<section class="section" id="curriculum">
   <div class="wrap faq">
     <div class="faq-side">
       <div>
@@ -493,39 +491,30 @@
   </div>
 </section>
 
-<!-- ============ 09 MENTORS ============ -->
-<section class="section dark" id="mentors" style="border-radius:var(--r-xl)">
+<!-- ============ 09 HIGHLIGHTS (same section as the home page) ============ -->
+<?php
+$highlights = [
+    ['On premise classroom Training', 'Real-Time Learning, Real-World Environment'],
+    ['Developer Turned Teachers', 'Taught by Doers, Not Just Talkers'],
+    ['Live Project Exposure', 'Work on Real Projects, Not Just Assignments'],
+];
+?>
+<section class="section dark" id="highlights" style="border-radius:var(--r-xl)">
   <div class="wrap">
     <div class="sec-head reveal">
       <div>
-        <span class="eyebrow">Meet the mentors</span>
-        <h2 class="h-sec">The developers behind the <em style="color:#7fa9ff">whiteboard</em>.</h2>
-        <p class="lede">Our trainers are developers with 5+ years of experience in the IT sector who still work on client projects. Each track is led by someone who does that work every day.</p>
+        <span class="eyebrow">Why Codeksha</span>
+        <h2 class="h-sec">Taught by doers, not just <em style="color:#7fa9ff">talkers</em>.</h2>
       </div>
-      <a href="#contact" class="btn btn-white">Meet them at the centre <span class="arr">→</span></a>
+      <a href="/book-demo/" class="btn btn-white">Book a Free Demo <span class="arr">→</span></a>
     </div>
-    <div class="m-grid reveal" aria-label="Course track mentors">
-      <figure class="m-tile"><img src="/assets/loc/img/track-fullstack.jpg" alt="Codeksha Full Stack Development mentor avatar" width="666" height="450" loading="eager" decoding="async"><figcaption><span class="mono">// track</span>Full Stack Development</figcaption></figure>
-      <figure class="m-tile"><img src="/assets/loc/img/track-frontend.jpg" alt="Codeksha Frontend Design mentor avatar" width="666" height="450" loading="eager" decoding="async"><figcaption><span class="mono">// track</span>Frontend Design</figcaption></figure>
-      <figure class="m-tile"><img src="/assets/loc/img/track-backend.jpg" alt="Codeksha Backend Development mentor avatar" width="666" height="450" loading="eager" decoding="async"><figcaption><span class="mono">// track</span>Backend Development</figcaption></figure>
-      <figure class="m-tile"><img src="/assets/loc/img/track-marketing.jpg" alt="Codeksha Digital Marketing mentor avatar" width="666" height="450" loading="eager" decoding="async"><figcaption><span class="mono">// track</span>Digital Marketing</figcaption></figure>
-      <figure class="m-tile"><img src="/assets/loc/img/track-wordpress.jpg" alt="Codeksha WordPress & CMS Tools mentor avatar" width="666" height="450" loading="eager" decoding="async"><figcaption><span class="mono">// track</span>WordPress &amp; CMS Tools</figcaption></figure>
-      <figure class="m-tile"><img src="/assets/loc/img/track-ai.webp" alt="Codeksha AI & Automation mentor avatar" width="1526" height="1030" loading="eager" decoding="async"><figcaption><span class="mono">// track</span>AI &amp; Automation</figcaption></figure>
-    </div>
-    <div class="mentor-cap"><span>// Full Stack · Frontend · Backend · Digital Marketing · WordPress · AI</span><span>Want to speak to an instructor first? Visit the centre.</span></div>
-    <div class="mentor-facts">
+    <div class="mentor-facts" style="margin-top:0">
+      <?php foreach ($highlights as $i => [$t, $sub]): ?>
       <div class="flip"><div class="flip-in">
-        <div class="face front"><span class="mono">// who</span><h3>Developer-turned-teachers</h3><span class="hint">Hover or tap to flip</span></div>
-        <div class="face back"><span class="mono">// superpower</span><p>They teach from experience on live client work, so the examples in class are the problems you will meet on the job.</p></div>
-      </div><button type="button" aria-label="Flip card: Developer-turned-teachers"></button></div>
-      <div class="flip"><div class="flip-in">
-        <div class="face front"><span class="mono">// how</span><h3>Learning by doing</h3><span class="hint">Hover or tap to flip</span></div>
-        <div class="face back"><span class="mono">// superpower</span><p>Real projects and case studies replace long lectures. You write code in every session.</p></div>
-      </div><button type="button" aria-label="Flip card: Learning by doing"></button></div>
-      <div class="flip"><div class="flip-in">
-        <div class="face front"><span class="mono">// where</span><h3>Small classes in Rajkot</h3><span class="hint">Hover or tap to flip</span></div>
-        <div class="face back"><span class="mono">// superpower</span><p>Small batches mean personal attention. Ask questions, get unstuck, and keep moving.</p></div>
-      </div><button type="button" aria-label="Flip card: Small classes in Rajkot"></button></div>
+        <div class="face front"><span class="mono">// <?= sprintf('%02d', $i + 1) ?></span><h3><?= e($t) ?></h3><span class="hint">Hover or tap to flip</span></div>
+        <div class="face back"><span class="mono">// <?= sprintf('%02d', $i + 1) ?></span><p style="font-family:var(--f-display);font-size:1.5rem;font-weight:700;line-height:1.15"><?= e($sub) ?></p></div>
+      </div><button type="button" aria-label="Flip card: <?= e($t) ?>"></button></div>
+      <?php endforeach; ?>
     </div>
   </div>
 </section>
@@ -543,8 +532,8 @@
       <aside class="score reveal">
         <div>
           <div class="stars" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4L1.5 9.6 9 8.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4L1.5 9.6 9 8.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4L1.5 9.6 9 8.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4L1.5 9.6 9 8.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4L1.5 9.6 9 8.9z"/></svg></div>
-          <div class="n" style="margin-top:14px">4.85</div>
-          <p>Overall student rating. <mark class="hl hl-dark">15+ Real Developers</mark> will teach you.</p>
+          <div class="n" style="margin-top:14px">5</div>
+          <p>Overall student rating. <mark class="hl hl-dark">15+ Courses</mark> to choose from.</p>
         </div>
         <div class="faces"><img src="/assets/loc/img/harmi.webp" alt="" width="60" height="60"><img src="/assets/loc/img/mathan.webp" alt="" width="60" height="60"><img src="/assets/loc/img/nensi.webp" alt="" width="60" height="60"><img src="/assets/loc/img/shivraj.webp" alt="" width="60" height="60"><img src="/assets/loc/img/foram.webp" alt="" width="60" height="60"></div>
       </aside>
@@ -589,8 +578,8 @@
           <h3>Codeksha, Rajkot</h3>
           <p><b><?= e($ADDRESS) ?></b></p>
           <p>Visit the centre, meet the trainers and see a class before you enrol. Students from <?= e($T) ?> are always welcome. <?= e($VISIT_LINE) ?></p>
-          <ul class="cat-list"><li>Phone <span>+91 63555 59016</span></li><li>Email <span>info@codeksha.com</span></li><li>Hours <span>Mon–Sat, 8 AM – 7 PM</span></li></ul>
-          <div class="panel-actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=22.3177299,70.7642141" target="_blank" rel="noopener" class="btn btn-blue">Get directions <span class="arr">→</span></a><a href="tel:+916355559016" class="btn btn-line">Call us</a></div>
+          <ul class="cat-list"><li>Phone <span>+91 63555 59016</span></li><li>Email <span>info@codeksha.com</span></li><li>Open <span>Mon–Fri</span></li></ul>
+          <div class="panel-actions"><a href="https://maps.app.goo.gl/4SVeAUwsiqSkKuDP7" target="_blank" rel="noopener noreferrer" class="btn btn-blue">Get directions <span class="arr">→</span></a><a href="tel:+916355559016" class="btn btn-line">Call us</a></div>
         </div>
         <div class="terminal"><div class="term-bar"><i></i><i></i><i></i><span>codeksha-lab — find us</span></div>
           <div class="term-body"><span class="c"># where to find us</span><span><span class="k">city</span> → Rajkot, Gujarat</span><span><span class="k">near</span> → Sheetal Park</span><span><span class="k">road</span> → 150 Feet Ring Rd</span><span><span class="k">building</span> → <span class="s">RK Iconic, A-1110</span></span><span>see you soon<span class="caret"></span></span></div></div>
@@ -608,7 +597,7 @@
         <h2 class="h-sec" style="margin-top:16px">Questions? We’ve got <em>answers</em>.</h2>
       </div>
       <div class="faq-img"><img src="/assets/loc/img/student-thinking.webp" alt="Student thinking with hand on chin" width="1024" height="1536" loading="lazy"></div>
-      <div class="faq-help"><b>Still deciding?</b><span>Our team helps you choose a course before you enrol. Mon–Sat, 8 AM to 7 PM.</span></div>
+      <div class="faq-help"><b>Still deciding?</b><span>Our team helps you choose a course before you enrol. Mon–Fri.</span></div>
     </div>
     <div class="acc" id="acc">
       <?php foreach ($faqs as $i => $f): ?>
@@ -718,10 +707,11 @@
           <li>Address<b>A-1110, RK Iconic, Near Sheetal Park, 150 Feet Ring Rd, Rajkot, Gujarat 360006, India</b></li>
           <li>Phone<b>+91 63555 59016</b></li>
           <li>Email<b>info@codeksha.com</b></li>
-          <li>Hours<b>Mon–Sat, 8 AM – 7 PM</b></li>
+          <li>Open<b>Monday to Friday</b></li>
         </ul>
       </div>
     </div>
+<?php require __DIR__ . '/partials/batch-timings.php'; ?>
     <div class="foot-towns">
       <h4>Students from nearby towns</h4>
       <ul>

@@ -62,10 +62,6 @@
   </head>
   <body>
 <?php require __DIR__ . "/inc/partials/gtm-body.php"; ?>
-    <div class="top-banner">
-      <p>Brand new Course Package released! Get 10% off your first purchase with code “CK-10OFF”. <a href="#">Find out more!</a></p>
-    </div>
-
     <?php $ck_active = 'faqs'; require __DIR__ . '/inc/partials/nav.php'; ?>
 
     <!-- PAGE HERO -->
@@ -266,10 +262,10 @@
           <div class="faq-list">
             <div class="faq-item active">
               <button class="faq-question"><span>1. How can I reach Codeksha if I have a question?</span><i class="fa-solid fa-minus icon"></i></button>
-              <div class="faq-answer"><p>You can call us at <a href="tel:+916355559016">+91 63555 59016</a>, email <a href="mailto:info@codeksha.com">info@codeksha.com</a>, or use our <a href="/contact/">contact form</a>. We're available Monday to Saturday, 8 AM – 7 PM.</p></div>
+              <div class="faq-answer"><p>You can call us at <a href="tel:+916355559016">+91 63555 59016</a>, email <a href="mailto:info@codeksha.com">info@codeksha.com</a>, or use our <a href="/contact/">contact form</a>. We're available Monday to Friday.</p></div>
             </div>
             <div class="faq-item">
-              <button class="faq-question"><span>2. Where are Codeksha's training centres located?</span><i class="fa-solid fa-plus icon"></i></button>
+              <button class="faq-question"><span>2. Where is Codeksha's training centre located?</span><i class="fa-solid fa-plus icon"></i></button>
               <div class="faq-answer"><p>Codeksha's training centre is located in Rajkot, Gujarat. Full address details are on our <a href="/contact/">Contact page</a>.</p></div>
             </div>
             <div class="faq-item">

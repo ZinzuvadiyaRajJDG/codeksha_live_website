@@ -39,10 +39,6 @@
   </head>
   <body>
 <?php require __DIR__ . "/inc/partials/gtm-body.php"; ?>
-    <div class="top-banner">
-      <p>Brand new Course Package released! Get 10% off your first purchase with code “CK-10OFF”. <a href="#">Find out more!</a></p>
-    </div>
-
     <?php $ck_active = ''; require __DIR__ . '/inc/partials/nav.php'; ?>
 
     <!-- PAGE HERO -->

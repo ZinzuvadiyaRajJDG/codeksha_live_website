@@ -12,7 +12,6 @@ $interests = ['Web Development', 'Digital Marketing', 'Design (UI/UX & Graphic)'
 $statuses  = ['School student', 'College student', 'Graduate', 'Working professional', 'Business owner', 'Other'];
 $goals     = ['Get a job', 'Freelancing', 'Start my own business', 'Upgrade my skills', 'Learn as a hobby'];
 $starts    = ['Immediately', 'Within 1 month', '1-3 months', 'Just exploring'];
-$batches   = ['Morning', 'Evening'];
 $sources   = ['Google search', 'Instagram', 'Facebook', 'YouTube', 'Friend / family', 'Passing by the office', 'Other'];
 $h = static fn($s) => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
 $chips = static function (string $name, array $opts, string $type = 'radio', bool $req = false) use ($h) {
@@ -36,73 +35,82 @@ $chips = static function (string $name, array $opts, string $type = 'radio', boo
     <?php require __DIR__ . '/inc/partials/head.php'; ?>
 
     <style>
-      .wk-body { margin: 0; min-height: 100vh; background: #f1f5f9; font-family: 'Urbanist', system-ui, sans-serif; color: #1a202c; -webkit-text-size-adjust: 100%; }
-      .wk-top { background: #fff; border-bottom: 1px solid #e2e8f0; }
-      .wk-top-in { max-width: 720px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
-      .wk-top img { height: 38px; width: auto; display: block; }
-      .wk-top a.wk-call { font-size: 14px; font-weight: 700; color: #2563eb; text-decoration: none; white-space: nowrap; }
+      /* Walk-in form (tablet at the Rajkot office). Same design system as the rest of the site: /assets/loc/styles.css tokens. */
+      .wk-body { margin: 0; min-height: 100vh; background: var(--blue-mist); font-family: var(--f-body) !important; color: var(--ink); -webkit-text-size-adjust: 100%; }
+      .wk-body *:not(i) { font-family: var(--f-body); }
+      .wk-body h1, .wk-body h2 { font-family: var(--f-display) !important; }
+      .wk-top { background: var(--paper); border-bottom: 2px solid var(--ink); }
+      .wk-top-in { max-width: 720px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+      .wk-top img { height: 40px; width: auto; display: block; }
+      .wk-top a.wk-call { font-family: var(--f-mono) !important; font-size: 13px; font-weight: 700; color: var(--paper); background: var(--ink); padding: 9px 16px; border-radius: var(--r-pill); text-decoration: none; white-space: nowrap; }
+      .wk-top a.wk-call i { color: #7fa9ff; margin-right: 4px; }
       .wk-wrap { max-width: 720px; margin: 0 auto; padding: 26px 16px 48px; }
-      .wk-intro h1 { font-size: clamp(26px, 6vw, 34px); line-height: 1.15; font-weight: 800; margin: 0 0 8px; }
-      .wk-intro h1 span { color: #2563eb; }
-      .wk-intro p { margin: 0 0 20px; color: #475569; font-size: 16px; line-height: 1.5; }
-      .wk-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 22px 18px 20px; box-shadow: 0 1px 2px rgba(15,23,42,.04), 0 24px 48px -28px rgba(15,23,42,.22); }
-      @media (min-width: 600px) { .wk-card { padding: 30px 32px 28px; } .wk-wrap { padding-top: 40px; } }
+      .wk-intro h1 { font-size: clamp(2.2rem, 7vw, 3.4rem); line-height: 1; font-weight: 800; letter-spacing: -.035em; margin: 0 0 12px; }
+      .wk-intro h1 span { background: var(--blue); color: var(--paper); padding: 0 .16em .04em; border-radius: .2em; box-shadow: 0 .07em 0 var(--ink); }
+      .wk-intro p { margin: 0 0 22px; color: var(--ink-soft); font-size: 1.05rem; line-height: 1.55; }
+      .wk-card { background: var(--paper); border: 2px solid var(--ink); border-radius: var(--r-lg); padding: 22px 18px 20px; box-shadow: 8px 8px 0 var(--blue); }
+      @media (min-width: 600px) { .wk-card { padding: 32px 34px 30px; } .wk-wrap { padding-top: 40px; } }
 
-      .wk-steps { display: flex; gap: 8px; margin-bottom: 6px; }
-      .wk-steps i { flex: 1; height: 6px; border-radius: 6px; background: #e2e8f0; transition: background .25s; }
-      .wk-steps i.on { background: #2563eb; }
-      .wk-stepname { font-size: 13px; font-weight: 700; color: #64748b; margin: 0 0 18px; letter-spacing: .02em; }
-      .wk-stepname b { color: #2563eb; }
+      .wk-steps { display: flex; gap: 8px; margin-bottom: 8px; }
+      .wk-steps i { flex: 1; height: 8px; border-radius: 8px; background: var(--blue-tint); transition: background .25s; }
+      .wk-steps i.on { background: var(--blue); }
+      .wk-stepname { font-family: var(--f-mono) !important; font-size: 12.5px; font-weight: 700; color: var(--ink-soft); margin: 0 0 20px; letter-spacing: .04em; text-transform: uppercase; }
+      .wk-stepname b { color: var(--blue); }
 
       .wk-step { display: none; }
       .wk-step.on { display: block; animation: wkin .25s ease; }
       @keyframes wkin { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-      .wk-step h2 { font-size: 21px; font-weight: 800; margin: 0 0 4px; }
-      .wk-sub { margin: 0 0 18px; color: #64748b; font-size: 14.5px; }
+      .wk-step h2 { font-size: 1.7rem; font-weight: 800; letter-spacing: -.025em; margin: 0 0 6px; }
+      .wk-sub { margin: 0 0 20px; color: var(--ink-soft); font-size: 15px; }
 
-      .wk-f { margin-bottom: 18px; }
-      .wk-f > label, .wk-f > .wk-lbl { display: block; font-size: 14.5px; font-weight: 700; color: #1e293b; margin-bottom: 7px; }
-      .wk-f small { font-weight: 500; color: #64748b; }
+      .wk-f { margin-bottom: 20px; }
+      .wk-f > label, .wk-f > .wk-lbl { display: block; font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+      .wk-f small { font-weight: 500; color: var(--ink-soft); }
       .wk-f input[type=text], .wk-f input[type=email], .wk-f input[type=tel], .wk-f select, .wk-f textarea {
-        width: 100%; box-sizing: border-box; min-height: 52px; padding: 13px 16px; border: 1.5px solid #cbd5e1; border-radius: 12px;
-        font: inherit; font-size: 16px; /* 16px stops iOS zooming in on focus */ color: #1a202c; background: #fff; transition: border-color .2s, box-shadow .2s; }
-      .wk-f textarea { min-height: 96px; resize: vertical; }
-      .wk-f input:focus, .wk-f select:focus, .wk-f textarea:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 4px rgba(37,99,235,.14); }
-      .wk-f select { -webkit-appearance: none; appearance: none; padding-right: 46px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 14px center; }
-      .wk-f.bad input, .wk-f.bad select, .wk-f.bad textarea { border-color: #dc2626; }
-      .wk-f.bad .wk-chips .wk-chip span { border-color: #fca5a5; }
-      .wk-err { display: none; color: #dc2626; font-size: 13.5px; font-weight: 600; margin-top: 6px; }
+        width: 100%; box-sizing: border-box; min-height: 54px; padding: 13px 16px; border: 2px solid var(--ink); border-radius: var(--r-md);
+        font: inherit; font-size: 16px; /* 16px stops iOS zooming in on focus */ color: var(--ink); background: var(--paper); transition: border-color .2s, box-shadow .2s; }
+      .wk-f textarea { min-height: 100px; resize: vertical; }
+      .wk-f input::placeholder, .wk-f textarea::placeholder { color: rgba(0, 0, 0, .4); }
+      .wk-f input:focus, .wk-f select:focus, .wk-f textarea:focus { outline: 3px solid var(--blue); outline-offset: 2px; border-color: var(--blue); }
+      .wk-f select { -webkit-appearance: none; appearance: none; padding-right: 46px; background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%231766FF' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 14px center; }
+      .wk-f.bad input, .wk-f.bad select, .wk-f.bad textarea { border-color: #d92d20; }
+      .wk-f.bad .wk-chips .wk-chip span { border-color: #f3a39c; }
+      .wk-err { display: none; color: #d92d20; font-size: 13.5px; font-weight: 700; margin-top: 7px; }
       .wk-f.bad .wk-err { display: block; }
 
       .wk-chips { display: flex; flex-wrap: wrap; gap: 9px; }
       .wk-chip { position: relative; cursor: pointer; }
       .wk-chip input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
-      .wk-chip span { display: inline-flex; align-items: center; min-height: 46px; padding: 10px 16px; border: 1.5px solid #cbd5e1; border-radius: 999px; font-size: 15px; font-weight: 600; color: #334155; background: #fff; transition: all .15s; user-select: none; }
-      .wk-chip:hover span { border-color: #94a3b8; }
-      .wk-chip input:checked + span { background: #2563eb; border-color: #2563eb; color: #fff; }
-      .wk-chip input:focus-visible + span { box-shadow: 0 0 0 4px rgba(37,99,235,.25); }
+      .wk-chip span { display: inline-flex; align-items: center; min-height: 46px; padding: 10px 18px; border: 2px solid var(--ink); border-radius: var(--r-pill); font-size: 15px; font-weight: 700; color: var(--ink); background: var(--paper); transition: all .15s; user-select: none; }
+      .wk-chip:hover span { background: var(--blue-tint); color: var(--blue); }
+      .wk-chip input:checked + span { background: var(--blue); border-color: var(--blue); color: var(--paper); box-shadow: 0 3px 0 var(--ink); }
+      .wk-chip input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 2px; }
 
-      .wk-consent { display: flex; gap: 12px; align-items: flex-start; padding: 14px; background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 12px; cursor: pointer; font-size: 14.5px; line-height: 1.45; color: #334155; }
-      .wk-consent input { width: 22px; height: 22px; flex: none; margin: 1px 0 0; accent-color: #2563eb; }
-      .wk-f.bad .wk-consent { border-color: #dc2626; }
+      .wk-consent { display: flex; gap: 12px; align-items: flex-start; padding: 16px; background: var(--blue-mist); border: 2px solid var(--ink); border-radius: var(--r-md); cursor: pointer; font-size: 14.5px; line-height: 1.45; color: var(--ink); }
+      .wk-consent input { width: 22px; height: 22px; flex: none; margin: 1px 0 0; accent-color: var(--blue); }
+      .wk-f.bad .wk-consent { border-color: #d92d20; }
 
-      .wk-nav { display: flex; gap: 12px; margin-top: 24px; }
-      .wk-btn { flex: 1; min-height: 54px; border: 0; border-radius: 14px; font: inherit; font-size: 17px; font-weight: 800; cursor: pointer; transition: transform .1s, background .2s; }
+      .wk-nav { display: flex; gap: 12px; margin-top: 26px; }
+      .wk-btn { flex: 1; min-height: 56px; border: 0; border-radius: var(--r-pill); font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s, background .25s, color .25s; }
       .wk-btn:active { transform: scale(.98); }
-      .wk-btn.pri { background: #2563eb; color: #fff; }
-      .wk-btn.pri:hover { background: #1d4ed8; }
-      .wk-btn.pri:disabled { opacity: .65; cursor: wait; }
-      .wk-btn.sec { flex: 0 0 auto; padding: 0 22px; background: #fff; color: #334155; border: 1.5px solid #cbd5e1; }
-      .wk-note { margin-top: 14px; font-size: 14px; font-weight: 600; color: #dc2626; display: none; text-align: center; }
+      .wk-btn.pri { background: var(--blue); color: var(--paper); box-shadow: 0 10px 24px -10px rgba(23,102,255,.8), inset 0 -3px 0 rgba(0,0,0,.18); }
+      .wk-btn.pri:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -12px rgba(23,102,255,.9), inset 0 -3px 0 rgba(0,0,0,.18); }
+      .wk-btn.pri:disabled { opacity: .65; cursor: wait; transform: none; }
+      .wk-btn.sec { flex: 0 0 auto; padding: 0 26px; background: var(--paper); color: var(--ink); border: 2px solid var(--ink); }
+      .wk-btn.sec:hover { background: var(--ink); color: var(--paper); }
+      .wk-note { margin-top: 14px; font-size: 14px; font-weight: 700; color: #d92d20; display: none; text-align: center; }
       .wk-note.show { display: block; }
 
       .wk-done { display: none; text-align: center; padding: 18px 4px 6px; }
       .wk-done.on { display: block; animation: wkin .3s ease; }
-      .wk-tick { width: 76px; height: 76px; border-radius: 50%; background: #dcfce7; color: #16a34a; display: inline-flex; align-items: center; justify-content: center; font-size: 36px; margin-bottom: 14px; }
-      .wk-done h2 { font-size: 26px; font-weight: 800; margin: 0 0 8px; }
-      .wk-done p { color: #475569; font-size: 16.5px; line-height: 1.5; margin: 0 0 22px; }
-      .wk-foot { text-align: center; margin-top: 22px; font-size: 13.5px; color: #64748b; line-height: 1.6; }
-      .wk-foot a { color: #2563eb; font-weight: 700; text-decoration: none; }
+      .wk-tick { width: 80px; height: 80px; border-radius: 50%; background: var(--blue); color: var(--paper); display: inline-flex; align-items: center; justify-content: center; font-size: 36px; margin-bottom: 16px; box-shadow: 0 0 0 8px var(--blue-tint); }
+      .wk-done h2 { font-size: 2rem; font-weight: 800; letter-spacing: -.03em; margin: 0 0 8px; }
+      .wk-done p { color: var(--ink-soft); font-size: 1.05rem; line-height: 1.5; margin: 0 0 24px; }
+      .wk-foot { text-align: center; margin-top: 24px; font-size: 14px; color: var(--ink-soft); line-height: 1.7; }
+      .wk-foot a { color: var(--blue); font-weight: 700; text-decoration: none; }
+      .wk-batches { margin-top: 24px; background: var(--ink); color: var(--paper); border-radius: var(--r-md); padding: 16px 18px; display: grid; gap: 6px; font-size: 14px; }
+      .wk-batches b { font-family: var(--f-mono) !important; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #7fa9ff; }
+      .wk-batches i { font-style: normal; font-weight: 700; margin-right: 6px; }
       .wk-hp { position: absolute; left: -9999px; }
       @media (prefers-reduced-motion: reduce) { .wk-step.on, .wk-done.on { animation: none; } }
     </style>
@@ -111,7 +119,7 @@ $chips = static function (string $name, array $opts, string $type = 'radio', boo
 <?php require __DIR__ . '/inc/partials/gtm-body.php'; ?>
     <header class="wk-top">
       <div class="wk-top-in">
-        <a href="/" aria-label="Codeksha home"><img src="/Images/Codeksha-Logo.png" alt="Codeksha" width="1432" height="564"></a>
+        <a href="/" aria-label="Codeksha home"><img src="/assets/loc/img/codeksha-logo.png" alt="Codeksha" width="102" height="40"></a>
         <a class="wk-call" href="tel:+916355559016"><i class="fa-solid fa-phone"></i> +91 63555 59016</a>
       </div>
     </header>
@@ -137,7 +145,7 @@ $chips = static function (string $name, array $opts, string $type = 'radio', boo
               <div class="wk-f" data-req>
                 <label for="wkName">Full name</label>
                 <input type="text" id="wkName" name="name" maxlength="100" autocomplete="name" placeholder="e.g. Riya Patel" enterkeyhint="next">
-                <div class="wk-err">Please enter your full name.</div>
+                <div class="wk-err" id="wkNameErr">Please enter your full name.</div>
               </div>
               <div class="wk-f" data-req>
                 <label for="wkPhone">Mobile number</label>
@@ -193,14 +201,10 @@ $chips = static function (string $name, array $opts, string $type = 'radio', boo
             <!-- STEP 3 -->
             <section class="wk-step" data-step="3">
               <h2>Almost done</h2>
-              <p class="wk-sub">A few last details help us plan your batch.</p>
+              <p class="wk-sub">A few last details help us guide you better.</p>
               <div class="wk-f">
                 <span class="wk-lbl" id="lblStart">When do you want to start? <small>(optional)</small></span>
                 <div class="wk-chips" role="radiogroup" aria-labelledby="lblStart"><?php $chips('start', $starts); ?></div>
-              </div>
-              <div class="wk-f">
-                <span class="wk-lbl" id="lblBatch">Preferred batch time <small>(optional)</small></span>
-                <div class="wk-chips" role="radiogroup" aria-labelledby="lblBatch"><?php $chips('batch', $batches); ?></div>
               </div>
               <div class="wk-f">
                 <span class="wk-lbl" id="lblSource">How did you hear about us? <small>(optional)</small></span>
@@ -236,6 +240,7 @@ $chips = static function (string $name, array $opts, string $type = 'radio', boo
         </form>
       </div>
 
+      <div class="wk-batches"><b>Batch timings &middot; Monday to Friday</b><span><i>Morning</i> 7&ndash;9 AM &middot; 8&ndash;10 AM &middot; 9&ndash;11 AM</span><span><i>Evening</i> 6&ndash;8 PM &middot; 7&ndash;9 PM &middot; 8&ndash;10 PM</span></div>
       <p class="wk-foot">Codeksha &middot; A-1110, RK Iconic, Near Sheetal Park, 150 Feet Ring Rd, Rajkot<br>
         <a href="tel:+916355559016">+91 63555 59016</a> &middot; <a href="mailto:info@codeksha.com">info@codeksha.com</a></p>
     </main>
@@ -262,6 +267,16 @@ $chips = static function (string $name, array $opts, string $type = 'radio', boo
           return '';
         }
 
+        // Names: letters (any language) with spaces, dots, apostrophes and hyphens. No digits or other symbols.
+        var NAME_OK = /^[\p{L}\p{M}]+(?:[\s.'’-]+[\p{L}\p{M}]+)*\.?$/u;
+        function nameError(v) {
+          v = (v || '').replace(/\s+/g, ' ').trim();
+          if (v.length < 2) return 'Please enter your full name.';
+          if (/\d/.test(v)) return 'Your name can only have letters, not numbers.';
+          if (!NAME_OK.test(v)) return "Please use letters only (spaces, dots, apostrophes and hyphens are fine).";
+          return '';
+        }
+
         function setBad(box, bad, msg) {
           box.classList.toggle('bad', bad);
           if (bad && msg) { var e = box.querySelector('.wk-err'); if (e) e.textContent = msg; }
@@ -277,7 +292,7 @@ $chips = static function (string $name, array $opts, string $type = 'radio', boo
             else {
               var el = box.querySelector('input,select');
               var v = (el.value || '').trim();
-              if (el.id === 'wkName') bad = v.length < 2;
+              if (el.id === 'wkName') { msg = nameError(v); bad = !!msg; }
               else if (el.id === 'wkPhone') { msg = phoneError(v); bad = !!msg; }
               else if (el.id === 'wkEmail') bad = !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
               else bad = !v;
@@ -308,6 +323,11 @@ $chips = static function (string $name, array $opts, string $type = 'radio', boo
         // Enter key moves forward instead of submitting early
         form.addEventListener('keydown', function (e) {
           if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA' && cur < steps.length - 1) { e.preventDefault(); next.click(); }
+        });
+        // keep digits and symbols out of the name field as the visitor types or pastes
+        $('wkName').addEventListener('input', function () {
+          var clean = this.value.replace(/[^\p{L}\p{M}\s.'’-]/gu, '');
+          if (clean !== this.value) { var box = this.closest('.wk-f'); this.value = clean; setTimeout(function () { setBad(box, true, 'Your name can only have letters, not numbers.'); }, 0); }
         });
         // clear red state as the visitor fixes a field
         form.addEventListener('input', function (e) { var b = e.target.closest('.wk-f'); if (b) b.classList.remove('bad'); });

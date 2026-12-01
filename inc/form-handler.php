@@ -76,6 +76,12 @@ if ($type === 'enquiry') {
 [$phoneOk, $phone, $phoneErr] = ck_check_phone($_POST['phone'] ?? '');
 if (!$phoneOk) { $errors[] = 'phone'; $fieldErrors[] = $phoneErr; }
 
+// Walk-in form: the name must be letters (any language) with spaces, dots, apostrophes or hyphens, so "123" is rejected.
+if ($type === 'walkin' && !preg_match('/^[\p{L}\p{M}]+(?:[\s.\'\x{2019}-]+[\p{L}\p{M}]+)*\.?$/u', $name)) {
+    $errors[] = 'name';
+    $fieldErrors[] = 'Please enter your name using letters only.';
+}
+
 $field2 = null;
 $extra  = null;   // JSON blob for the walk-in form's extra answers
 if ($type === 'walkin') {
@@ -97,7 +103,6 @@ if ($type === 'walkin') {
         'qualification' => mb_substr(trim($_POST['qualification'] ?? ''), 0, 150),
         'goal'          => $pick('goal', ['Get a job', 'Freelancing', 'Start my own business', 'Upgrade my skills', 'Learn as a hobby']),
         'start'         => $pick('start', ['Immediately', 'Within 1 month', '1-3 months', 'Just exploring']),
-        'batch'         => $pick('batch', ['Morning', 'Evening']),
         'city'          => mb_substr(trim($_POST['city'] ?? ''), 0, 100),
         'source'        => $pick('source', ['Google search', 'Instagram', 'Facebook', 'YouTube', 'Friend / family', 'Passing by the office', 'Other']),
         'consent'       => 'yes',

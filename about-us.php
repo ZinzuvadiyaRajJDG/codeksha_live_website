@@ -7,9 +7,9 @@
     <title>About Codeksha | IT Training Institute in Rajkot</title>
     <meta
       name="description"
-      content="Codeksha is a developer-led IT training institute in Rajkot with a Jamnagar centre. Learn web development, digital marketing and AI."
+      content="Codeksha is a developer-led IT training institute in Rajkot. Learn web development, digital marketing and AI."
     />
-    <meta name="keywords" content="Codeksha, about Codeksha, IT training institute Rajkot, web development course Rajkot, developer-led training, coding classes Rajkot, Codeksha Jamnagar" />
+    <meta name="keywords" content="Codeksha, about Codeksha, IT training institute Rajkot, web development course Rajkot, developer-led training, coding classes Rajkot" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="author" content="Codeksha" />
     <link rel="canonical" href="https://codeksha.com/about-us/" />
@@ -17,13 +17,13 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Codeksha" />
     <meta property="og:title" content="About Codeksha | IT Training Institute in Rajkot" />
-    <meta property="og:description" content="Codeksha is a developer-led IT training institute in Rajkot with a Jamnagar centre. Learn web development, digital marketing and AI." />
+    <meta property="og:description" content="Codeksha is a developer-led IT training institute in Rajkot. Learn web development, digital marketing and AI." />
     <meta property="og:url" content="https://codeksha.com/about-us/" />
     <meta property="og:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
     <meta property="og:locale" content="en_IN" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="About Codeksha | IT Training Institute in Rajkot" />
-    <meta name="twitter:description" content="Codeksha is a developer-led IT training institute in Rajkot with a Jamnagar centre. Learn web development, digital marketing and AI." />
+    <meta name="twitter:description" content="Codeksha is a developer-led IT training institute in Rajkot. Learn web development, digital marketing and AI." />
     <meta name="twitter:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
 
     <?php require __DIR__ . '/inc/partials/head.php'; ?>
@@ -49,11 +49,11 @@
       "url": "https://codeksha.com/",
       "logo": "https://codeksha.com/Images/Codeksha-Logo.png",
       "image": "https://codeksha.com/Images/Codeksha-Logo.png",
-      "description": "Codeksha is a developer-led IT and web development training institute in Rajkot and Jamnagar, Gujarat, offering classroom, project-based courses in full stack development, frontend, backend, WordPress, digital marketing & SEO and AI & automation.",
+      "description": "Codeksha is a developer-led IT and web development training institute in Rajkot, Gujarat, offering classroom, project-based courses in full stack development, frontend, backend, WordPress, digital marketing & SEO and AI & automation.",
       "email": "info@codeksha.com",
       "telephone": "+91-6355559016",
       "foundingLocation": "Rajkot, Gujarat, India",
-      "areaServed": ["Rajkot", "Jamnagar", "Gujarat", "India"],
+      "areaServed": ["Rajkot", "Gujarat", "India"],
       "knowsLanguage": ["en", "gu", "hi"],
       "address": {
         "@type": "PostalAddress",
@@ -62,13 +62,6 @@
         "addressRegion": "Gujarat",
         "postalCode": "360006",
         "addressCountry": "IN"
-      },
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.85",
-        "reviewCount": "100",
-        "bestRating": "5",
-        "worstRating": "1"
       },
       "sameAs": [
         "https://www.instagram.com/codeksha_official",
@@ -107,19 +100,15 @@
         { "@type": "Question", "name": "Who will be teaching the courses at Codeksha?", "acceptedAnswer": { "@type": "Answer", "text": "Working developers, not full-time lecturers. Every Codeksha instructor writes production code for real clients, so you learn current tools and real working habits." } },
         { "@type": "Question", "name": "Do I need a degree or a coding background to join?", "acceptedAnswer": { "@type": "Answer", "text": "No. Most Codeksha tracks start from zero. If you can use a computer and you are willing to practise consistently, you can begin." } },
         { "@type": "Question", "name": "Will I work on real projects?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every course is built around live, client-style project briefs with code reviews and deadlines, so you finish with work you have actually shipped." } },
-        { "@type": "Question", "name": "Is the training classroom-based or online?", "acceptedAnswer": { "@type": "Answer", "text": "Codeksha runs on-premise classroom training at its Rajkot centre, with classroom batches also available in Jamnagar." } },
+        { "@type": "Question", "name": "Is the training classroom-based or online?", "acceptedAnswer": { "@type": "Answer", "text": "Codeksha runs on-premise classroom training at its Rajkot centre." } },
         { "@type": "Question", "name": "Do I get an internship or certificate?", "acceptedAnswer": { "@type": "Answer", "text": "Every learner builds a portfolio of real projects. Top performers earn a recognised internship completion certificate and live project experience." } },
-        { "@type": "Question", "name": "Where is Codeksha located?", "acceptedAnswer": { "@type": "Answer", "text": "Codeksha's main centre is at A-1110, RK Iconic, Near Sheetal Park, 150 Feet Ring Rd, Rajkot, Gujarat 360006, open Monday to Saturday, 8 AM to 8 PM. We also run batches in Jamnagar." } }
+        { "@type": "Question", "name": "Where is Codeksha located?", "acceptedAnswer": { "@type": "Answer", "text": "Codeksha's main centre is at A-1110, RK Iconic, Near Sheetal Park, 150 Feet Ring Rd, Rajkot, Gujarat 360006, open Monday to Friday." } }
       ]
     }
     </script>
   </head>
   <body>
 <?php require __DIR__ . "/inc/partials/gtm-body.php"; ?>
-    <div class="top-banner">
-      <p>Brand new Course Package released! Get 10% off your first purchase with code &ldquo;CK-10OFF&rdquo;. <a href="#">Find out more!</a></p>
-    </div>
-
     <?php $ck_active = 'about'; require __DIR__ . '/inc/partials/nav.php'; ?>
 
     <!-- PAGE HERO -->
@@ -127,7 +116,7 @@
       <div class="container">
         <p class="breadcrumb"><a href="/">Home</a> / About Us</p>
         <h1>Where Code Meets <span>Siksha</span> &mdash; Rajkot's Developer-Led IT Institute</h1>
-        <p>Codeksha is an IT and web development training institute in Rajkot, with classroom batches in Jamnagar, where working developers &mdash; not lecturers &mdash; teach you to build real software through live, client-style projects.</p>
+        <p>Codeksha is an IT and web development training institute in Rajkot, where working developers &mdash; not lecturers &mdash; teach you to build real software through live, client-style projects.</p>
       </div>
     </section>
 
@@ -135,11 +124,9 @@
     <section class="about-stat-band">
       <div class="container">
         <div class="about-stat-grid" id="aboutStats">
-          <div class="about-stat"><span class="num" data-count="15" data-suffix="+">0</span><span class="label"><mark class="ck-hl">Real Developers</mark> will teach you</span></div>
-          <div class="about-stat"><span class="num" data-count="10" data-suffix="+">0</span><span class="label">Years of training</span></div>
-          <div class="about-stat"><span class="num" data-count="4.85" data-decimals="2">0</span><span class="label">Average rating (100+ reviews)</span></div>
+          <div class="about-stat"><span class="num" data-count="15" data-suffix="+">0</span><span class="label"><mark class="ck-hl">Courses</mark> to choose from</span></div>
+          <div class="about-stat"><span class="num" data-count="5">0</span><span class="label">Average rating</span></div>
           <div class="about-stat"><span class="num" data-count="6">0</span><span class="label">Career-focused tracks</span></div>
-          <div class="about-stat"><span class="num" data-count="2">0</span><span class="label">Learning centres</span></div>
         </div>
       </div>
     </section>
@@ -155,7 +142,7 @@
           <div class="about-story-copy">
             <p>Codeksha started with a simple frustration. Our team runs live client web projects every day &mdash; and for years we kept meeting fresh graduates who had certificates and marksheets, but had never shipped a real feature, fixed a real bug, or worked to a real client brief.</p>
             <p>So we built the training programme we wished we'd had: no exams to cram, no outdated theory. Just the actual day-to-day workflow of a developer &mdash; planning, building, reviewing and shipping &mdash; taught inside a real, studio-style classroom.</p>
-            <p>The name says it all. <strong>Codeksha</strong> is <em>code</em> + <em>siksha</em> (&#2358;&#2367;&#2325;&#2381;&#2359;&#2366; &mdash; learning): education that produces people who can genuinely code, not just people who can pass. For more than a decade, that's been the whole point.</p>
+            <p>The name says it all. <strong>Codeksha</strong> is <em>code</em> + <em>siksha</em> (&#2358;&#2367;&#2325;&#2381;&#2359;&#2366; &mdash; learning): education that produces people who can genuinely code, not just people who can pass.</p>
           </div>
           <div class="about-story-card">
             <h3>The Codeksha difference</h3>
@@ -313,28 +300,21 @@
       </div>
     </section>
 
-    <!-- LEARNING CENTRES -->
+    <!-- LEARNING CENTRE -->
     <section class="about-intro-section" style="background:#ffffff;">
       <div class="container">
         <div class="section-header">
           <span class="sub-title">WHERE WE TEACH</span>
-          <h2>Our learning <span>centres</span></h2>
+          <h2>Visit our <span>centre</span></h2>
         </div>
         <div class="about-centre-grid">
           <div class="about-centre">
-            <span class="pin"><i class="fa-solid fa-location-dot"></i> Head Centre &middot; Rajkot</span>
+            <span class="pin"><i class="fa-solid fa-location-dot"></i> Rajkot</span>
             <h3>Codeksha, Rajkot</h3>
             <p>A-1110, RK Iconic, Near Sheetal Park, 150 Feet Ring Rd, Rajkot, Gujarat 360006, India.</p>
-            <p><strong>Open:</strong> Monday to Saturday, 8:00 AM &ndash; 8:00 PM</p>
+            <p><strong>Open:</strong> Monday to Friday</p>
             <p><a href="tel:+916355559016">+91 63555 59016</a> &nbsp;&middot;&nbsp; <a href="mailto:info@codeksha.com">info@codeksha.com</a></p>
             <p><a href="/it-training-rajkot/">More about IT training in Rajkot &rarr;</a></p>
-          </div>
-          <div class="about-centre">
-            <span class="pin"><i class="fa-solid fa-location-dot"></i> Branch &middot; Jamnagar</span>
-            <h3>Codeksha, Jamnagar</h3>
-            <p>Codeksha also runs classroom batches in Jamnagar for students across the Saurashtra region &mdash; the same developer-led courses, projects and mentors.</p>
-            <p>Ask us about upcoming Jamnagar batch dates and seat availability.</p>
-            <p><a href="/contact/">Enquire about Jamnagar batches &rarr;</a></p>
           </div>
         </div>
       </div>
@@ -382,8 +362,8 @@
         </div>
 
         <div class="trust-banner">
-          <span class="trust-badge">4.85 &#9733;</span>
-          <span class="trust-text">Rated 4.85 out of 5 across 100+ learner reviews &mdash; from students who came in as beginners and left career-ready.</span>
+          <span class="trust-badge">5 &#9733;</span>
+          <span class="trust-text">Rated 5 out of 5 &mdash; from students who came in as beginners and left career-ready.</span>
         </div>
       </div>
     </section>
@@ -443,7 +423,7 @@
               <span>Where is Codeksha located?</span>
               <i class="fa-solid fa-plus icon"></i>
             </button>
-            <div class="faq-answer"><p>Our main centre is at A-1110, RK Iconic, Near Sheetal Park, 150 Feet Ring Rd, Rajkot, Gujarat 360006, open Monday to Saturday, 8 AM to 8 PM. We also run classroom batches in Jamnagar.</p></div>
+            <div class="faq-answer"><p>Our main centre is at A-1110, RK Iconic, Near Sheetal Park, 150 Feet Ring Rd, Rajkot, Gujarat 360006, open Monday to Friday.</p></div>
           </div>
         </div>
         <div style="text-align:center; margin-top:28px;">

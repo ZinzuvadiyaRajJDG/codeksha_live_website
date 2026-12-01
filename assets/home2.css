@@ -1,5 +1,5 @@
 /* Home page (new design). Builds on /assets/loc/styles.css: same tokens, fonts and components.
-   Only the pieces the location pages don't have live here. Page: index-2.php · script: /assets/home2.js */
+   Only the pieces the location pages don't have live here. Page: index.php · script: /assets/home2.js */
 
 /* ---------- announcement bar (offer + opens the promo popup) ---------- */
 .announce{background:var(--ink);color:var(--paper);font-size:.9rem}
@@ -53,7 +53,7 @@
 .path:hover .go{background:var(--paper);color:var(--blue);transform:translateX(4px)}
 /* 5 tiles: one row on wide screens, 3 + 2 (second row stretched) in between, 2 + 2 + 1 on phones */
 @media (max-width:1060px){.path-grid{grid-template-columns:repeat(6,1fr)}.path{grid-column:span 2}.path:nth-child(n+4){grid-column:span 3}}
-@media (max-width:640px){.path-grid{grid-template-columns:1fr 1fr}.path,.path:nth-child(n+4){grid-column:auto;min-height:140px}.path:last-child{grid-column:1/-1}}
+@media (max-width:640px){.path-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.path,.path:nth-child(n+4){grid-column:auto;min-height:132px;padding:16px;gap:14px}.path b{font-size:1.08rem;overflow-wrap:anywhere;hyphens:auto}.path:last-child{grid-column:1/-1}}
 
 /* ---------- premium learning: portrait mentor photo + Q&A list ---------- */
 .why .faq-img{max-width:520px;width:100%;justify-self:center}

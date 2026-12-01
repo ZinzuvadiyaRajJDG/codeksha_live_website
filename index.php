@@ -1,1012 +1,427 @@
 <?php @include __DIR__ . '/inc/tracker.php'; /* analytics */ ?>
-<?php require_once __DIR__ . '/inc/theme.php'; $ck_diwali = ck_diwali_on(); /* seasonal theme switch: inc/theme-config.php */ ?>
-<!doctype html>
+<?php
+/**
+ * HOME PAGE. Design = the location pages (assets/loc/styles.css: Bricolage Grotesque / DM Sans / JetBrains Mono,
+ * electric blue + black) plus assets/home2.css; behaviour: assets/home2.js (hero slider, rail, FAQ...) and
+ * assets/site.js (mobile menu + promo popup, shared by every page). Header/footer: inc/partials/nav.php and
+ * site-footer.php. Mascot: inc/partials/mascot-walker.php. Seasonal Diwali theme: inc/theme-config.php.
+ */
+require_once __DIR__ . '/inc/theme.php';
+$ck_diwali = ck_diwali_on(); /* seasonal theme switch: inc/theme-config.php */
+require_once __DIR__ . '/inc/locations.php';
+
+$h = static fn ($s): string => htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');
+$v = static fn (string $rel): int => (int) @filemtime(__DIR__ . '/' . $rel);
+
+$title = 'IT Training Institute in Rajkot | Codeksha';
+$desc  = 'Codeksha is an IT training institute in Rajkot teaching full stack, backend, frontend, Laravel and WordPress in project-based classes.';
+$star  = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4L1.5 9.6 9 8.9z"/></svg>';
+$stars = str_repeat($star, 5);
+$clock = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+
+// Hero review slider (same four reviews as the current home page)
+$reviews = [
+    ['img' => '/Images/review1.webp', 'face' => '/assets/loc/img/harmi.webp',   'name' => 'Harmi',        'role' => 'Backend Trainee @ Codeksha',
+     'quote' => "I'm currently taking training from Codeksha and it's been a great experience! The supportive environment helps me stay focused on learning and gaining hands-on exposure to backend fundamentals & APIs."],
+    ['img' => '/Images/review2.webp', 'face' => '/assets/loc/img/nensi.webp',   'name' => 'Nensi Patel',  'role' => 'Frontend Engineer @ IT Industry',
+     'quote' => "Codeksha stands out as a leading institute in Rajkot for gaining real-world IT industry exposure. I'm proud to be a part of Codeksha, where continuous learning opens doors to hands-on experience."],
+    ['img' => '/Images/review3.webp', 'face' => '/assets/loc/img/shivraj.webp', 'name' => 'Shivraj Vala', 'role' => 'Backend Developer @ IT Solutions',
+     'quote' => "With a curriculum focused on real-world skills, Codeksha provides students with the practical tools they need to succeed in today's tech industry."],
+    ['img' => '/Images/review4.webp', 'face' => '/assets/loc/img/foram.webp',   'name' => 'Foram Joshi',  'role' => 'Full Stack Developer',
+     'quote' => 'Every day at Codeksha is a step closer to the future I dream of. The support and exposure here are unmatched. From zero confidence to building real projects, Codeksha helped me grow!'],
+];
+
+// Courses (same six cards as the current home page)
+$courses = [
+    ['cat' => 'web', 'catName' => 'Web Development', 'img' => '/Images/courses/full-stack-web-development.webp', 'w' => 723, 'h' => 508, 'name' => 'Full Stack Web Development', 'dur' => '5 months', 'url' => '/course/full-stack-web-development/',
+     'desc' => 'HTML, CSS, Bootstrap, JavaScript, PHP, MySQL, a framework of your choice, DevOps and a live capstone.'],
+    ['cat' => 'web', 'catName' => 'Web Development', 'img' => '/Images/courses/frontend-development.webp', 'w' => 723, 'h' => 508, 'name' => 'Frontend Development with CMS', 'dur' => '3 months', 'url' => '/course/frontend-development/',
+     'desc' => 'HTML, CSS, Bootstrap, JavaScript, GitHub and one CMS: WordPress, Shopify, Webflow or Wix.'],
+    ['cat' => 'web', 'catName' => 'Web Development', 'img' => '/Images/courses/javascript.webp', 'w' => 723, 'h' => 508, 'name' => 'JavaScript', 'dur' => '3 months', 'url' => '/course/javascript/',
+     'desc' => 'ES6+, DOM and events, Fetch API and JSON, form validation, jQuery, Ajax and GitHub.'],
+    ['cat' => 'web', 'catName' => 'Web Development', 'img' => '/Images/courses/backend-development.webp', 'w' => 723, 'h' => 508, 'name' => 'Backend Development', 'dur' => '4 months', 'url' => '/course/backend-development/',
+     'desc' => 'PHP, MySQL, Laravel, CodeIgniter or Node.js, REST APIs, security, CI/CD and Docker basics.'],
+    ['cat' => 'web', 'catName' => 'Web Development', 'img' => '/Images/courses/mongodb.webp', 'w' => 723, 'h' => 508, 'name' => 'MongoDB', 'dur' => '12 lessons', 'url' => '/course/mongodb/',
+     'desc' => 'NoSQL database design, CRUD operations and aggregation pipelines with MongoDB.'],
+    ['cat' => 'dm', 'catName' => 'Digital Marketing', 'img' => '/Images/courses/digital-marketing-seo.webp', 'w' => 723, 'h' => 508, 'name' => 'Digital Marketing Pro (SEO + Paid Ads)', 'dur' => '4 months', 'url' => '/course/digital-marketing-seo/',
+     'desc' => 'Basic and advanced SEO, Canva and AI ad creatives, Meta Ads, Google Ads and ChatGPT Ads.'],
+    ['cat' => 'dm', 'catName' => 'Digital Marketing', 'img' => '/Images/courses/google-ads.webp', 'w' => 723, 'h' => 508, 'name' => 'Google Ads', 'dur' => '3 months', 'url' => '/course/google-ads/',
+     'desc' => 'Search, Display, Performance Max and YouTube campaigns, tracking, testing and reporting.'],
+    ['cat' => 'dm', 'catName' => 'Digital Marketing', 'img' => '/Images/courses/seo.webp', 'w' => 723, 'h' => 508, 'name' => 'SEO Foundation (Basic)', 'dur' => '3 months', 'url' => '/course/seo/',
+     'desc' => 'Keyword research, on-page, technical, off-page and local SEO, SEO tools and a live-site audit.'],
+    ['cat' => 'dm', 'catName' => 'Digital Marketing', 'img' => '/Images/courses/advanced-seo-ai-search.webp', 'w' => 723, 'h' => 508, 'name' => 'Advanced SEO & AI Search', 'dur' => '3 months', 'url' => '/course/advanced-seo-ai-search/',
+     'desc' => 'Content, technical, schema and ecommerce SEO, audits, AI SEO, GEO, AEO and SEO automation.'],
+    ['cat' => 'dm', 'catName' => 'Digital Marketing', 'img' => '/Images/courses/social-media-marketing.webp', 'w' => 723, 'h' => 508, 'name' => 'Social Media Marketing', 'dur' => '3 months', 'url' => '/course/social-media-marketing/',
+     'desc' => 'Canva and AI ad creatives, Meta Ads, audiences, retargeting and reporting.'],
+    ['cat' => 'cms', 'catName' => 'CMS &amp; Builders', 'img' => '/Images/courses/wordpress-development.webp', 'w' => 723, 'h' => 508, 'name' => 'WordPress Development', 'dur' => '3 months', 'url' => '/course/wordpress-development/',
+     'desc' => 'Theme setup, page builders, plugins, forms, speed and on-page SEO, and site launch.'],
+    ['cat' => 'ai', 'catName' => 'AI &amp; Automation', 'img' => '/Images/courses/ai-automation.webp', 'w' => 723, 'h' => 508, 'name' => 'AI Automation & AI Agents', 'dur' => '3 months', 'url' => '/course/ai-automation/',
+     'desc' => 'AI tools, prompt engineering, n8n, Zapier and Make.com workflows, AI agents and business automation.'],
+    ['cat' => 'ai', 'catName' => 'AI &amp; Automation', 'img' => '/Images/courses/prompt-engineering.webp', 'w' => 723, 'h' => 508, 'name' => 'Prompt Engineering', 'dur' => '3 months', 'url' => '/course/prompt-engineering/',
+     'desc' => 'ChatGPT, Claude and Gemini, prompt engineering, context files, custom AI skills and MCP.'],
+    ['cat' => 'ai', 'catName' => 'AI &amp; Automation', 'img' => '/Images/courses/n8n-automation.webp', 'w' => 723, 'h' => 508, 'name' => 'n8n Automation', 'dur' => '3 months', 'url' => '/course/n8n-automation/',
+     'desc' => 'n8n, Zapier and Make.com workflows, APIs and webhooks, business automations, self-hosting.'],
+    ['cat' => 'design', 'catName' => 'Design', 'img' => '/Images/courses/ui-ux-design.webp', 'w' => 723, 'h' => 508, 'name' => 'UI/UX Design', 'dur' => '3 months', 'url' => '/course/ui-ux-design/',
+     'desc' => 'UX basics, Figma prototyping and design systems, Claude Design and a portfolio.'],
+    ['cat' => 'design', 'catName' => 'Design', 'img' => '/Images/courses/graphic-design.webp', 'w' => 723, 'h' => 508, 'name' => 'Graphic Design', 'dur' => '3 months', 'url' => '/course/graphic-design/',
+     'desc' => 'Design basics, Canva, Photoshop, Illustrator and a brand identity kit.'],
+    ['cat' => 'design', 'catName' => 'Design', 'img' => '/Images/courses/graphic-design-ui-ux.webp', 'w' => 723, 'h' => 508, 'name' => 'Graphic Design & UI/UX', 'dur' => '3 months', 'url' => '/course/graphic-design-ui-ux/',
+     'desc' => 'Design basics, Canva, Photoshop, Illustrator, branding, Figma and Claude Design.'],
+];
+$catCount = array_count_values(array_column($courses, 'cat'));
+
+$paths = [
+    ['/courses/#web-development',          'Web Development'],
+    ['/courses/#cms-builders',             'CMS &amp; Builders'],
+    ['/courses/#digital-marketing-course', 'Digital Marketing'],
+    ['/courses/#ai-automation',            'AI &amp; Automation'],
+    ['/courses/#design',                   'Design'],
+];
+
+$premium = [
+    ['Who will be teaching these courses?', 'Not typical teachers: you’ll be learning from actual industry developers who work on real client projects daily.'],
+    ['Will I work on real-time projects?', 'Yes! Every course includes hands-on live project assignments and real-world code reviews.'],
+    ['Do I get internship opportunities?', 'Top performers earn recognized internship completion certificates and live project experience.'],
+    ['Is there a community to connect with?', 'Access our developer Discord community to ask questions, share code, and network with mentors.'],
+];
+
+$highlights = [
+    ['On premise classroom Training', 'Real-Time Learning, Real-World Environment'],
+    ['Developer Turned Teachers', 'Taught by Doers, Not Just Talkers'],
+    ['Live Project Exposure', 'Work on Real Projects, Not Just Assignments'],
+];
+
+$testimonials = [
+    ['/assets/loc/img/harmi.webp',   'Harmi',   'Backend Trainee @ Codeksha',       'Codeksha is a great place to grow and learn. The team is supportive, the environment is positive, and the leadership truly values your efforts. Highly recommend it for anyone looking to build a strong career in the digital space.'],
+    ['/assets/loc/img/mathan.webp',  'Mathan',  'Backend Trainee',                  "I'm currently taking training from Codeksha and it's been a great experience so far. The supportive, politics-free environment helps me stay focused on learning and doing quality work. I'm gaining hands-on exposure to backend fundamentals like APIs, databases, and server-side logic - a perfect place to start my tech journey!"],
+    ['/assets/loc/img/nensi.webp',   'Nensi',   'Frontend Engineer @ IT Industry',  "Codeksha stands out as a leading institute in Rajkot for gaining real-world IT industry exposure. I'm proud to be a part of Codeksha, where continuous learning opens doors to hands-on, practical experience."],
+    ['/assets/loc/img/shivraj.webp', 'Shivraj', 'Backend Developer @ IT Solutions', "With a curriculum focused on real-world skills, Codeksha provides students with the tools they need to succeed in today's tech industry."],
+    ['/assets/loc/img/foram.webp',   'Foram',   'Full Stack Developer',             'Every day at Codeksha is a step closer to the future I dream of. The support and exposure here are unmatched. From zero confidence to building real projects, Codeksha helped me grow into someone ready to face the tech world.'],
+];
+
+$faqs = [
+    ['Which IT courses does Codeksha offer in Rajkot?', 'Codeksha offers classroom courses in Full Stack Development, Backend Programming, Frontend Design, Laravel and WordPress & CMS Tools at our Rajkot training centre.'],
+    ['Is the training classroom-based or online?', 'Codeksha runs on-premise classroom training at our Rajkot location, so you learn in a real-world training environment alongside other students.'],
+    ['Who teaches the courses at Codeksha?', 'Courses are taught by developers who work on real client projects, not traditional classroom teachers, so you learn current, practical techniques from people actively building software.'],
+    ['Does Codeksha provide live-project training?', 'Yes. Every course includes hands-on, live project assignments alongside classroom instruction, so you apply what you learn to real-world scenarios rather than isolated exercises.'],
+    ['Is Codeksha suitable for beginners?', 'Yes. Our Full Stack Development, Backend Programming, Frontend Design, Laravel and WordPress & CMS Tools courses are all offered at a beginner level, with no entrance exam required.'],
+    ['Is Laravel and WordPress training available in Rajkot?', 'Yes, both are taught as dedicated courses at our Rajkot centre: a Laravel course covering PHP-based web application development, and a WordPress & CMS Tools course covering theme customisation and WooCommerce store setup.'],
+    ['Where is Codeksha located?', 'Codeksha is located at A-1110, RK Iconic, Near Sheetal Park, 150 Feet Ring Rd, Rajkot, Gujarat 360006. You can reach us at +91 6355559016 or info@codeksha.com.'],
+];
+
+$ld = [
+    [
+        '@context' => 'https://schema.org', '@type' => 'EducationalOrganization', 'name' => 'Codeksha',
+        'url' => 'https://codeksha.com/', 'logo' => 'https://codeksha.com/Images/Codeksha-Logo.png',
+        'email' => 'info@codeksha.com', 'telephone' => '+91-6355559016',
+        'address' => ['@type' => 'PostalAddress', 'streetAddress' => 'A-1110, RK Iconic, Near Sheetal Park, 150 Feet Ring Rd',
+                      'addressLocality' => 'Rajkot', 'addressRegion' => 'Gujarat', 'postalCode' => '360006', 'addressCountry' => 'IN'],
+        'sameAs' => ['https://www.instagram.com/codeksha_official', 'https://www.linkedin.com/company/codeksha/', 'https://x.com/TeamCodeksha'],
+    ],
+    ['@context' => 'https://schema.org', '@type' => 'WebSite', 'name' => 'Codeksha', 'url' => 'https://codeksha.com/'],
+    [
+        '@context' => 'https://schema.org', '@type' => 'FAQPage',
+        'mainEntity' => array_map(static fn ($f) => ['@type' => 'Question', 'name' => $f[0],
+            'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[1]]], $faqs),
+    ],
+];
+?>
+<!DOCTYPE html>
 <html lang="en"<?= $ck_diwali ? ' class="diwali-theme"' : '' ?>>
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>IT Training Institute in Rajkot | Codeksha</title>
-    <meta
-      name="description"
-      content="Codeksha is an IT training institute in Rajkot teaching full stack, backend, frontend, Laravel and WordPress in project-based classes."
-    />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://codeksha.com/" />
+<head>
+<?php require __DIR__ . '/inc/partials/gtm-head.php'; ?>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title><?= $h($title) ?></title>
+<meta name="description" content="<?= $h($desc) ?>">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://codeksha.com/">
+<link rel="icon" type="image/png" href="/Images/fevicon.png">
+<link rel="apple-touch-icon" href="/Images/fevicon.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Codeksha">
+<meta property="og:title" content="<?= $h($title) ?>"><meta property="og:description" content="<?= $h($desc) ?>">
+<meta property="og:url" content="https://codeksha.com/"><meta property="og:image" content="https://codeksha.com/Images/Codeksha-Logo.png"><meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="<?= $h($title) ?>"><meta name="twitter:description" content="<?= $h($desc) ?>"><meta name="twitter:image" content="https://codeksha.com/Images/Codeksha-Logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="/assets/loc/styles.css?v=<?= $v('assets/loc/styles.css') ?>">
+<link rel="stylesheet" href="/assets/home2.css?v=<?= $v('assets/home2.css') ?>">
+<link rel="preload" as="image" href="/Images/review1.webp" fetchpriority="high">
+<?php ck_diwali_part('head'); ?>
+<?php foreach ($ld as $block): ?>
+<script type="application/ld+json"><?= json_encode($block, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
+<?php endforeach; ?>
+<!-- Microsoft Clarity (same tag as the rest of the site) -->
+<script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","yelup4ouat");</script>
+</head>
+<body>
+<?php require __DIR__ . '/inc/partials/gtm-body.php'; ?>
 
-    <!-- Open Graph -->
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Codeksha" />
-    <meta property="og:title" content="IT Training Institute in Rajkot | Codeksha" />
-    <meta
-      property="og:description"
-      content="Codeksha is an IT training institute in Rajkot teaching full stack, backend, frontend, Laravel and WordPress in project-based classes."
-    />
-    <meta property="og:url" content="https://codeksha.com/" />
-    <meta property="og:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
-    <meta property="og:locale" content="en_IN" />
+<?php $ck_active = 'home'; require __DIR__ . '/inc/partials/nav.php'; ?>
 
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="IT Training Institute in Rajkot | Codeksha" />
-    <meta
-      name="twitter:description"
-      content="Codeksha is an IT training institute in Rajkot teaching full stack, backend, frontend, Laravel and WordPress in project-based classes."
-    />
-    <meta name="twitter:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
-
-    <?php require __DIR__ . '/inc/partials/head.php'; ?>
-    <?php ck_diwali_part('head'); ?>
-
-    <!-- Organization + EducationalOrganization schema (verified NAP only) -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "EducationalOrganization",
-      "name": "Codeksha",
-      "url": "https://codeksha.com/",
-      "logo": "https://codeksha.com/Images/Codeksha-Logo.png",
-      "email": "info@codeksha.com",
-      "telephone": "+91-6355559016",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "A-1110, RK Iconic, Near Sheetal Park, 150 Feet Ring Rd",
-        "addressLocality": "Rajkot",
-        "addressRegion": "Gujarat",
-        "postalCode": "360006",
-        "addressCountry": "IN"
-      },
-      "sameAs": [
-        "https://www.instagram.com/codeksha_official",
-        "https://www.linkedin.com/company/codeksha/",
-        "https://x.com/TeamCodeksha"
-      ]
-    }
-    </script>
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "Codeksha",
-      "url": "https://codeksha.com/"
-    }
-    </script>
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Which IT courses does Codeksha offer in Rajkot?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Codeksha offers classroom courses in Full Stack Development, Backend Programming, Frontend Design, Laravel and WordPress & CMS Tools at our Rajkot training centre."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is the training classroom-based or online?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Codeksha runs on-premise classroom training at our Rajkot location, so you learn in a real-world training environment alongside other students."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Who teaches the courses at Codeksha?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Courses are taught by developers who work on real client projects, not traditional classroom teachers, so you learn current, practical techniques from people actively building software."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Does Codeksha provide live-project training?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Every course includes hands-on, live project assignments alongside classroom instruction, so you apply what you learn to real-world scenarios rather than isolated exercises."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is Codeksha suitable for beginners?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Our Full Stack Development, Backend Programming, Frontend Design, Laravel and WordPress & CMS Tools courses are all offered at a beginner level, with no entrance exam required."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is Laravel and WordPress training available in Rajkot?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes, both are taught as dedicated courses at our Rajkot centre: a Laravel course covering PHP-based web application development, and a WordPress & CMS Tools course covering theme customisation and WooCommerce store setup."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Where is Codeksha located?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Codeksha is located at A-1110, RK Iconic, Near Sheetal Park, 150 Feet Ring Rd, Rajkot, Gujarat 360006. You can reach us at +91 6355559016 or info@codeksha.com."
-          }
-        }
-      ]
-    }
-    </script>
-  </head>
-  <body>
-<?php require __DIR__ . "/inc/partials/gtm-body.php"; ?>
-    <!-- TOP BANNER -->
-    <div class="top-banner">
-      <p>
-        Brand new Course Package released! Get 10% off your first purchase with
-        code “CK-10OFF”. <a href="#">Find out more!</a>
-      </p>
-    </div>
-
-    <!-- HEADER -->
-    <?php $ck_active = 'home'; require __DIR__ . '/inc/partials/nav.php'; ?>
-
-    <!-- HERO BANNER SECTION -->
-    <section class="hero-banner-section">
-      <?php ck_diwali_part('hero-decor'); ?>
-      <div class="container hero-container">
-        
-        <!-- Left Column: Branding Text, CTA & Metrics -->
-        <div class="hero-left">
 <?php ck_diwali_part('greeting'); ?>
-          <h1 class="hero-title">
-            Learn From <span class="highlight-blue">Real Developers</span> at Codeksha's <span class="highlight-dark">IT Training Institute in Rajkot</span>
-          </h1>
-          <p class="hero-subtitle">
-            Classroom, project-based courses in Full Stack Development, Backend Programming, Frontend Design, Laravel and WordPress - taught by working developers, not traditional teachers.
-          </p>
 
-          <div class="hero-cta-wrapper">
-            <a href="#courses" class="hero-enroll-btn">
-              <span>Enroll Now</span>
-              <div class="arrow-btn-circle">
-                <i data-lucide="arrow-right"></i>
-              </div>
-            </a>
-          </div>
-
-          <!-- Hero Footer Metrics Grid -->
-          <div class="hero-metrics-grid">
-            <div class="metric-box skill-cert-box">
-              <div class="badge-icon">
-                <i data-lucide="award"></i>
-              </div>
-              <div class="metric-info">
-                <strong>Codeksha</strong>
-                <span>Skill Certified</span>
-              </div>
-            </div>
-
-            <div class="metric-divider"></div>
-
-            <div class="metric-box exp-box">
-              <span class="wreath-leaf-icon">
-                <svg width="22" height="32" viewBox="0 0 24 36" fill="#f59e0b">
-                  <path d="M14 34C9 28 8 18 15 6C17 3 19 1 20 0C19 4 18 8 19 12C16 9 12 9 10 11C14 13 16 15 17 18C12 17 9 18 8 20C12 21 14 23 15 25C11 25 9 27 9 29C13 29 15 28 17 26C15 29 14 32 14 34Z"/>
-                </svg>
-              </span>
-              <div class="metric-info">
-                <strong>10+</strong>
-                <span>Years of Experience</span>
-              </div>
-              <span class="wreath-leaf-icon flip">
-                <svg width="22" height="32" viewBox="0 0 24 36" fill="#f59e0b">
-                  <path d="M14 34C9 28 8 18 15 6C17 3 19 1 20 0C19 4 18 8 19 12C16 9 12 9 10 11C14 13 16 15 17 18C12 17 9 18 8 20C12 21 14 23 15 25C11 25 9 27 9 29C13 29 15 28 17 26C15 29 14 32 14 34Z"/>
-                </svg>
-              </span>
-            </div>
-
-            <div class="metric-divider"></div>
-
-            <div class="metric-box rating-box">
-              <div class="metric-info">
-                <div class="rating-top">
-                  <strong class="rating-num">4.85</strong>
-                  <div class="stars-gold">
-                    <i class="fa-solid fa-star"></i>
-                    <i class="fa-solid fa-star"></i>
-                    <i class="fa-solid fa-star"></i>
-                    <i class="fa-solid fa-star"></i>
-                    <i class="fa-solid fa-star"></i>
-                  </div>
-                </div>
-                <span class="student-count"><mark class="ck-hl">15+ Real Developers</mark> will teach you</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right Column: Full Container Slider -->
-        <div class="hero-right" id="heroRightContainer">
-          <div class="spotlight-circle"></div>
-
-          <div class="hero-full-slider-wrapper">
-            <div class="hero-full-slider-track" id="heroFullTrack">
-              
-              <!-- Full Slide 1: Harmi -->
-              <div class="hero-full-slide">
-                <div class="hero-mentor-box">
-                  <img src="/Images/review1.webp" alt="Harmi - Codeksha Review 1" class="hero-big-student-img" width="1536" height="1024">
-                </div>
-                <div class="hero-quote-card">
-                  <p class="card-quote">
-                    "I'm currently taking training from Codeksha and it's been a great experience! The supportive environment helps me stay focused on learning and gaining hands-on exposure to backend fundamentals & APIs."
-                  </p>
-                  <div class="card-author">
-                    <div class="author-details">
-                      <strong class="author-name">Harmi</strong>
-                      <span class="author-role">Backend Trainee @ Codeksha</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Full Slide 2: Nensi -->
-              <div class="hero-full-slide">
-                <div class="hero-mentor-box">
-                  <img src="/Images/review2.webp" alt="Nensi Patel - Codeksha Review 2" class="hero-big-student-img" width="1536" height="1024">
-                </div>
-                <div class="hero-quote-card">
-                  <p class="card-quote">
-                    "Codeksha stands out as a leading institute in Rajkot for gaining real-world IT industry exposure. I'm proud to be a part of Codeksha, where continuous learning opens doors to hands-on experience."
-                  </p>
-                  <div class="card-author">
-                    <div class="author-details">
-                      <strong class="author-name">Nensi Patel</strong>
-                      <span class="author-role">Frontend Engineer @ IT Industry</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Full Slide 3: Shivraj -->
-              <div class="hero-full-slide">
-                <div class="hero-mentor-box">
-                  <img src="/Images/review3.webp" alt="Shivraj Vala - Codeksha Review 3" class="hero-big-student-img" width="1536" height="1024">
-                </div>
-                <div class="hero-quote-card">
-                  <p class="card-quote">
-                    "With a curriculum focused on real-world skills, Codeksha provides students with the practical tools they need to succeed in today's tech industry."
-                  </p>
-                  <div class="card-author">
-                    <div class="author-details">
-                      <strong class="author-name">Shivraj Vala</strong>
-                      <span class="author-role">Backend Developer @ IT Solutions</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Full Slide 4: Foram -->
-              <div class="hero-full-slide">
-                <div class="hero-mentor-box">
-                  <img src="/Images/review4.webp" alt="Foram Joshi - Codeksha Review 4" class="hero-big-student-img" width="1536" height="1024">
-                </div>
-                <div class="hero-quote-card">
-                  <p class="card-quote">
-                    "Every day at Codeksha is a step closer to the future I dream of. The support and exposure here are unmatched. From zero confidence to building real projects, Codeksha helped me grow!"
-                  </p>
-                  <div class="card-author">
-                    <div class="author-details">
-                      <strong class="author-name">Foram Joshi</strong>
-                      <span class="author-role">Full Stack Developer</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-            </div>
-          </div>
-        </div>
-
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="hero-badge"><b>SKILL CERTIFIED</b> Classroom courses in Rajkot</span>
+      <h1 class="h2-title">Learn From <span class="pill">Real Developers</span> at Codeksha's IT Training Institute in <span class="scribble">Rajkot<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 14 C 60 2, 120 2, 160 10 S 250 18, 298 6" fill="none" stroke="#1766FF" stroke-width="5" stroke-linecap="round"/></svg></span></h1>
+      <p class="hero-sub">Classroom, project-based courses in Full Stack Development, Backend Programming, Frontend Design, Laravel and WordPress - taught by working developers, not traditional teachers.</p>
+      <div class="hero-ctas">
+        <a href="#courses" class="btn btn-blue">Enroll Now <span class="arr">→</span></a>
+        <a href="/book-demo/" class="btn btn-line">Book a Free Demo</a>
       </div>
-      <?php require __DIR__ . '/inc/partials/mascot-walker.php'; ?>
-    </section>
-
-    <!-- Feature section -->
-    <section class="features-section">
-      <div class="container">
-        <div class="features-grid">
-          <!-- Feature Item 1 -->
-          <div class="feature-item">
-            <div class="feature-icon-wrapper">
-              <svg
-                width="28"
-                height="28"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="#0084ff"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-                <line x1="8" y1="21" x2="16" y2="21"></line>
-                <line x1="12" y1="17" x2="12" y2="21"></line>
-                <path d="M6 8h.01M10 8h.01M14 8h.01"></path>
-                <path d="M12 11l-3 1.8 3 1.8 3-1.8z"></path>
-              </svg>
-            </div>
-            <div class="feature-content">
-              <h3>Skill Boosters</h3>
-              <p>
-                Learn hands-on, at your own pace - guided by real developers.
-              </p>
-            </div>
-          </div>
-
-          <!-- Feature Item 2 -->
-          <div class="feature-item">
-            <div class="feature-icon-wrapper">
-              <svg
-                width="28"
-                height="28"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="#0084ff"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path
-                  d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
-                ></path>
-                <polyline points="14 2 14 8 20 8"></polyline>
-                <line x1="8" y1="13" x2="16" y2="13"></line>
-                <line x1="8" y1="17" x2="12" y2="17"></line>
-                <path d="M16 16s1 1 2 0 2-1 2-1v3s-1 1-2 1-2-1-2-1v-3z"></path>
-              </svg>
-            </div>
-            <div class="feature-content">
-              <h3>Career Tracks</h3>
-              <p>
-                Level up with focused, real-world training paths built for tech
-                careers.
-              </p>
-            </div>
-          </div>
-
-          <!-- Feature Item 3 -->
-          <div class="feature-item">
-            <div class="feature-icon-wrapper">
-              <svg
-                width="28"
-                height="28"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="#0084ff"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path
-                  d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"
-                ></path>
-                <rect x="8" y="10" width="8" height="8" rx="1"></rect>
-                <circle cx="12" cy="14" r="2"></circle>
-              </svg>
-            </div>
-            <div class="feature-content">
-              <h3>Internship Certificates</h3>
-              <p>
-                Earn recognized proof of practical skills through live project
-                work.
-              </p>
-            </div>
-          </div>
-        </div>
+      <div class="proof">
+        <div class="stars" aria-label="Rated 5 out of 5"><?= $stars ?></div>
+        <p class="proof-txt"><b>5</b> rating · <mark class="hl">15+ Courses</mark> to choose from</p>
       </div>
-    </section>
-
-    <!-- COURSES section  -->
-  <section class="courses-section">
-  <div class="container">
-    
-    <!-- SECTION HEADER -->
-    <div class="section-header">
-      <span class="sub-title">OUR COURSES</span>
-      <h2>Explore top <span>courses</span></h2>
-    </div>
-
-    <!-- COURSES SLIDER WRAPPER -->
-    <div class="slider-wrapper">
-      <div class="courses-track" id="coursesTrack">
-
-        <div class="course-card">
-          <div class="card-inner">
-            <div class="card-banner">
-              <span class="category-tag">Web Development</span>
-              <img src="/Images/courses/full-stack-web-development.webp" alt="Full Stack Web Development" class="card-banner-img" loading="lazy" width="723" height="508">
-            </div>
-            <div class="card-body">
-              <div class="tags">
-                <span class="tag live-tag">Live class</span>
-                <span class="tag level-tag">Beginner</span>
-              </div>
-              <h3 class="course-title">Full Stack Web Development</h3>
-              <div class="meta-info">
-                <span><i data-lucide="clock"></i> 5 months</span>
-              </div>
-            </div>
-            <div class="card-hover-overlay">
-              <div class="tags">
-                <span class="tag live-tag">Live class</span>
-                <span class="tag level-tag">Beginner</span>
-              </div>
-              <h3 class="course-title">Full Stack Web Development</h3>
-              <div class="meta-info">
-                <span><i data-lucide="clock"></i> 5 months</span>
-              </div>
-              <p class="hover-description">HTML, CSS, Bootstrap, JavaScript, PHP, MySQL, a framework of your choice, DevOps and a live capstone.</p>
-              <div class="btn-wrapper">
-                <a href="/course/full-stack-web-development/" class="view-detail-btn">View Detail</a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="course-card">
-          <div class="card-inner">
-            <div class="card-banner">
-              <span class="category-tag">Web Development</span>
-              <img src="/Images/courses/frontend-development.webp" alt="Frontend Development" class="card-banner-img" loading="lazy" width="723" height="508">
-            </div>
-            <div class="card-body">
-              <div class="tags">
-                <span class="tag live-tag">Live class</span>
-                <span class="tag level-tag">Beginner</span>
-              </div>
-              <h3 class="course-title">Frontend Development with CMS</h3>
-              <div class="meta-info">
-                <span><i data-lucide="clock"></i> 3 months</span>
-              </div>
-            </div>
-            <div class="card-hover-overlay">
-              <div class="tags">
-                <span class="tag live-tag">Live class</span>
-                <span class="tag level-tag">Beginner</span>
-              </div>
-              <h3 class="course-title">Frontend Development with CMS</h3>
-              <div class="meta-info">
-                <span><i data-lucide="clock"></i> 3 months</span>
-              </div>
-              <p class="hover-description">HTML, CSS, Bootstrap, JavaScript, GitHub and one CMS: WordPress, Shopify, Webflow or Wix.</p>
-              <div class="btn-wrapper">
-                <a href="/course/frontend-development/" class="view-detail-btn">View Detail</a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="course-card">
-          <div class="card-inner">
-            <div class="card-banner">
-              <span class="category-tag">Web Development</span>
-              <img src="/Images/courses/backend-development.webp" alt="Backend Development" class="card-banner-img" loading="lazy" width="723" height="508">
-            </div>
-            <div class="card-body">
-              <div class="tags">
-                <span class="tag live-tag">Live class</span>
-                <span class="tag level-tag">Beginner</span>
-              </div>
-              <h3 class="course-title">Backend Development</h3>
-              <div class="meta-info">
-                <span><i data-lucide="clock"></i> 4 months</span>
-              </div>
-            </div>
-            <div class="card-hover-overlay">
-              <div class="tags">
-                <span class="tag live-tag">Live class</span>
-                <span class="tag level-tag">Beginner</span>
-              </div>
-              <h3 class="course-title">Backend Development</h3>
-              <div class="meta-info">
-                <span><i data-lucide="clock"></i> 4 months</span>
-              </div>
-              <p class="hover-description">PHP, MySQL, Laravel, CodeIgniter or Node.js, REST APIs, security, CI/CD and Docker basics.</p>
-              <div class="btn-wrapper">
-                <a href="/course/backend-development/" class="view-detail-btn">View Detail</a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="course-card">
-          <div class="card-inner">
-            <div class="card-banner">
-              <span class="category-tag">Digital Marketing</span>
-              <img src="/Images/courses/digital-marketing-seo.webp" alt="Digital Marketing &amp; SEO" class="card-banner-img" loading="lazy" width="723" height="508">
-            </div>
-            <div class="card-body">
-              <div class="tags">
-                <span class="tag live-tag">Live class</span>
-                <span class="tag level-tag">Beginner</span>
-              </div>
-              <h3 class="course-title">Digital Marketing Pro (SEO + Paid Ads)</h3>
-              <div class="meta-info">
-                <span><i data-lucide="clock"></i> 4 months</span>
-              </div>
-            </div>
-            <div class="card-hover-overlay">
-              <div class="tags">
-                <span class="tag live-tag">Live class</span>
-                <span class="tag level-tag">Beginner</span>
-              </div>
-              <h3 class="course-title">Digital Marketing Pro (SEO + Paid Ads)</h3>
-              <div class="meta-info">
-                <span><i data-lucide="clock"></i> 4 months</span>
-              </div>
-              <p class="hover-description">Basic and advanced SEO, Canva and AI ad creatives, Meta Ads, Google Ads and ChatGPT Ads.</p>
-              <div class="btn-wrapper">
-                <a href="/course/digital-marketing-seo/" class="view-detail-btn">View Detail</a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="course-card">
-          <div class="card-inner">
-            <div class="card-banner">
-              <span class="category-tag">CMS &amp; Builders</span>
-              <img src="/Images/courses/wordpress-development.webp" alt="WordPress Development" class="card-banner-img" loading="lazy" width="723" height="508">
-            </div>
-            <div class="card-body">
-              <div class="tags">
-                <span class="tag live-tag">Live class</span>
-                <span class="tag level-tag">Beginner</span>
-              </div>
-              <h3 class="course-title">WordPress Development</h3>
-              <div class="meta-info">
-                <span><i data-lucide="clock"></i> 3 months</span>
-              </div>
-            </div>
-            <div class="card-hover-overlay">
-              <div class="tags">
-                <span class="tag live-tag">Live class</span>
-                <span class="tag level-tag">Beginner</span>
-              </div>
-              <h3 class="course-title">WordPress Development</h3>
-              <div class="meta-info">
-                <span><i data-lucide="clock"></i> 3 months</span>
-              </div>
-              <p class="hover-description">Theme setup, page builders, plugins, forms, speed and on-page SEO, and site launch.</p>
-              <div class="btn-wrapper">
-                <a href="/course/wordpress-development/" class="view-detail-btn">View Detail</a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="course-card">
-          <div class="card-inner">
-            <div class="card-banner">
-              <span class="category-tag">AI &amp; Automation</span>
-              <img src="/Images/courses/ai-automation.webp" alt="AI &amp; Automation" class="card-banner-img" loading="lazy" width="723" height="508">
-            </div>
-            <div class="card-body">
-              <div class="tags">
-                <span class="tag live-tag">Live class</span>
-                <span class="tag level-tag">Beginner</span>
-              </div>
-              <h3 class="course-title">AI Automation &amp; AI Agents</h3>
-              <div class="meta-info">
-                <span><i data-lucide="clock"></i> 3 months</span>
-              </div>
-            </div>
-            <div class="card-hover-overlay">
-              <div class="tags">
-                <span class="tag live-tag">Live class</span>
-                <span class="tag level-tag">Beginner</span>
-              </div>
-              <h3 class="course-title">AI Automation &amp; AI Agents</h3>
-              <div class="meta-info">
-                <span><i data-lucide="clock"></i> 3 months</span>
-              </div>
-              <p class="hover-description">AI tools, prompt engineering, n8n, Zapier and Make.com workflows, AI agents and business automation.</p>
-              <div class="btn-wrapper">
-                <a href="/course/ai-automation/" class="view-detail-btn">View Detail</a>
-              </div>
-            </div>
-          </div>
-        </div>
-
+      <div class="chips" aria-label="Courses">
+        <span class="chip">Full Stack</span><span class="chip">Backend</span><span class="chip">Frontend</span><span class="chip">Laravel</span><span class="chip">WordPress</span>
       </div>
     </div>
 
-    <!-- SLIDER CONTROLS -->
-    <div class="slider-controls">
-      <div class="nav-arrows">
-        <button class="arrow-btn left-arrow" id="prevBtn"><i data-lucide="arrow-left"></i></button>
-        <button class="arrow-btn right-arrow" id="nextBtn"><i data-lucide="arrow-right"></i></button>
+    <div class="hero-visual" id="heroReviews">
+      <div class="hero-panel">
+        <span class="bigtag" aria-hidden="true">&lt;/&gt;</span>
+        <?php foreach ($reviews as $i => $r): ?>
+        <img class="person<?= $i === 0 ? ' is-on' : '' ?>" src="<?= $r['img'] ?>" alt="<?= $h($r['name']) ?> - Codeksha Review <?= $i + 1 ?>" width="1536" height="1024"
+             <?= $i === 0 ? 'fetchpriority="high"' : 'loading="lazy"' ?> decoding="async"
+             data-name="<?= $h($r['name']) ?>" data-role="<?= $h($r['role']) ?>" data-face="<?= $r['face'] ?>" data-quote="<?= $h($r['quote']) ?>">
+        <?php endforeach; ?>
+        <div class="h2-dots" id="heroDots" aria-label="Choose a review"></div>
       </div>
-      <div class="progress-bar">
-        <div class="progress-fill" id="progressFill"></div>
-      </div>
-      <a href="/courses/" class="view-all-btn">View All Courses</a>
+      <figure class="float h2-quote" id="heroQuote" aria-live="polite" style="margin:0">
+        <blockquote><?= $h($reviews[0]['quote']) ?></blockquote>
+        <figcaption class="who"><img src="<?= $reviews[0]['face'] ?>" alt="<?= $h($reviews[0]['name']) ?>" width="60" height="60"><div><b><?= $h($reviews[0]['name']) ?></b><small><?= $h($reviews[0]['role']) ?></small></div></figcaption>
+      </figure>
+      <div class="float f3 h2-live"><span class="dot"></span> Live class · Rajkot centre</div>
+    </div>
+  </div>
+  <?php ck_diwali_part('hero-decor'); ?>
+  <?php require __DIR__ . '/inc/partials/mascot-walker.php'; ?>
+</section>
+
+<div class="ticker-zone" aria-hidden="true">
+  <div class="ticker"><div class="track">
+    <?php for ($k = 0; $k < 2; $k++): foreach ($courses as $c): ?><span><?= $h($c['name']) ?></span><?php endforeach; endfor; ?>
+  </div></div>
+  <div class="ticker alt"><div class="track">
+    <?php for ($k = 0; $k < 2; $k++): ?><span>Skill Boosters</span><span>Career Tracks</span><span>Internship Certificates</span><span>On premise classroom training</span><span>Developer turned teachers</span><span>Live project exposure</span><?php endfor; ?>
+  </div></div>
+</div>
+
+<!-- ============ NUMBERS + FEATURES ============ -->
+<section class="section" id="about" style="padding-top:clamp(48px,7vw,88px)">
+  <div class="wrap">
+    <div class="stats-head reveal">
+      <span class="eyebrow">Trust</span>
+      <h2 class="h-sec"><mark class="hl">15+ Courses</mark> to choose from at Codeksha.</h2>
+    </div>
+    <div class="stats stats-3 reveal">
+      <div class="stat"><span class="mono">// our courses</span><div class="stat-num"><span data-count="15">15</span><sup>+</sup></div><p class="stat-lab"><mark class="hl">Courses</mark> to choose from</p></div>
+      <div class="stat"><span class="mono">// out of 5</span><div class="stat-num"><span data-count="5">5</span><sup>★</sup></div><p class="stat-lab">Student rating</p></div>
+      <div class="stat certified"><span class="mono">// on completion</span>
+        <div class="seal" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="circ" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><g class="ring"><text font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#7fa9ff" letter-spacing="2.2"><textPath href="#circ">CODEKSHA · SKILL · CERTIFIED · </textPath></text></g><circle cx="50" cy="50" r="24" fill="#1766FF"/><path d="M39 50l7 7 15-15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <p class="stat-lab"><b style="color:#fff;font-family:var(--f-display);font-size:1.4rem;display:block;line-height:1.1">Codeksha</b>Skill Certified</p></div>
     </div>
 
+    <div class="feat-grid">
+      <div class="step-card reveal">
+        <span class="feat-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>
+        <span class="mono">// 01</span><h3>Skill Boosters</h3><p>Learn hands-on, at your own pace - guided by real developers.</p>
+      </div>
+      <div class="step-card reveal">
+        <span class="feat-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>
+        <span class="mono">// 02</span><h3>Career Tracks</h3><p>Level up with focused, real-world training paths built for tech careers.</p>
+      </div>
+      <div class="step-card reveal">
+        <span class="feat-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14.5L7 22l5-3 5 3-1.5-7.5"/></svg></span>
+        <span class="mono">// 03</span><h3>Internship Certificates</h3><p>Earn recognized proof of practical skills through live project work.</p>
+      </div>
+    </div>
   </div>
 </section>
 
-    <!-- CATEGORIES SECTION (CHOOSE YOUR PATH) -->
-    <section class="categories-section">
-      <div class="container">
-        <div class="categories-box">
-          <span class="sub-title">CHOOSE YOUR PATH</span>
-          <h2 class="categories-title">
-            Courses Categories Built for Today’s <span>Digital World</span>
-          </h2>
-          <div class="category-pills">
-            <a class="pill-btn" href="/courses/#web-development">Web Development</a>
-            <a class="pill-btn" href="/courses/#cms-builders">CMS &amp; Builders</a>
-            <a class="pill-btn" href="/courses/#digital-marketing-course">Digital Marketing</a>
-            <a class="pill-btn" href="/courses/#ai-automation">AI &amp; Automation</a>
-            <a class="pill-btn" href="/courses/#design">Design</a>
+<!-- ============ COURSES ============ -->
+<section class="section" id="courses" style="background:var(--blue-mist);border-radius:var(--r-xl) var(--r-xl) 0 0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="eyebrow">Our courses</span>
+        <h2 class="h-sec">Explore <em>top courses</em>.</h2>
+      </div>
+      <div class="car-nav">
+        <button class="car-btn" id="cPrev" aria-label="Previous courses"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="car-btn is-fill" id="cNext" aria-label="Next courses"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="cf-chips" role="toolbar" aria-label="Filter courses by category">
+      <button type="button" class="cf-chip on" data-f="all" aria-pressed="true">All courses <b><?= count($courses) ?></b></button>
+      <button type="button" class="cf-chip" data-f="web" aria-pressed="false">Web Development <b><?= $catCount['web'] ?? 0 ?></b></button>
+      <button type="button" class="cf-chip" data-f="dm" aria-pressed="false">Digital Marketing <b><?= $catCount['dm'] ?? 0 ?></b></button>
+      <button type="button" class="cf-chip" data-f="cms" aria-pressed="false">CMS &amp; Builders <b><?= $catCount['cms'] ?? 0 ?></b></button>
+      <button type="button" class="cf-chip" data-f="ai" aria-pressed="false">AI &amp; Automation <b><?= $catCount['ai'] ?? 0 ?></b></button>
+      <button type="button" class="cf-chip" data-f="design" aria-pressed="false">Design <b><?= $catCount['design'] ?? 0 ?></b></button>
+    </div>
+  </div>
+  <div class="rail-shell">
+    <div class="rail" id="courseRail" tabindex="0" aria-label="Codeksha courses, scroll horizontally">
+      <?php foreach ($courses as $i => $c): ?>
+      <article class="course" data-cat="<?= $c['cat'] ?>">
+        <figure class="c-media"><img src="<?= $c['img'] ?>" alt="<?= $h($c['name']) ?>" width="<?= $c['w'] ?>" height="<?= $c['h'] ?>" loading="lazy" decoding="async"></figure>
+        <div class="c-body">
+          <div class="c-row"><span class="c-cat"><?= $c['catName'] ?></span><span class="c-num"><?= sprintf('%02d/%02d', $i + 1, count($courses)) ?></span></div>
+          <h3><?= $h($c['name']) ?></h3>
+          <p class="c-desc"><?= $h($c['desc']) ?></p>
+          <div class="c-meta"><span><?= $clock ?><?= $c['dur'] ?></span><span class="lvl">Beginner · Live class</span></div>
+          <a href="<?= $c['url'] ?>" class="btn btn-dark c-btn">View Detail <span class="arr">→</span></a>
+        </div>
+      </article>
+      <?php endforeach; ?>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="rail-foot">
+      <span class="mono" id="railCount">Showing <?= count($courses) ?> courses</span>
+      <div class="scrub" id="scrub" role="scrollbar" aria-controls="courseRail" aria-orientation="horizontal" aria-label="Course scrollbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><i id="railBar"></i></div>
+      <a href="/courses/" class="btn btn-dark">View All Courses <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CATEGORIES ============ -->
+<section class="section" id="categories" style="background:var(--blue-mist);padding-top:0">
+  <div class="wrap">
+    <div class="cat-wrap reveal" style="background:var(--paper)">
+      <span class="eyebrow">Choose your path</span>
+      <h2 class="h-sec" style="margin-top:16px">Courses Categories Built for Today’s <em>Digital World</em>.</h2>
+      <div class="path-grid">
+        <?php foreach ($paths as $i => [$href, $label]): ?>
+        <a class="path" href="<?= $href ?>"><span class="n"><?= sprintf('%02d', $i + 1) ?></span><b><?= $label ?></b><span class="go" aria-hidden="true">→</span></a>
+        <?php endforeach; ?>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PREMIUM LEARNING ============ -->
+<section class="section">
+  <div class="wrap why">
+    <div class="faq-img reveal"><img src="/Images/question.webp" alt="Codeksha Real Developer Mentor" width="1024" height="1536" loading="lazy" decoding="async"></div>
+    <div class="why-copy">
+      <span class="eyebrow">Premium learning</span>
+      <h2 class="h-sec">A modern way to learn, guided by <em>real devs</em>.</h2>
+      <p class="lede">Build skills with Codeksha.</p>
+      <ul class="why-list is-us">
+        <?php foreach ($premium as [$q, $a]): ?>
+        <li><span class="ic" aria-hidden="true">?</span><div><b><?= $h($q) ?></b><p><?= $h($a) ?></p></div></li>
+        <?php endforeach; ?>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HIGHLIGHTS ============ -->
+<section class="section dark" id="highlights" style="border-radius:var(--r-xl)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="eyebrow">Why Codeksha</span>
+        <h2 class="h-sec">Taught by doers, not just <em style="color:#7fa9ff">talkers</em>.</h2>
+      </div>
+      <a href="/book-demo/" class="btn btn-white">Book a Free Demo <span class="arr">→</span></a>
+    </div>
+    <div class="mentor-facts" style="margin-top:0">
+      <?php foreach ($highlights as $i => [$t, $s]): ?>
+      <div class="flip"><div class="flip-in">
+        <div class="face front"><span class="mono">// <?= sprintf('%02d', $i + 1) ?></span><h3><?= $h($t) ?></h3><span class="hint">Hover or tap to flip</span></div>
+        <div class="face back"><span class="mono">// <?= sprintf('%02d', $i + 1) ?></span><p style="font-family:var(--f-display);font-size:1.5rem;font-weight:700;line-height:1.15"><?= $h($s) ?></p></div>
+      </div><button type="button" aria-label="Flip card: <?= $h($t) ?>"></button></div>
+      <?php endforeach; ?>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="section" id="stories">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="eyebrow">Students say</span>
+        <h2 class="h-sec">Satisfaction is <em>always present</em>.</h2>
+      </div>
+    </div>
+    <div class="t-grid">
+      <aside class="score reveal">
+        <div>
+          <div class="stars" aria-hidden="true"><?= $stars ?></div>
+          <div class="n" style="margin-top:14px">5</div>
+          <p class="trust-line" style="margin-top:10px"><mark class="hl hl-dark">15+ Courses</mark> to choose from at Codeksha</p>
+        </div>
+        <div class="faces"><?php foreach ($testimonials as $t): ?><img src="<?= $t[0] ?>" alt="" width="60" height="60" loading="lazy"><?php endforeach; ?></div>
+      </aside>
+      <div style="min-width:0">
+        <div class="t-rail" id="tRail" tabindex="0" aria-label="Student testimonials">
+          <?php foreach ($testimonials as $t): ?>
+          <figure class="tcard" style="margin:0"><blockquote><?= $h($t[3]) ?></blockquote><figcaption class="who"><img src="<?= $t[0] ?>" alt="<?= $h($t[1]) ?>" width="60" height="60" loading="lazy"><div><b><?= $h($t[1]) ?></b><small><?= $h($t[2]) ?></small></div></figcaption></figure>
+          <?php endforeach; ?>
+        </div>
+        <div class="t-ctrl">
+          <div class="dots" id="tDots"></div>
+          <div class="car-nav">
+            <button class="car-btn" id="tPrev" aria-label="Previous testimonial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button class="car-btn" id="tNext" aria-label="Next testimonial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </div>
+</section>
 
-    <!-- PREMIUM LEARNING SECTION -->
-    <section class="premium-section" id="premiumSection">
-      <div class="container">
-        
-        <div class="premium-content">
-          <!-- Accordion Left Column -->
-          <div class="accordion-column">
-            <!-- Left Aligned Section Header -->
-            <div class="premium-header">
-              <span class="sub-title">PREMIUM LEARNING</span>
-              <h2 class="premium-title">
-                A modern way to learn, guided by <span>real devs</span>. Build skills Codeksha.
-              </h2>
-            </div>
-
-            <div class="accordion-item active">
-              <button class="accordion-header">
-                <span>Who will be teaching these courses?</span>
-                <i class="fa-solid fa-minus icon"></i>
-              </button>
-              <div class="accordion-body">
-                <p>Not typical teachers - you’ll be learning from actual <strong>industry developers</strong> who work on real client projects daily.</p>
-              </div>
-            </div>
-
-            <div class="accordion-item">
-              <button class="accordion-header">
-                <span>Will I work on real-time projects?</span>
-                <i class="fa-solid fa-plus icon"></i>
-              </button>
-              <div class="accordion-body">
-                <p>Yes! Every course includes hands-on live project assignments and real-world code reviews.</p>
-              </div>
-            </div>
-
-            <div class="accordion-item">
-              <button class="accordion-header">
-                <span>Do I get internship opportunities?</span>
-                <i class="fa-solid fa-plus icon"></i>
-              </button>
-              <div class="accordion-body">
-                <p>Top performers earn recognized internship completion certificates and live project experience.</p>
-              </div>
-            </div>
-
-            <div class="accordion-item">
-              <button class="accordion-header">
-                <span>Is there a community to connect with?</span>
-                <i class="fa-solid fa-plus icon"></i>
-              </button>
-              <div class="accordion-body">
-                <p>Access our developer Discord community to ask questions, share code, and network with mentors.</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Illustration & Floating Animated Logos Right Column -->
-          <div class="illustration-column" id="parallaxBox">
-            <!-- Official Premium Learning Graphic (question.webp) -->
-            <div class="character-wrapper">
-              <img src="/Images/question.webp" alt="Codeksha Real Developer Mentor" class="character-img" loading="lazy" width="1024" height="1536">
-            </div>
-
-            <!-- Floating Animated Logos with Mouse Cursor Parallax -->
-            <div class="floating-logo float-wp" data-speed="28" title="WordPress">
-              <i class="fa-brands fa-wordpress"></i>
-            </div>
-
-            <div class="floating-logo float-shopify" data-speed="-24" title="Shopify">
-              <i class="fa-brands fa-shopify"></i>
-            </div>
-
-            <div class="floating-logo float-react" data-speed="20" title="Node.js">
-              <i class="fa-brands fa-node-js"></i>
-            </div>
-
-            <div class="floating-shape float-triangle" data-speed="16">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2">
-                <polygon points="12 2 22 20 2 20"></polygon>
-              </svg>
-            </div>
-
-            <div class="sparkle sparkle-1" data-speed="-14">✦</div>
-            <div class="sparkle sparkle-2" data-speed="30">✦</div>
-          </div>
-        </div>
+<!-- ============ FAQ ============ -->
+<section class="section" id="faq" style="padding-top:0">
+  <div class="wrap faq">
+    <div class="faq-side">
+      <div>
+        <span class="eyebrow">FAQs</span>
+        <h2 class="h-sec" style="margin-top:16px">Frequently Asked <em>Questions</em>.</h2>
       </div>
-    </section>
+      <div class="how-img"><img src="/assets/loc/img/student-pointing.webp" alt="Codeksha student pointing to the questions" width="1536" height="1024" loading="lazy" decoding="async"></div>
+      <div class="faq-help"><b>Still have a question?</b><span>Call <a href="tel:+916355559016" style="color:var(--blue);font-weight:700">+91 63555 59016</a> or email <a href="mailto:info@codeksha.com" style="color:var(--blue);font-weight:700">info@codeksha.com</a>.</span></div>
+    </div>
+    <div class="acc" id="acc">
+      <?php foreach ($faqs as $i => [$q, $a]): ?>
+      <details<?= $i === 0 ? ' open' : '' ?>><summary><?= $h($q) ?><span class="pm" aria-hidden="true"></span></summary><p class="ans"><?= $h($a) ?></p></details>
+      <?php endforeach; ?>
+    </div>
+  </div>
+</section>
 
-    <!-- TRAINING HIGHLIGHTS SECTION -->
-    <section class="highlights-section">
-      <div class="container">
-        <div class="highlights-grid">
-          <div class="highlight-card">
-            <div class="highlight-icon"><i class="fa-solid fa-building-columns"></i></div>
-            <h3>On premise classroom Training</h3>
-            <p>Real-Time Learning, Real-World Environment</p>
-          </div>
-          <div class="highlight-card">
-            <div class="highlight-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
-            <h3>Developer Turned Teachers</h3>
-            <p>Taught by Doers, Not Just Talkers</p>
-          </div>
-          <div class="highlight-card">
-            <div class="highlight-icon"><i class="fa-solid fa-diagram-project"></i></div>
-            <h3>Live Project Exposure</h3>
-            <p>Work on Real Projects, Not Just Assignments</p>
-          </div>
+<!-- ============ CTA ============ -->
+<section id="contact">
+  <div class="wrap">
+    <div class="cta reveal">
+      <div class="cta-copy">
+        <span class="eyebrow" style="color:#fff">Codeksha Course</span>
+        <h2>Not just tutorials, real training that <span>shapes you.</span></h2>
+        <div class="cta-ctas">
+          <a href="/book-demo/" class="btn btn-white">Book a Free Demo <span class="arr">→</span></a>
+          <a href="/courses/" class="btn btn-line">Explore Courses</a>
         </div>
+        <div class="callrow"><span>Call us <b>+91 63555 59016</b></span><span>Email <b>info@codeksha.com</b></span></div>
       </div>
-    </section>
+      <div class="cta-img"><img src="/assets/loc/img/student-call.webp" alt="Student making a call-me gesture" width="1536" height="1024" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+</main>
 
-    <!-- TESTIMONIALS SLIDER SECTION -->
-    <section class="testimonials-section">
-      <div class="container">
-        <!-- Section Header -->
-        <div class="testimonials-header">
-          <span class="sub-title">STUDENTS SAY</span>
-          <h2 class="testimonials-title">
-            <span>Satisfaction</span> is always present
-          </h2>
-        </div>
+<?php if ($ck_diwali) { $GLOBALS['ck_suppress_promo_autoopen'] = true; ck_diwali_part('popup'); } ?>
+<?php require __DIR__ . '/inc/partials/site-footer.php'; ?>
 
-        <!-- Testimonials Slider Wrapper -->
-        <div class="testimonial-slider-wrapper">
-          <div class="testimonial-track" id="testimonialTrack">
-            <!-- Testimonial Card 1: Harmi -->
-            <div class="testimonial-card">
-              <div class="testimonial-card-header">
-                <img src="/Images/Harmi.png" alt="Harmi" class="testimonial-avatar" loading="lazy" width="60" height="60">
-                <span class="author-name">Harmi</span>
-              </div>
-              <div class="testimonial-card-body">
-                <p>Codeksha is a great place to grow and learn. The team is supportive, the environment is positive, and the leadership truly values your efforts. Highly recommend it for anyone looking to build a strong career in the digital space.</p>
-                <div class="star-rating">
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                </div>
-              </div>
-            </div>
-
-            <!-- Testimonial Card 2: Mathan -->
-            <div class="testimonial-card">
-              <div class="testimonial-card-header">
-                <img src="/Images/Manthan.png" alt="Mathan" class="testimonial-avatar" loading="lazy" width="60" height="60">
-                <span class="author-name">Mathan</span>
-              </div>
-              <div class="testimonial-card-body">
-                <p>I'm currently taking training from Codeksha and it's been a great experience so far. The supportive, politics-free environment helps me stay focused on learning and doing quality work. I'm gaining hands-on exposure to backend fundamentals like APIs, databases, and server-side logic - a perfect place to start my tech journey!</p>
-                <div class="star-rating">
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                </div>
-              </div>
-            </div>
-
-            <!-- Testimonial Card 3: Nensi -->
-            <div class="testimonial-card">
-              <div class="testimonial-card-header">
-                <img src="/Images/Nensi.png" alt="Nensi" class="testimonial-avatar" loading="lazy" width="60" height="60">
-                <span class="author-name">Nensi</span>
-              </div>
-              <div class="testimonial-card-body">
-                <p>Codeksha stands out as a leading institute in Rajkot for gaining real-world IT industry exposure. I'm proud to be a part of Codeksha, where continuous learning opens doors to hands-on, practical experience.</p>
-                <div class="star-rating">
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                </div>
-              </div>
-            </div>
-
-            <!-- Testimonial Card 4: Shivraj -->
-            <div class="testimonial-card">
-              <div class="testimonial-card-header">
-                <img src="/Images/Shivraj.png" alt="Shivraj" class="testimonial-avatar" loading="lazy" width="60" height="60">
-                <span class="author-name">Shivraj</span>
-              </div>
-              <div class="testimonial-card-body">
-                <p>With a curriculum focused on real-world skills, Codeksha provides students with the tools they need to succeed in today's tech industry.</p>
-                <div class="star-rating">
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                </div>
-              </div>
-            </div>
-
-            <!-- Testimonial Card 5: Foram -->
-            <div class="testimonial-card">
-              <div class="testimonial-card-header">
-                <img src="/Images/Foram.png" alt="Foram" class="testimonial-avatar" loading="lazy" width="60" height="60">
-                <span class="author-name">Foram</span>
-              </div>
-              <div class="testimonial-card-body">
-                <p>Every day at Codeksha is a step closer to the future I dream of. The support and exposure here are unmatched.From zero confidence to building real projects, Codeksha helped me grow into someone ready to face the tech world.</p>
-                <div class="star-rating">
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Slider Controls -->
-        <div class="testimonial-controls">
-          <button class="arrow-btn left-arrow" id="testiPrevBtn" aria-label="Previous Testimonial">
-            <i data-lucide="arrow-left"></i>
-          </button>
-          <button class="arrow-btn right-arrow" id="testiNextBtn" aria-label="Next Testimonial">
-            <i data-lucide="arrow-right"></i>
-          </button>
-        </div>
-
-        <!-- Trust Footer Banner -->
-        <div class="trust-banner">
-          <span class="trust-badge">Trust</span>
-          <span class="trust-text"><mark class="ck-hl">15+ Real Developers</mark> will teach you at Codeksha</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ SECTION -->
-    <section class="faq-section" id="faq">
-      <div class="container">
-        <div class="section-header">
-          <span class="sub-title">FAQS</span>
-          <h2>Frequently Asked <span>Questions</span></h2>
-        </div>
-
-        <div class="faq-list">
-          <div class="faq-item active">
-            <button class="faq-question">
-              <span>Which IT courses does Codeksha offer in Rajkot?</span>
-              <i class="fa-solid fa-minus icon"></i>
-            </button>
-            <div class="faq-answer">
-              <p>Codeksha offers classroom courses in Full Stack Development, Backend Programming, Frontend Design, Laravel and WordPress &amp; CMS Tools at our Rajkot training centre.</p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-question">
-              <span>Is the training classroom-based or online?</span>
-              <i class="fa-solid fa-plus icon"></i>
-            </button>
-            <div class="faq-answer">
-              <p>Codeksha runs on-premise classroom training at our Rajkot location, so you learn in a real-world training environment alongside other students.</p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-question">
-              <span>Who teaches the courses at Codeksha?</span>
-              <i class="fa-solid fa-plus icon"></i>
-            </button>
-            <div class="faq-answer">
-              <p>Courses are taught by developers who work on real client projects, not traditional classroom teachers - so you learn current, practical techniques from people actively building software.</p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-question">
-              <span>Does Codeksha provide live-project training?</span>
-              <i class="fa-solid fa-plus icon"></i>
-            </button>
-            <div class="faq-answer">
-              <p>Yes. Every course includes hands-on, live project assignments alongside classroom instruction, so you apply what you learn to real-world scenarios rather than isolated exercises.</p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-question">
-              <span>Is Codeksha suitable for beginners?</span>
-              <i class="fa-solid fa-plus icon"></i>
-            </button>
-            <div class="faq-answer">
-              <p>Yes. Our Full Stack Development, Backend Programming, Frontend Design, Laravel and WordPress &amp; CMS Tools courses are all offered at a beginner level, with no entrance exam required.</p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-question">
-              <span>Is Laravel and WordPress training available in Rajkot?</span>
-              <i class="fa-solid fa-plus icon"></i>
-            </button>
-            <div class="faq-answer">
-              <p>Yes, both are taught as dedicated courses at our Rajkot centre - a Laravel course covering PHP-based web application development, and a WordPress &amp; CMS Tools course covering theme customisation and WooCommerce store setup.</p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-question">
-              <span>Where is Codeksha located?</span>
-              <i class="fa-solid fa-plus icon"></i>
-            </button>
-            <div class="faq-answer">
-              <p>Codeksha is located at A-1110, RK Iconic, Near Sheetal Park, 150 Feet Ring Rd, Rajkot, Gujarat 360006. You can reach us at +91 6355559016 or info@codeksha.com.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CTA BANNER SECTION -->
-    <section class="cta-banner-section">
-      <div class="container">
-        <div class="cta-banner-box">
-          <div class="cta-banner-content">
-            <span class="cta-subtitle">
-              Codeksha Course
-              <svg class="brush-stroke" viewBox="0 0 120 8" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M2 5 C30 2, 90 2, 118 5" stroke="#3b82f6" stroke-width="3" stroke-linecap="round"/>
-              </svg>
-            </span>
-            <h2 class="cta-title">Not just tutorials, real training that shapes you.</h2>
-          </div>
-          <div class="cta-banner-graphic">
-            <div class="curvy-arrow-wrapper">
-              <img src="/Images/app-animation.png" alt="Arrow animation" class="curvy-arrow-img" loading="lazy" width="78" height="57">
-            </div>
-            <img src="/Images/Codeksha-Logo.png" alt="Codeksha" class="cta-logo-img" loading="lazy" width="1432" height="564">
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <?php if ($ck_diwali) { $GLOBALS['ck_suppress_promo_autoopen'] = true; ck_diwali_part('popup'); } ?>
-
-    <!-- FOOTER -->
-    <?php require __DIR__ . '/inc/partials/site-footer.php'; ?>
-
-    <script>
-      document.addEventListener('DOMContentLoaded', () => {
-        if (window.lucide) {
-          lucide.createIcons();
-        }
-      });
-    </script>
-    <script src="/script.js"></script>
-  </body>
+<script src="/assets/home2.js?v=<?= $v('assets/home2.js') ?>" defer></script>
+</body>
 </html>

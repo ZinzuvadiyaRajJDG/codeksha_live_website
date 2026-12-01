@@ -497,3 +497,23 @@ mark.hl-dark,.stat:hover mark.hl{background:var(--ink);color:var(--paper)}
 .c-media{aspect-ratio:723/508;background:transparent}
 /* "Flagship" sits beside the course number, not over the image's printed category */
 .c-row .c-flag{position:static;margin-left:auto}
+
+/* Footer: batch timings (inc/partials/batch-timings.php) */
+.foot-batches{display:grid;gap:18px;border:1px solid var(--on-dark-line);border-radius:var(--r-lg);padding:clamp(18px,3vw,28px)}
+.fb-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.fb-head h4{margin:0}
+.fb-days{font-family:var(--f-mono);font-size:.76rem;font-weight:700;background:var(--blue);color:var(--paper);padding:5px 12px;border-radius:var(--r-pill)}
+.fb-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fb-row{display:grid;gap:10px;align-content:start}
+.fb-row b{font-family:var(--f-display);font-size:1.15rem;font-weight:700;color:var(--paper)}
+.fb-row ul{display:flex;flex-wrap:wrap;gap:8px}
+.fb-row li{font-family:var(--f-mono);font-size:.82rem;font-weight:500;color:var(--paper);border:1px solid var(--on-dark-line);background:rgba(255,255,255,.06);padding:7px 12px;border-radius:var(--r-pill);white-space:nowrap}
+@media (max-width:640px){.fb-grid{grid-template-columns:1fr}}
+
+/* mascot sits on its dotted line at the bottom of the hero, before the tickers (same as the home page) */
+.hero .ck-mascot-strip{margin:28px 0 -40px}
+
+/* Stats row with three items (the "10+ years" stat was removed) */
+.stats.stats-3{grid-template-columns:repeat(3,1fr)}
+@media (max-width:900px){.stats.stats-3{grid-template-columns:1fr 1fr}.stats.stats-3 .stat:nth-child(3){grid-column:1/-1;border-right:0}.stats.stats-3 .stat:nth-child(-n+2){border-bottom:2px solid var(--ink)}}
+@media (max-width:460px){.stats.stats-3{grid-template-columns:1fr}.stats.stats-3 .stat:nth-child(3){grid-column:auto}}

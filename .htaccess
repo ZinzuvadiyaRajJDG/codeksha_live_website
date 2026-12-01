@@ -77,6 +77,9 @@ Options -Indexes
   RewriteRule ^portfolio/[a-zA-Z0-9_-]+/?$ / [R=301,L]
   RewriteRule ^portfolio_category/[a-zA-Z0-9_-]+/?$ / [R=301,L]
 
+  # 2b-2) The staging copy of the new home page (/index-2/) is now the home page (301)
+  RewriteRule ^index-2/?$ / [R=301,L]
+
   # 2c) Course catalog trimmed to 6 - remap old course URLs (301)
   RewriteRule ^course/full-stack-development/?$   /course/full-stack-web-development/ [R=301,L]
   RewriteRule ^course/frontend-design/?$          /course/frontend-development/       [R=301,L]

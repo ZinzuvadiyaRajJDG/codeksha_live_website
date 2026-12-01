@@ -51,10 +51,6 @@
   </head>
   <body>
 <?php require __DIR__ . "/inc/partials/gtm-body.php"; ?>
-    <div class="top-banner">
-      <p>Brand new Course Package released! Get 10% off your first purchase with code “CK-10OFF”. <a href="#">Find out more!</a></p>
-    </div>
-
     <?php $ck_active = ''; require __DIR__ . '/inc/partials/nav.php'; ?>
 
     <!-- PAGE HERO -->
@@ -70,9 +66,8 @@
           </a>
         </div>
         <div class="mini-stat-row">
-          <span class="mini-stat-num">4.85</span>
+          <span class="mini-stat-num">5</span>
           <span class="mini-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-          <span class="mini-stat-label">100+ learner reviews</span>
         </div>
       </div>
     </section>
@@ -294,7 +289,7 @@
         </div>
         <div class="trust-banner">
           <span class="trust-badge">Trust</span>
-          <span class="trust-text"><mark class="ck-hl">15+ Real Developers</mark> will teach you at Codeksha</span>
+          <span class="trust-text"><mark class="ck-hl">15+ Courses</mark> to choose from at Codeksha</span>
         </div>
       </div>
     </section>

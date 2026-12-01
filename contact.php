@@ -7,7 +7,7 @@
     <title>Contact Codeksha | IT Training Institute in Rajkot</title>
     <meta
       name="description"
-      content="Contact Codeksha for course enquiries, demo classes or admissions. Call, email or visit our Rajkot training centre, Monday to Saturday."
+      content="Contact Codeksha for course enquiries, demo classes or admissions. Call, email or visit our Rajkot training centre, Monday to Friday."
     />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://codeksha.com/contact/" />
@@ -55,8 +55,8 @@
       "@context": "https://schema.org",
       "@type": "FAQPage",
       "mainEntity": [
-        { "@type": "Question", "name": "Where is Codeksha's coding class located in Rajkot?", "acceptedAnswer": { "@type": "Answer", "text": "Our Rajkot training centre is at A-1110, RK Iconic, Near Sheetal Park, 150 Feet Ring Rd, Rajkot, Gujarat 360006. We also run classroom batches in Jamnagar." } },
-        { "@type": "Question", "name": "What are your office hours?", "acceptedAnswer": { "@type": "Answer", "text": "You can call or visit us Monday to Saturday, 8 AM to 7 PM (India Standard Time). Send a message any time and we will reply during office hours." } },
+        { "@type": "Question", "name": "Where is Codeksha's coding class located in Rajkot?", "acceptedAnswer": { "@type": "Answer", "text": "Our Rajkot training centre is at A-1110, RK Iconic, Near Sheetal Park, 150 Feet Ring Rd, Rajkot, Gujarat 360006." } },
+        { "@type": "Question", "name": "Which days can I call or visit?", "acceptedAnswer": { "@type": "Answer", "text": "You can call or visit us Monday to Friday. Send a message any time and we will reply during office hours." } },
         { "@type": "Question", "name": "Can I attend a demo class before enrolling?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Book a free demo class, sit in on a real session, meet the instructor and see how our project-based training works before you decide." } },
         { "@type": "Question", "name": "I am a beginner. Which course should I start with?", "acceptedAnswer": { "@type": "Answer", "text": "Most of our courses start from the basics. Tell us your background and goals through the form or call us, and our team will suggest a starting point, such as Frontend Development, Full Stack Web Development or Digital Marketing." } },
         { "@type": "Question", "name": "Can I join while studying in college or working?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Batch timings are flexible and student-friendly, so you can fit classes around college or a job." } }
@@ -66,10 +66,6 @@
   </head>
   <body>
 <?php require __DIR__ . "/inc/partials/gtm-body.php"; ?>
-    <div class="top-banner">
-      <p>Brand new Course Package released! Get 10% off your first purchase with code “CK-10OFF”. <a href="#">Find out more!</a></p>
-    </div>
-
     <?php $ck_active = 'contact'; require __DIR__ . '/inc/partials/nav.php'; ?>
 
     <!-- PAGE HERO -->
@@ -93,8 +89,8 @@
             <div class="contact-detail-card">
               <div class="contact-detail-icon"><i class="fa-regular fa-clock"></i></div>
               <div>
-                <strong>Hours</strong>
-                <p>Available Monday to Saturday, 8 AM – 7 PM (India Standard Time)</p>
+                <strong>Open</strong>
+                <p>Available Monday to Friday</p>
               </div>
             </div>
 
@@ -166,7 +162,7 @@
           <div class="info-card">
             <div class="info-card-icon"><i class="fa-solid fa-location-dot"></i></div>
             <h3>Visit Our Rajkot Centre</h3>
-            <p>Drop in at A-1110, RK Iconic, Near Sheetal Park, 150 Feet Ring Rd, Rajkot, Monday to Saturday, 8 AM to 7 PM. Walk through the classroom and meet the team in person.</p>
+            <p>Drop in at A-1110, RK Iconic, Near Sheetal Park, 150 Feet Ring Rd, Rajkot, Monday to Friday. Walk through the classroom and meet the team in person.</p>
           </div>
           <div class="info-card">
             <div class="info-card-icon"><i class="fa-solid fa-phone"></i></div>
@@ -222,11 +218,11 @@
         <div class="faq-list" style="max-width:860px;margin:0 auto;">
           <div class="faq-item active">
             <button class="faq-question"><span>Where is Codeksha's coding class located in Rajkot?</span><i class="fa-solid fa-minus icon"></i></button>
-            <div class="faq-answer"><p>Our Rajkot training centre is at A-1110, RK Iconic, Near Sheetal Park, 150 Feet Ring Rd, Rajkot, Gujarat 360006. We also run classroom batches in Jamnagar.</p></div>
+            <div class="faq-answer"><p>Our Rajkot training centre is at A-1110, RK Iconic, Near Sheetal Park, 150 Feet Ring Rd, Rajkot, Gujarat 360006.</p></div>
           </div>
           <div class="faq-item">
-            <button class="faq-question"><span>What are your office hours?</span><i class="fa-solid fa-plus icon"></i></button>
-            <div class="faq-answer"><p>You can call or visit us Monday to Saturday, 8 AM to 7 PM (India Standard Time). Send a message any time and we will reply during office hours.</p></div>
+            <button class="faq-question"><span>Which days can I call or visit?</span><i class="fa-solid fa-plus icon"></i></button>
+            <div class="faq-answer"><p>You can call or visit us Monday to Friday. Send a message any time and we will reply during office hours.</p></div>
           </div>
           <div class="faq-item">
             <button class="faq-question"><span>Can I attend a demo class before enrolling?</span><i class="fa-solid fa-plus icon"></i></button>

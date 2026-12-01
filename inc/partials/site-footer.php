@@ -1,204 +1,78 @@
-<?php /* Shared site footer — included by every public page. */ ?>
+<?php /* Shared site footer + promo popup — included by every public page.
+   Styles: /assets/loc/styles.css (footer) + /assets/home2.css (promo popup). Behaviour: /assets/site.js */ ?>
 <?php require_once __DIR__ . '/../locations.php'; ?>
-    <footer class="site-footer">
-      <div class="footer-top">
-        <div class="container">
-          <h2 class="section-title">Sign up to receive our latest updates</h2>
-          <hr class="divider" />
-          <div class="footer-grid">
-            <div class="footer-col">
-              <h3>Get in touch</h3>
-              <ul class="contact-info">
-                <li>
-                  <div class="icon-box-white"><i class="fa-solid fa-phone"></i></div>
-                  <div><span class="label">Call us directly?</span><p><a href="tel:+916355559016">+91 6355559016</a></p></div>
-                </li>
-                <li>
-                  <div class="icon-box-white"><i class="fa-solid fa-location-dot"></i></div>
-                  <div><span class="label">Address</span><p><a href="https://www.google.com/maps/place/Just+Digital+Gurus/@22.3177299,70.7642141,17z" target="_blank" rel="noopener noreferrer">A-1110, RK Iconic, Near Sheetal Park,<br />150 Feet Ring Rd, Rajkot, Gujarat,<br />360006 India</a></p></div>
-                </li>
-                <li>
-                  <div class="icon-box-white"><i class="fa-regular fa-envelope"></i></div>
-                  <div><span class="label">Email</span><p><a href="mailto:info@codeksha.com">info@codeksha.com</a></p></div>
-                </li>
-              </ul>
-            </div>
-            <div class="footer-col">
-              <h3>Need some help?</h3>
-              <ul class="footer-links">
-                <li><a href="/faqs/">FAQs</a></li>
-                <li><a href="/contact/">Contact</a></li>
-                <li><a href="/book-demo/">Book a Free Demo</a></li>
-              </ul>
-            </div>
-            <div class="footer-col">
-              <h3>Quick Links</h3>
-              <ul class="footer-links">
-                <li><a href="/about-us/">About Codeksha</a></li>
-                <li><a href="/courses/">All Courses</a></li>
-                <li><a href="/gallery/">Gallery</a></li>
-                <li><a href="/blog/">Blog</a></li>
-              </ul>
-            </div>
-            <div class="footer-col">
-              <h3>Follow us</h3>
-              <ul class="social-links">
-                <li><a href="https://www.instagram.com/codeksha_official" target="_blank" rel="noopener noreferrer"><span class="social-icon insta-icon"><i class="fa-brands fa-instagram"></i></span>Instagram</a></li>
-                <li><a href="https://www.linkedin.com/company/codeksha/" target="_blank" rel="noopener noreferrer"><span class="social-icon linkedin-icon"><i class="fa-brands fa-linkedin-in"></i></span>Linkedin</a></li>
-                <li><a href="https://x.com/TeamCodeksha" target="_blank" rel="noopener noreferrer"><span class="social-icon twitter-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>Twitter</a></li>
-              </ul>
+<?php $ck_h = static fn ($s): string => htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8'); ?>
+    <!-- ============ FOOTER ============ -->
+    <footer>
+      <div class="wrap foot">
+        <div class="foot-top">
+          <div class="foot-brand">
+            <span class="logo-chip"><img src="/assets/loc/img/codeksha-logo.png" alt="Codeksha" width="112" height="44" loading="lazy"></span>
+            <p>Project-based IT training in Rajkot, taught by developers who work on real client projects.</p>
+            <div class="socials">
+              <a href="https://www.instagram.com/codeksha_official" target="_blank" rel="noopener noreferrer" aria-label="Codeksha on Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.7a5.1 5.1 0 100 10.2 5.1 5.1 0 000-10.2zm0 8.4a3.3 3.3 0 110-6.6 3.3 3.3 0 010 6.6zm5.3-9.8a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4z"/></svg></a>
+              <a href="https://www.linkedin.com/company/codeksha/" target="_blank" rel="noopener noreferrer" aria-label="Codeksha on LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 11-.01 5 2.5 2.5 0 01.01-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6.1V21h-4v-5.4c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></a>
+              <a href="https://x.com/TeamCodeksha" target="_blank" rel="noopener noreferrer" aria-label="Codeksha on X"><svg viewBox="0 0 24 24"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
             </div>
           </div>
-          <div class="footer-towns">
-            <h3>Students from nearby towns</h3>
-            <ul class="footer-links footer-links-cols">
-              <?php foreach ($CK_LOC as $__k => $__r): ?>
-              <li><a href="/<?= htmlspecialchars($__k, ENT_QUOTES) ?>/"><?= htmlspecialchars($CK_FOCUS[$__r['focus']]['h1'] . ' for Students from ' . $__r['name'], ENT_QUOTES, 'UTF-8') ?></a></li>
-              <?php endforeach; ?>
+          <div>
+            <h4>Need some help?</h4>
+            <ul><li><a href="/faqs/">FAQs</a></li><li><a href="/contact/">Contact</a></li><li><a href="/book-demo/">Book a Free Demo</a></li></ul>
+          </div>
+          <div>
+            <h4>Quick links</h4>
+            <ul><li><a href="/about-us/">About Codeksha</a></li><li><a href="/courses/">All Courses</a></li><li><a href="/gallery/">Gallery</a></li><li><a href="/blog/">Blog</a></li></ul>
+          </div>
+          <div>
+            <h4>Get in touch</h4>
+            <ul class="contact-list">
+              <li>Address<b><a href="https://www.google.com/maps/place/Just+Digital+Gurus/@22.3177299,70.7642141,17z" target="_blank" rel="noopener noreferrer" style="color:inherit">A-1110, RK Iconic, Near Sheetal Park, 150 Feet Ring Rd, Rajkot, Gujarat, 360006 India</a></b></li>
+              <li>Call us directly<b><a href="tel:+916355559016" style="color:inherit">+91 6355559016</a></b></li>
+              <li>Email<b><a href="mailto:info@codeksha.com" style="color:inherit">info@codeksha.com</a></b></li>
             </ul>
           </div>
         </div>
-      </div>
-      <div class="footer-bottom">
-        <div class="container bottom-container">
-          <a href="/" class="logo"><img src="/Images/Codeksha-Logo.png" alt="Codeksha" class="footer-logo-img" loading="lazy" width="1432" height="564"></a>
-          <ul class="legal-links">
-            <li><a href="/terms-of-use/">Terms of use</a></li>
-            <li><a href="/policy/">Privacy policy</a></li>
-            <li><a href="/policy/">Refund policy</a></li>
+<?php require __DIR__ . '/batch-timings.php'; ?>
+        <div class="foot-towns">
+          <h4>Students from nearby towns</h4>
+          <ul>
+            <?php foreach ($CK_LOC as $ck_k => $ck_r): ?>
+            <li><a href="/<?= $ck_h($ck_k) ?>/"><?= $ck_h($CK_FOCUS[$ck_r['focus']]['h1'] . ' for Students from ' . $ck_r['name']) ?></a></li>
+            <?php endforeach; ?>
           </ul>
-          <p class="copyright">&copy; 2026 Codeksha. All rights reserved.</p>
+        </div>
+        <div class="giant" aria-hidden="true">Codeksha<span>.</span></div>
+        <div class="foot-bot">
+          <span>© 2026 Codeksha. All rights reserved.</span>
+          <nav aria-label="Legal"><a href="/terms-of-use/">Terms of use</a><a href="/policy/">Privacy policy</a><a href="/policy/">Refund policy</a></nav>
         </div>
       </div>
     </footer>
 
-    <!-- PROMO POPUP — shown once per visitor site-wide (localStorage-gated) -->
-    <div class="promo-popup-overlay" id="ckPromoOverlay">
-      <div class="promo-popup" role="dialog" aria-modal="true" aria-labelledby="ckPromoTitle">
-        <button type="button" class="promo-popup-close" id="ckPromoClose" aria-label="Close">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-        <div class="promo-popup-head">
-          <span class="promo-popup-badge"><i class="fa-solid fa-gift"></i> New Course Package</span>
+    <!-- ============ PROMO POPUP (shown once per visitor, site-wide; localStorage-gated) ============ -->
+    <div class="promo" id="ckPromoOverlay" aria-hidden="true">
+      <div class="promo-card" role="dialog" aria-modal="true" aria-labelledby="ckPromoTitle">
+        <button type="button" class="promo-x" id="ckPromoClose" aria-label="Close">×</button>
+        <div class="promo-head">
+          <span class="eyebrow">New Course Package</span>
           <h3 id="ckPromoTitle">Get 10% off your first course</h3>
-          <p>Use code <strong>CK-10OFF</strong> — or leave your number and we'll call you back with the details.</p>
+          <p>Use code <strong>CK-10OFF</strong>, or leave your number and we'll call you back with the details.</p>
         </div>
-        <div class="promo-popup-body">
-          <a href="tel:+916355559016" class="promo-popup-call-btn">
-            <i class="fa-solid fa-phone"></i> Call Us: +91 63555 59016
-          </a>
-          <div class="promo-popup-divider"><span>or request a callback</span></div>
-          <form id="ckPromoForm" novalidate>
+        <div class="promo-body">
+          <a href="tel:+916355559016" class="btn btn-dark">Call Us: +91 63555 59016</a>
+          <div class="promo-or">or request a callback</div>
+          <form id="ckPromoForm" novalidate style="display:grid;gap:14px">
             <?php $ck_form_type = 'popup'; require __DIR__ . '/../form-fields.php'; ?>
-            <div class="contact-form-group">
-              <label for="ckPromoPhone">Your phone number</label>
-              <input type="tel" id="ckPromoPhone" name="phone" required inputmode="tel" autocomplete="tel"
-                     maxlength="20" minlength="8" pattern="[+0-9()\-\s]{8,20}"
-                     placeholder="e.g. +91 98765 43210" />
-            </div>
-            <button type="submit" class="promo-popup-submit" id="ckPromoSubmit">
-              <span>Claim My 10% Off</span>
-              <i data-lucide="arrow-right"></i>
-            </button>
-            <p class="promo-popup-note" id="ckPromoNote" role="status"></p>
+            <label for="ckPromoPhone">Your phone number
+              <input type="tel" id="ckPromoPhone" name="phone" required inputmode="tel" autocomplete="tel" maxlength="20" minlength="8" pattern="[+0-9()\-\s]{8,20}" placeholder="e.g. +91 98765 43210">
+            </label>
+            <button type="submit" class="btn btn-blue" id="ckPromoSubmit"><span>Claim My 10% Off</span> <span class="arr">→</span></button>
+            <p class="fnote" id="ckPromoNote" role="status"></p>
           </form>
         </div>
       </div>
     </div>
-
-    <script>
-      (function () {
-        var SEEN_KEY = 'ck_promo_popup_seen_v1';
-        var overlay = document.getElementById('ckPromoOverlay');
-        if (!overlay) return;
-
-        var closeBtn = document.getElementById('ckPromoClose');
-        var form = document.getElementById('ckPromoForm');
-        var phoneInput = document.getElementById('ckPromoPhone');
-        var submitBtn = document.getElementById('ckPromoSubmit');
-        var note = document.getElementById('ckPromoNote');
-
-        function openPopup() {
-          overlay.classList.add('active');
-          document.body.classList.add('promo-popup-lock');
-          if (window.lucide) lucide.createIcons();
-        }
-        function closePopup() {
-          overlay.classList.remove('active');
-          document.body.classList.remove('promo-popup-lock');
-        }
-        function markSeen() {
-          try { localStorage.setItem(SEEN_KEY, '1'); } catch (e) {}
-        }
-        function hasBeenSeen() {
-          try { return localStorage.getItem(SEEN_KEY) === '1'; } catch (e) { return false; }
-        }
-
-<?php if (empty($GLOBALS['ck_suppress_promo_autoopen'])): ?>
-        if (!hasBeenSeen()) {
-          window.setTimeout(function () {
-            openPopup();
-            markSeen();
-          }, 1800);
-        }
+<?php if (!empty($GLOBALS['ck_suppress_promo_autoopen'])): ?>
+    <script>window.CK_PROMO_AUTOOPEN = false;</script>
 <?php endif; ?>
-
-        closeBtn.addEventListener('click', closePopup);
-        overlay.addEventListener('click', function (e) {
-          if (e.target === overlay) closePopup();
-        });
-        document.addEventListener('keydown', function (e) {
-          if (e.key === 'Escape' && overlay.classList.contains('active')) closePopup();
-        });
-
-        // Manually reopen it from the sitewide top banner link.
-        document.querySelectorAll('.top-banner a').forEach(function (a) {
-          a.addEventListener('click', function (e) {
-            e.preventDefault();
-            openPopup();
-          });
-        });
-
-        if (form) {
-          form.addEventListener('submit', function (e) {
-            e.preventDefault();
-            note.className = 'promo-popup-note';
-            note.textContent = '';
-
-            if (!phoneInput.checkValidity()) {
-              note.textContent = 'Please enter a valid Indian phone number.';
-              note.classList.add('error');
-              phoneInput.focus();
-              return;
-            }
-
-            submitBtn.disabled = true;
-            submitBtn.querySelector('span').textContent = 'Sending…';
-
-            fetch('/submit', {
-              method: 'POST',
-              headers: { 'Accept': 'application/json' },
-              body: new FormData(form),
-            })
-              .then(function (res) { return res.json(); })
-              .then(function (data) {
-                note.textContent = data.message || (data.ok ? 'Thanks!' : 'Something went wrong.');
-                note.classList.add(data.ok ? 'success' : 'error');
-                if (data.ok) {
-                  form.reset();
-                  window.setTimeout(closePopup, 2200);
-                } else {
-                  submitBtn.disabled = false;
-                  submitBtn.querySelector('span').textContent = 'Claim My 10% Off';
-                }
-              })
-              .catch(function () {
-                note.textContent = 'Network error — please try again.';
-                note.classList.add('error');
-                submitBtn.disabled = false;
-                submitBtn.querySelector('span').textContent = 'Claim My 10% Off';
-              });
-          });
-        }
-      })();
-    </script>
+    <script src="/assets/site.js?v=<?= (int) @filemtime(__DIR__ . '/../../assets/site.js') ?>" defer></script>
