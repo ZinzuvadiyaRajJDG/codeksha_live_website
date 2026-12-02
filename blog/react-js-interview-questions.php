@@ -139,9 +139,6 @@
     <li><i class="fa-solid fa-circle-check"></i> <span>Have one project you can walk through: what state it had, where, and why.</span></li>
   </ul>
 </div>
-<div class="post-lead-inline">
-<?php $lf_course = 'Frontend Development'; $lf_id = 'lfreactmid'; $lf_title = 'Learn React the Way Companies Hire For It'; $lf_sub = 'Leave your number and a Codeksha counsellor will call you back about the Frontend Development course and a free demo class.'; require __DIR__ . '/../inc/partials/lead-form.php'; ?>
-</div>
 <h2 id="basics" class="qa-group-head">React basics <span class="qa-count">12 questions</span></h2>
 <details class="qa" id="q1" open><summary><span class="qa-n">1</span><span class="qa-q">What is React and why is it popular?</span></summary><div class="qa-a"><p>React is an open-source JavaScript library from Meta for building user interfaces out of reusable components. It is popular because of its component model, a declarative style (you describe what the UI should look like for a given state and React updates the DOM), a huge ecosystem and strong job demand.</p></div></details>
 <details class="qa" id="q2"><summary><span class="qa-n">2</span><span class="qa-q">What is the virtual DOM and how does it work?</span></summary><div class="qa-a"><p>The virtual DOM is a lightweight JavaScript representation of the real DOM. When state changes, React builds a new virtual tree, compares it with the previous one (a process called <strong>reconciliation</strong>) and applies only the differences to the real DOM. Touching the real DOM less is what keeps updates fast.</p></div></details>
@@ -322,10 +319,13 @@ setCount(prev =&gt; prev + <span class="n">1</span>);   <span class="c">// safe 
             <div class="post-cta-box">
               <h3>Want to Build React Projects With a Mentor?</h3>
               <p>Codeksha's <a href="/course/frontend-development/">Frontend Development course</a> in Rajkot teaches HTML, CSS, JavaScript and React through live classes and real projects. Book a free demo class and see a session for yourself.</p>
+              <div class="cta-actions">
               <a href="/book-demo/#course=frontend-development" class="hero-enroll-btn">
                 <span>Book a Free Demo Class</span>
                 <div class="arrow-btn-circle"><i data-lucide="arrow-right"></i></div>
               </a>
+              <?php require __DIR__ . '/../inc/partials/cta-buttons.php'; ?>
+              </div>
             </div>
 
             <div class="post-lead-inline" id="get-in-touch">
@@ -360,7 +360,12 @@ setCount(prev =&gt; prev + <span class="n">1</span>);   <span class="c">// safe 
                 </ul>
             </div>
             <div class="sidebar-lead">
-              <?php $lf_course = 'Frontend Development'; $lf_id = 'lfreactside'; $lf_title = 'Learn React With Real Projects'; $lf_sub = 'Leave your number and our counsellor will call you back. No spam, no pressure.'; require __DIR__ . '/../inc/partials/lead-form.php'; ?>
+              <div class="sidebar-card sidebar-actions">
+                <h4>Talk to Codeksha</h4>
+                <p>Questions about the course, fees or batches?</p>
+                <a class="ck-btn ck-btn-blue" href="/book-demo/#course=frontend-development">Book a Free Demo</a>
+                <?php require __DIR__ . '/../inc/partials/cta-buttons.php'; ?>
+              </div>
             </div>
           </aside>
         </div>

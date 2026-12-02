@@ -251,10 +251,13 @@
           <div class="post-cta-box">
             <h3>Want to Learn Digital Marketing Hands-On?</h3>
             <p>Codeksha's <a href="/course/digital-marketing-seo/">Digital Marketing &amp; SEO course</a> in Rajkot teaches SEO, paid ads, social media and analytics through live, project-based classes. Book a free demo class and see a session for yourself.</p>
-            <a href="/book-demo/#course=digital-marketing-seo" class="hero-enroll-btn">
+            <div class="cta-actions">
+              <a href="/book-demo/#course=digital-marketing-seo" class="hero-enroll-btn">
               <span>Book a Free Demo Class</span>
               <div class="arrow-btn-circle"><i data-lucide="arrow-right"></i></div>
             </a>
+              <?php require __DIR__ . '/../inc/partials/cta-buttons.php'; ?>
+              </div>
           </div>
 
           <div class="post-tags">

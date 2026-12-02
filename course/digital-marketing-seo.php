@@ -342,6 +342,7 @@
             <h2>Digital Marketing Pro (SEO + Paid Ads) Course Fees, Duration &amp; Batches</h2>
             <p>The Digital Marketing Pro (SEO + Paid Ads) course runs for <strong>4 months</strong> of live classroom training at our Rajkot centre, about <strong>2 hours a day, 5 days a week</strong>. Weekend and fast-track batches can be scaled from the same plan.</p>
             <p>Fees depend on the batch, so our counsellor shares the current fee, batch dates and full syllabus directly. Tap <button type="button" class="link-btn" data-open-lead>Get Course Details</button> or call <a href="tel:+916355559016">+91 63555 59016</a>, with no obligation.</p>
+            <p>Related reading: <a href="/blog/digital-marketing-salary-in-india/">Digital Marketing Salary in India 2026: What Freshers and Experienced Marketers Earn</a>.</p>
             <p class="related-read"><i class="fa-solid fa-book-open"></i> Keep reading: <a href="/blog/importance-of-digital-marketing/">Importance of Digital Marketing: 10 Benefits for Business Growth</a></p>
 
             <h2>Frequently Asked Questions</h2>

@@ -154,6 +154,8 @@
               </div>
             </div>
 
+            <p>Related reading: <a href="/blog/mongodb-interview-questions/">MongoDB interview questions and answers for freshers</a>.</p>
+
             <h2>Frequently Asked Questions</h2>
             <div class="faq-list">
           <div class="faq-item active">

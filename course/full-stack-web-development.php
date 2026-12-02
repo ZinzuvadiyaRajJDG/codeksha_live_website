@@ -361,6 +361,7 @@
             <h2>Full Stack Web Development Course Fees, Duration &amp; Batches</h2>
             <p>The Full Stack Web Development course runs for <strong>5 months</strong> of live classroom training at our Rajkot centre, about <strong>2 hours a day, 5 days a week</strong>. Weekend and fast-track batches can be scaled from the same plan.</p>
             <p>Fees depend on the batch, so our counsellor shares the current fee, batch dates and full syllabus directly. Tap <button type="button" class="link-btn" data-open-lead>Get Course Details</button> or call <a href="tel:+916355559016">+91 63555 59016</a>, with no obligation.</p>
+            <p>Related reading: <a href="/blog/full-stack-developer-salary-in-india/">Full Stack Developer Salary in India 2026: What to Expect as a Fresher</a>.</p>
             <p class="related-read"><i class="fa-solid fa-book-open"></i> Keep reading: <a href="/blog/full-stack-developer-roadmap/">Full Stack Developer Roadmap 2026-27</a></p>
 
             <h2>Frequently Asked Questions</h2>

@@ -169,9 +169,6 @@
 <div class="rm-phase" id="phase-7"><div class="rm-phase-head"><span class="rm-n">7</span><h3>Authentication and security</h3><span class="rm-time">2-3 weeks</span></div><p>Real apps have users. This is also where many beginner projects have serious holes, so learn the basics early.</p><ul><li>Password hashing (bcrypt), sessions and JWT, login and signup flows</li><li>Authorisation: roles and protecting routes on both the API and the front end</li><li>Common attacks: XSS, SQL injection, CSRF and CORS (see the OWASP Top 10)</li><li>Never commit secrets; keep keys in environment variables</li></ul><p class="rm-build"><strong>Build this:</strong> add signup, login and an admin-only area to your API and React app.</p></div>
 <div class="rm-phase" id="phase-8"><div class="rm-phase-head"><span class="rm-n">8</span><h3>Deployment, Docker and testing</h3><span class="rm-time">3-4 weeks</span></div><p>A project that lives only on your laptop does not count as a portfolio piece. Deploying it is a skill employers notice.</p><ul><li>Linux command line basics and how to deploy to a server (VPS, cPanel or a platform such as Render, Railway, Vercel or Netlify)</li><li>Domains, DNS and HTTPS (SSL)</li><li>Docker basics and a simple CI pipeline with GitHub Actions</li><li>Testing: unit tests with Jest or Vitest, and TypeScript for safer code (strongly recommended)</li><li>Basic data structures and algorithms for interviews</li></ul><p class="rm-build"><strong>Build this:</strong> deploy a full application (front end, API and database) at a real URL, with a README and a live demo link.</p></div>
 <div class="rm-phase" id="phase-9"><div class="rm-phase-head"><span class="rm-n">9</span><h3>AI tools, automation and job preparation</h3><span class="rm-time">Ongoing</span></div><p>In 2026, AI tools are part of the daily workflow of many developers, and employers notice people who can use them well and still understand the code.</p><ul><li>Use an AI coding assistant to speed up work, but read, test and understand everything it writes</li><li>Call an AI model API from your back end and learn prompt-writing basics</li><li>Automate repetitive work with a workflow tool such as n8n (see <a href="/blog/what-is-n8n/">what is n8n</a>)</li><li>Polish your portfolio, GitHub, LinkedIn and resume; practise the interview questions above</li></ul><p class="rm-build"><strong>Build this:</strong> a small AI-powered feature in one of your projects, for example a chatbot or summariser, plus a polished portfolio site.</p></div>
-<div class="post-lead-inline">
-<?php $lf_course = 'Full Stack Web Development'; $lf_id = 'lfrmmid'; $lf_title = 'Want a Mentor for This Roadmap?'; $lf_sub = 'Leave your number and a Codeksha counsellor will call you back about the Full Stack Web Development course in Rajkot, with a free demo class.'; require __DIR__ . '/../inc/partials/lead-form.php'; ?>
-</div>
 <h2 id="timeline">How Long Will It Take?</h2>
 <p>It depends on how many hours you study and how much you already know. These are realistic ranges, not guarantees:</p>
 <div class="table-wrap"><table class="post-table">
@@ -241,10 +238,13 @@
             <div class="post-cta-box">
               <h3>Want to Follow This Roadmap With a Mentor?</h3>
               <p>Codeksha's <a href="/course/full-stack-web-development/">Full Stack Web Development course</a> in Rajkot follows this path with live classes and real projects. Book a free demo class and see a session for yourself.</p>
+              <div class="cta-actions">
               <a href="/book-demo/#course=full-stack-web-development" class="hero-enroll-btn">
                 <span>Book a Free Demo Class</span>
                 <div class="arrow-btn-circle"><i data-lucide="arrow-right"></i></div>
               </a>
+              <?php require __DIR__ . '/../inc/partials/cta-buttons.php'; ?>
+              </div>
             </div>
 
             <div class="post-lead-inline" id="get-in-touch">
@@ -282,7 +282,12 @@
                 </ul>
             </div>
             <div class="sidebar-lead">
-              <?php $lf_course = 'Full Stack Web Development'; $lf_id = 'lfrmside'; $lf_title = 'Get the Roadmap With a Mentor'; $lf_sub = 'Leave your number and our counsellor will call you back. No spam, no pressure.'; require __DIR__ . '/../inc/partials/lead-form.php'; ?>
+              <div class="sidebar-card sidebar-actions">
+                <h4>Talk to Codeksha</h4>
+                <p>Questions about the course, fees or batches?</p>
+                <a class="ck-btn ck-btn-blue" href="/book-demo/#course=full-stack-web-development">Book a Free Demo</a>
+                <?php require __DIR__ . '/../inc/partials/cta-buttons.php'; ?>
+              </div>
             </div>
           </aside>
         </div>

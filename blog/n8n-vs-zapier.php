@@ -155,10 +155,13 @@
           <div class="post-cta-box">
             <h3>Want to Learn n8n Properly, With Real Projects?</h3>
             <p>Codeksha's <a href="/course/n8n-automation/">n8n Automation course</a> in Rajkot teaches you to build real workflows, live and hands-on. Book a free demo class and see a session for yourself.</p>
-            <a href="/book-demo/#course=ai-automation" class="hero-enroll-btn">
+            <div class="cta-actions">
+              <a href="/book-demo/#course=ai-automation" class="hero-enroll-btn">
               <span>Book a Free Demo Class</span>
               <div class="arrow-btn-circle"><i data-lucide="arrow-right"></i></div>
             </a>
+              <?php require __DIR__ . '/../inc/partials/cta-buttons.php'; ?>
+              </div>
           </div>
 
           <div class="post-tags">

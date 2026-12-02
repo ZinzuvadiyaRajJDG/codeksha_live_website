@@ -63,6 +63,51 @@
           <button class="category-filter-pill" data-filter="IT Training Rajkot">IT Training Rajkot</button>
         </div>
         <div class="blog-grid" id="blogGrid">
+          <a href="/blog/digital-marketing-salary-in-india/" class="blog-card" style="text-decoration:none;" data-cat="Digital Marketing">
+            <div class="blog-card-img"><img src="/Images/blog/live/digital-marketing-salary-in-india.webp" alt="Digital marketing salary in India: pay grows with skills and experience" loading="lazy" width="1200" height="630"></div>
+            <div class="blog-card-body">
+              <span class="blog-card-cat">Digital Marketing</span>
+              <h3>Digital Marketing Salary in India 2026: What Freshers and Experienced Marketers Earn</h3>
+              <p>Digital marketing salary in India: reported fresher pay per month, roles, skills that raise your offer and how to start after 12th or graduation.</p>
+              <div class="blog-card-meta"><span>7 min read</span><span>Read more &rarr;</span></div>
+            </div>
+          </a>
+          <a href="/blog/full-stack-developer-salary-in-india/" class="blog-card" style="text-decoration:none;" data-cat="Career">
+            <div class="blog-card-img"><img src="/Images/blog/live/full-stack-developer-salary-in-india.webp" alt="Full stack developer salary in India grows with projects and experience" loading="lazy" width="1200" height="630"></div>
+            <div class="blog-card-body">
+              <span class="blog-card-cat">Career</span>
+              <h3>Full Stack Developer Salary in India 2026: What to Expect as a Fresher</h3>
+              <p>Full stack developer salary in India with sources: fresher expectations, how stack and city change pay, and what makes employers offer more.</p>
+              <div class="blog-card-meta"><span>7 min read</span><span>Read more &rarr;</span></div>
+            </div>
+          </a>
+          <a href="/blog/what-is-ui-ux-design/" class="blog-card" style="text-decoration:none;" data-cat="Design">
+            <div class="blog-card-img"><img src="/Images/blog/live/what-is-ui-ux-design.webp" alt="UI UX design explained: UX is the journey, UI is the screen" loading="lazy" width="1200" height="630"></div>
+            <div class="blog-card-body">
+              <span class="blog-card-cat">Design</span>
+              <h3>What Is UI UX Design? A Beginner's Guide With Examples</h3>
+              <p>What is UI UX design, how UI differs from UX, the design process, Figma and other tools, and how a beginner can build a portfolio.</p>
+              <div class="blog-card-meta"><span>7 min read</span><span>Read more &rarr;</span></div>
+            </div>
+          </a>
+          <a href="/blog/mongodb-interview-questions/" class="blog-card" style="text-decoration:none;" data-cat="Web Development">
+            <div class="blog-card-img"><img src="/Images/blog/live/mongodb-interview-questions.webp" alt="MongoDB interview questions on CRUD, indexes and aggregation" loading="lazy" width="1200" height="630"></div>
+            <div class="blog-card-body">
+              <span class="blog-card-cat">Web Development</span>
+              <h3>MongoDB Interview Questions and Answers for Freshers (2026)</h3>
+              <p>25 MongoDB interview questions with clear answers: CRUD, indexes, aggregation, schema design, replication, sharding and transactions.</p>
+              <div class="blog-card-meta"><span>10 min read</span><span>Read more &rarr;</span></div>
+            </div>
+          </a>
+          <a href="/blog/backend-developer-roadmap/" class="blog-card" style="text-decoration:none;" data-cat="Web Development">
+            <div class="blog-card-img"><img src="/Images/blog/live/backend-developer-roadmap.webp" alt="Backend developer roadmap from language basics to deployment" loading="lazy" width="1200" height="630"></div>
+            <div class="blog-card-body">
+              <span class="blog-card-cat">Web Development</span>
+              <h3>Backend Developer Roadmap 2026: What to Learn, in Order</h3>
+              <p>A step-by-step backend developer roadmap: language, databases, APIs, security and deployment, with time estimates and projects for each phase.</p>
+              <div class="blog-card-meta"><span>8 min read</span><span>Read more &rarr;</span></div>
+            </div>
+          </a>
           <a href="/blog/full-stack-developer-roadmap/" class="blog-card" style="text-decoration:none;" data-cat="Career">
             <div class="blog-card-img"><img src="/Images/blog/live/full-stack-developer-roadmap.webp" alt="Full stack developer roadmap with nine phases from HTML to deployment" loading="lazy" width="1200" height="630"></div>
             <div class="blog-card-body">

@@ -228,9 +228,6 @@ docker run -it --rm --name n8n -p 5678:5678 \
 </ul>
 <p>Basic JavaScript and understanding of APIs make everything faster, so a developer background helps, but plenty of non-developers learn n8n successfully. If you are early in your coding journey, our <a href="/blog/javascript-roadmap-for-beginners-what-to-learn-step-by-step/">JavaScript roadmap</a> and the <a href="/blog/full-stack-developer-roadmap/">full stack developer roadmap</a> are good starting points.</p>
 <div class="post-callout">At Codeksha in Rajkot, our <a href="/course/n8n-automation/">n8n Automation course</a> teaches workflows, APIs and AI agents with live, hands-on projects, as part of the wider <a href="/course/ai-automation/">AI &amp; Automation</a> track. You can try a class first with a <a href="/book-demo/#course=ai-automation">free demo</a>.</div>
-<div class="post-lead-inline">
-<?php $lf_course = 'AI & Automation'; $lf_id = 'lfn8nmid'; $lf_title = 'Learn n8n With Real Projects'; $lf_sub = 'Leave your number and a Codeksha counsellor will call you back about the n8n Automation course and a free demo class.'; require __DIR__ . '/../inc/partials/lead-form.php'; ?>
-</div>
 <h2 id="faq">Frequently Asked Questions</h2>
 <h3>What does n8n stand for?</h3>
 <p>n8n is short for "nodemation", a blend of node, Node.js and automation. The "8" stands for the eight letters between the first and last "n".</p>
@@ -250,10 +247,13 @@ docker run -it --rm --name n8n -p 5678:5678 \
             <div class="post-cta-box">
               <h3>Want to Learn n8n Properly, With Real Projects?</h3>
               <p>Codeksha's <a href="/course/n8n-automation/">n8n Automation course</a> in Rajkot teaches you to build real workflows and AI agents, live and hands-on. Book a free demo class and see a session for yourself.</p>
+              <div class="cta-actions">
               <a href="/book-demo/#course=ai-automation" class="hero-enroll-btn">
                 <span>Book a Free Demo Class</span>
                 <div class="arrow-btn-circle"><i data-lucide="arrow-right"></i></div>
               </a>
+              <?php require __DIR__ . '/../inc/partials/cta-buttons.php'; ?>
+              </div>
             </div>
 
             <div class="post-lead-inline" id="get-in-touch">
@@ -291,7 +291,12 @@ docker run -it --rm --name n8n -p 5678:5678 \
                 </ul>
             </div>
             <div class="sidebar-lead">
-              <?php $lf_course = 'AI & Automation'; $lf_id = 'lfn8nside'; $lf_title = 'Learn n8n With Real Projects'; $lf_sub = 'Leave your number and our counsellor will call you back. No spam, no pressure.'; require __DIR__ . '/../inc/partials/lead-form.php'; ?>
+              <div class="sidebar-card sidebar-actions">
+                <h4>Talk to Codeksha</h4>
+                <p>Questions about the course, fees or batches?</p>
+                <a class="ck-btn ck-btn-blue" href="/book-demo/#course=ai-automation">Book a Free Demo</a>
+                <?php require __DIR__ . '/../inc/partials/cta-buttons.php'; ?>
+              </div>
             </div>
           </aside>
         </div>

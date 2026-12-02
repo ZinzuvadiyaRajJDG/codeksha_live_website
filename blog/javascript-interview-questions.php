@@ -141,9 +141,6 @@
 </div>
 
 <p>New to the language? Start with our <a href="/blog/javascript-roadmap-for-beginners-what-to-learn-step-by-step/">JavaScript roadmap for beginners</a>, then come back here. If you are aiming for a React job, keep the <a href="/blog/react-js-interview-questions/">React interview questions</a> guide open as well.</p>
-<div class="post-lead-inline">
-<?php $lf_course = 'Full Stack Web Development'; $lf_id = 'lfjsmid'; $lf_title = 'Want a mock interview and a roadmap?'; $lf_sub = 'Leave your number. A Codeksha counsellor will call you back about syllabus, fees and a free demo class.'; require __DIR__ . '/../inc/partials/lead-form.php'; ?>
-</div>
 <h2 id="basics" class="qa-group-head">Core JavaScript basics <span class="qa-count">15 questions</span></h2>
 <details class="qa" id="q1" open><summary><span class="qa-n">1</span><span class="qa-q">What is JavaScript?</span></summary><div class="qa-a"><p>JavaScript is a high-level, interpreted programming language that runs in every web browser and, through Node.js, on servers too. It is what makes a web page interactive: handling clicks, validating forms, updating content without a reload and talking to servers. It is single-threaded, dynamically typed and supports object-oriented, functional and event-driven styles.</p></div></details>
 <details class="qa" id="q2"><summary><span class="qa-n">2</span><span class="qa-q">What is the difference between <code>var</code>, <code>let</code> and <code>const</code>?</span></summary><div class="qa-a"><ul><li><code>var</code> is function-scoped, can be redeclared and is hoisted and initialised as <code>undefined</code>.</li><li><code>let</code> is block-scoped, cannot be redeclared in the same scope and sits in the temporal dead zone until its line runs.</li><li><code>const</code> is block-scoped like <code>let</code> but must be assigned when declared and cannot be reassigned.</li></ul><p><code>const</code> does not make a value immutable: an object or array declared with <code>const</code> can still be changed, only the binding is fixed.</p><pre><code><span class="k">const</span> user = { name: <span class="s">"Asha"</span> };
@@ -382,10 +379,13 @@ console.log(user.regular(), detached());</code></pre><p><code>user.regular()</co
             <div class="post-cta-box">
               <h3>Ready to Go From Answers to Real Projects?</h3>
               <p>Codeksha's <a href="/course/full-stack-web-development/">Full Stack Web Development course</a> in Rajkot teaches JavaScript, React, Node.js and databases with live classes and real projects. Book a free demo class and see a session for yourself.</p>
+              <div class="cta-actions">
               <a href="/book-demo/#course=full-stack-web-development" class="hero-enroll-btn">
                 <span>Book a Free Demo Class</span>
                 <div class="arrow-btn-circle"><i data-lucide="arrow-right"></i></div>
               </a>
+              <?php require __DIR__ . '/../inc/partials/cta-buttons.php'; ?>
+              </div>
             </div>
 
             <div class="post-lead-inline" id="get-in-touch">
@@ -422,7 +422,12 @@ console.log(user.regular(), detached());</code></pre><p><code>user.regular()</co
                 </ul>
             </div>
             <div class="sidebar-lead">
-              <?php $lf_course = 'Full Stack Web Development'; $lf_id = 'lfjsside'; $lf_title = 'Get a Mock Interview and Free Demo'; $lf_sub = 'Leave your number and our counsellor will call you back. No spam, no pressure.'; require __DIR__ . '/../inc/partials/lead-form.php'; ?>
+              <div class="sidebar-card sidebar-actions">
+                <h4>Talk to Codeksha</h4>
+                <p>Questions about the course, fees or batches?</p>
+                <a class="ck-btn ck-btn-blue" href="/book-demo/#course=full-stack-web-development">Book a Free Demo</a>
+                <?php require __DIR__ . '/../inc/partials/cta-buttons.php'; ?>
+              </div>
             </div>
           </aside>
         </div>

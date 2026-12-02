@@ -93,10 +93,13 @@
           <div class="post-cta-box">
             <h3>Ready to Learn Web Development in Rajkot?</h3>
             <p>Book a free demo class and see Codeksha's classroom, project-based training for yourself.</p>
-            <a href="/book-demo/" class="hero-enroll-btn">
+            <div class="cta-actions">
+              <a href="/book-demo/" class="hero-enroll-btn">
               <span>Book a Free Demo Class</span>
               <div class="arrow-btn-circle"><i data-lucide="arrow-right"></i></div>
             </a>
+              <?php require __DIR__ . '/../inc/partials/cta-buttons.php'; ?>
+              </div>
           </div>
 
           <div class="post-tags">

@@ -155,10 +155,13 @@
           <div class="post-cta-box">
             <h3>Want This Roadmap With an Instructor Who'll Actually Answer Your Questions?</h3>
             <p>Codeksha's <a href="/course/javascript/">JavaScript course</a> in Rajkot follows this exact progression, live and project-based. Book a free demo class and see a session for yourself.</p>
-            <a href="/book-demo/#course=frontend-development" class="hero-enroll-btn">
+            <div class="cta-actions">
+              <a href="/book-demo/#course=frontend-development" class="hero-enroll-btn">
               <span>Book a Free Demo Class</span>
               <div class="arrow-btn-circle"><i data-lucide="arrow-right"></i></div>
             </a>
+              <?php require __DIR__ . '/../inc/partials/cta-buttons.php'; ?>
+              </div>
           </div>
 
           <div class="post-tags">
