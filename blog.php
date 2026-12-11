@@ -63,6 +63,24 @@
           <button class="category-filter-pill" data-filter="IT Training Rajkot">IT Training Rajkot</button>
         </div>
         <div class="blog-grid" id="blogGrid">
+          <a href="/blog/laravel-interview-questions/" class="blog-card" style="text-decoration:none;" data-cat="Web Development">
+            <div class="blog-card-img"><img src="/Images/blog/live/laravel-interview-questions.webp" alt="Laravel interview questions on routing, Eloquent and middleware" loading="lazy" width="1200" height="630"></div>
+            <div class="blog-card-body">
+              <span class="blog-card-cat">Web Development</span>
+              <h3>Laravel Interview Questions and Answers for Freshers (2026)</h3>
+              <p>41 Laravel interview questions with code: routing, middleware, Eloquent, the N+1 problem, validation, security and queues.</p>
+              <div class="blog-card-meta"><span>17 min read</span><span>Read more &rarr;</span></div>
+            </div>
+          </a>
+          <a href="/blog/css-interview-questions/" class="blog-card" style="text-decoration:none;" data-cat="Web Development">
+            <div class="blog-card-img"><img src="/Images/blog/live/css-interview-questions.webp" alt="CSS interview questions on Flexbox, Grid and specificity" loading="lazy" width="1200" height="630"></div>
+            <div class="blog-card-body">
+              <span class="blog-card-cat">Web Development</span>
+              <h3>CSS Interview Questions and Answers for Freshers (2026)</h3>
+              <p>45 CSS interview questions with code: box model, specificity, Flexbox, Grid, positioning, responsive design and modern CSS.</p>
+              <div class="blog-card-meta"><span>16 min read</span><span>Read more &rarr;</span></div>
+            </div>
+          </a>
           <a href="/blog/digital-marketing-salary-in-india/" class="blog-card" style="text-decoration:none;" data-cat="Digital Marketing">
             <div class="blog-card-img"><img src="/Images/blog/live/digital-marketing-salary-in-india.webp" alt="Digital marketing salary in India: pay grows with skills and experience" loading="lazy" width="1200" height="630"></div>
             <div class="blog-card-body">

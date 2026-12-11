@@ -363,6 +363,7 @@
             <p>Fees depend on the batch, so our counsellor shares the current fee, batch dates and full syllabus directly. Tap <button type="button" class="link-btn" data-open-lead>Get Course Details</button> or call <a href="tel:+916355559016">+91 63555 59016</a>, with no obligation.</p>
             <p>Related reading: <a href="/blog/full-stack-developer-salary-in-india/">Full Stack Developer Salary in India 2026: What to Expect as a Fresher</a>.</p>
             <p class="related-read"><i class="fa-solid fa-book-open"></i> Keep reading: <a href="/blog/full-stack-developer-roadmap/">Full Stack Developer Roadmap 2026-27</a></p>
+            <p class="related-read"><i class="fa-solid fa-briefcase"></i> Interview prep: <a href="/blog/css-interview-questions/">CSS</a>, <a href="/blog/javascript-interview-questions/">JavaScript</a> and <a href="/blog/laravel-interview-questions/">Laravel</a> interview questions</p>
 
             <h2>Frequently Asked Questions</h2>
             <div class="faq-list">

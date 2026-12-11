@@ -1,0 +1,39 @@
+{
+  "last_run": "2026-12-11",
+  "run_number": 1,
+  "baseline_done": true,
+  "next_run": "2026-12-18",
+  "tools": {
+    "ahrefs": "available (Standard plan; ~33k/200k API-key units used before run)",
+    "ahrefs_project_codeksha": 10358329,
+    "gsc_via_ahrefs": "NO DATA - GSC not connected to the Ahrefs project",
+    "ga4": "not available in this environment",
+    "google_business_profile": "not available",
+    "live_web_fetch": "blocked by network policy (codeksha.com and all competitor domains)",
+    "task_platform": "Asana/Notion/Monday failed to connect - using automation/task-tracker.md"
+  },
+  "baseline_metrics_2026-12-10_IN": {
+    "codeksha.com": {"org_keywords": 0, "org_traffic": 0, "dr": 0.2, "live_refdomains": 803, "live_backlinks": 842},
+    "tops-int.com": {"org_keywords": 716, "org_traffic": 8652},
+    "rwskill.edu.in": {"org_keywords": 539, "org_traffic": 3108},
+    "shreeacademy.net.in": {"org_keywords": 201, "org_traffic": 734},
+    "ittrainingrajkot.com": {"org_keywords": 1, "org_traffic": 1}
+  },
+  "analyzed": {
+    "competitor_top_pages_compared": "2026-11-10 -> 2026-12-10 (tops-int.com, rwskill.edu.in)",
+    "competitor_keywords": ["shreeacademy.net.in top 25", "rwskill.edu.in top 25", "tops-int.com rajkot keywords"],
+    "keyword_research": ["rajkot + course/class/training/institute matching terms", "interview-question cluster volumes"]
+  },
+  "blogs_prepared": ["css-interview-questions (proposed 2026-12-15)", "laravel-interview-questions (proposed 2026-12-18)"],
+  "modified_files": [
+    "blog.php", "blog/javascript-interview-questions.php", "blog/react-js-interview-questions.php",
+    "course/backend-development.php", "course/digital-marketing-seo.php", "course/frontend-development.php",
+    "course/full-stack-web-development.php", "course/javascript.php",
+    "blog/css-interview-questions.php (new)", "blog/laravel-interview-questions.php (new)",
+    "Images/blog/live/css-interview-questions.webp (new)", "Images/blog/live/laravel-interview-questions.webp (new)",
+    "automation/* (new)"
+  ],
+  "committed": false,
+  "pushed": false,
+  "next_priorities": ["T1 visibility investigation (needs GSC access)", "T6 HTML interview questions blog", "T7 Node.js interview questions blog", "T9 React claim on Frontend course", "re-check competitor new pages"]
+}
