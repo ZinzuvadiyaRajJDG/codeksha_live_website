@@ -355,6 +355,7 @@
             <p>Fees depend on the batch, so our counsellor shares the current fee, batch dates and full syllabus directly. Tap <button type="button" class="link-btn" data-open-lead>Get Course Details</button> or call <a href="tel:+916355559016">+91 63555 59016</a>, with no obligation.</p>
             <p>Related reading: <a href="/blog/backend-developer-roadmap/">Backend Developer Roadmap 2026: What to Learn, in Order</a>.</p>
             <p class="related-read"><i class="fa-solid fa-book-open"></i> Keep reading: <a href="/blog/php-backend-training-rajkot/">PHP Backend Training in Rajkot</a></p>
+            <p class="related-read"><i class="fa-solid fa-briefcase"></i> Interview prep: <a href="/blog/laravel-interview-questions/">Laravel interview questions</a> and <a href="/blog/mongodb-interview-questions/">MongoDB interview questions</a></p>
 
             <h2>Frequently Asked Questions</h2>
             <div class="faq-list">

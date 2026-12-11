@@ -139,6 +139,7 @@
     <li><i class="fa-solid fa-circle-check"></i> <span>Have one project you can walk through: what state it had, where, and why.</span></li>
   </ul>
 </div>
+<p><button type="button" class="link-btn" data-qa-toggle="open">Expand all</button> &nbsp; <button type="button" class="link-btn" data-qa-toggle="close">Collapse all</button></p>
 <h2 id="basics" class="qa-group-head">React basics <span class="qa-count">12 questions</span></h2>
 <details class="qa" id="q1" open><summary><span class="qa-n">1</span><span class="qa-q">What is React and why is it popular?</span></summary><div class="qa-a"><p>React is an open-source JavaScript library from Meta for building user interfaces out of reusable components. It is popular because of its component model, a declarative style (you describe what the UI should look like for a given state and React updates the DOM), a huge ecosystem and strong job demand.</p></div></details>
 <details class="qa" id="q2"><summary><span class="qa-n">2</span><span class="qa-q">What is the virtual DOM and how does it work?</span></summary><div class="qa-a"><p>The virtual DOM is a lightweight JavaScript representation of the real DOM. When state changes, React builds a new virtual tree, compares it with the previous one (a process called <strong>reconciliation</strong>) and applies only the differences to the real DOM. Touching the real DOM less is what keeps updates fast.</p></div></details>
