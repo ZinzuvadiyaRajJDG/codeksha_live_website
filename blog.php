@@ -72,6 +72,15 @@
               <div class="blog-card-meta"><span>17 min read</span><span>Read more &rarr;</span></div>
             </div>
           </a>
+          <a href="/blog/html-interview-questions/" class="blog-card" style="text-decoration:none;" data-cat="Web Development">
+            <div class="blog-card-img"><img src="/Images/blog/live/html-interview-questions.webp" alt="HTML interview questions on semantic tags, forms and accessibility" loading="lazy" width="1200" height="630"></div>
+            <div class="blog-card-body">
+              <span class="blog-card-cat">Web Development</span>
+              <h3>HTML Interview Questions and Answers for Freshers (2026)</h3>
+              <p>47 HTML interview questions with code: semantic tags, forms, accessibility, HTML5 features, SEO basics and coding tasks.</p>
+              <div class="blog-card-meta"><span>14 min read</span><span>Read more &rarr;</span></div>
+            </div>
+          </a>
           <a href="/blog/css-interview-questions/" class="blog-card" style="text-decoration:none;" data-cat="Web Development">
             <div class="blog-card-img"><img src="/Images/blog/live/css-interview-questions.webp" alt="CSS interview questions on Flexbox, Grid and specificity" loading="lazy" width="1200" height="630"></div>
             <div class="blog-card-body">

@@ -13,3 +13,7 @@
 | automation/* (new) | Tracker files + .htaccess deny | — |
 
 QA method: PHP built-in server with a router that mimics the course/blog rewrites; Playwright Chromium at 1366px and 390px; console errors; JSON-LD parse; internal link status (62 links, the only "failures" were location pages that rely on .htaccess, which the test router does not copy). `inc/config.php` is absent locally, so the sample config was copied in temporarily for QA, then deleted.
+
+## Run 2 — 2026-12-14
+- Added `blog/html-interview-questions.php` (47 Q&As), featured image, blog card, link from Frontend course page. QA: php -l, local render 200, JSON-LD valid.
+- Not done: competitor re-check (network blocked in run 1; not retried), GA4 (unavailable), T-001 needs owner.

@@ -6,7 +6,7 @@ Publishing requires the owner to push or deploy (no CMS scheduler). Dates are **
 |---|---|---|---|---|
 | 2026-12-15 | /blog/css-interview-questions/ | css interview questions (12k, KD 1) | css interview questions for freshers, flexbox/grid interview questions, html css interview questions | Ready for My Review |
 | 2026-12-18 | /blog/laravel-interview-questions/ | laravel interview questions (7.8k, KD 0) | laravel interview questions for freshers, eloquent interview questions, php laravel interview questions | Ready for My Review |
-| 2026-12-22 (proposed) | /blog/html-interview-questions/ | html interview questions (15k, KD 2) | html css interview questions | Planned (T6) |
+| 2026-12-22 | /blog/html-interview-questions/ | html interview questions (15k, KD 2) | html css interview questions, semantic html interview questions | Ready for My Review (T6) |
 | 2026-12-25 (proposed) | /blog/node-js-interview-questions/ | node js interview questions (14k, KD 8) | — | Planned (T7) |
 
 Featured images are generated locally (1200×630 WebP, same code-window style as the existing interview posts).

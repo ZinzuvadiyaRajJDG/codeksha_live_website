@@ -46,10 +46,18 @@ Statuses: Backlog · In Progress · Ready for My Review · Blocked · Needs Appr
 - **Problem:** `blog/react-js-interview-questions.php` says the Frontend Development course "covers HTML, CSS, JavaScript and React" and that Full Stack "adds Node.js and databases". No course page mentions React (`course/frontend-development.php` lists HTML/CSS/Bootstrap, JS/GitHub, CMS).
 - **Decision needed:** Is React taught? If yes, add it to the course page; if no, edit the blog CTA.
 
+## T6 — Blog: HTML interview questions (run 2)
+- **Category:** Content · **Priority:** High · **Status:** Ready for My Review (proposed publish 2026-12-22)
+- **Evidence:** 15k/mo, KD 2 (Ahrefs, run 1). Complements the CSS post; same lead form and CTA to the Frontend course.
+- **Affected:** new `blog/html-interview-questions.php`, image, card in `blog.php`, interview-prep line in `course/frontend-development.php`
+- **QA:** PHP lint OK, page renders 200 locally, JSON-LD parses, 47 questions, internal links resolve.
+
+## T-001 (sheet) — Suspected spam URLs
+- Repo has no such files or routes, so the spam is outside this codebase (old WordPress remnants or server-level). Owner action. I did not push an .htaccess 410 rule because Apache is not available here to test it.
+
 ## Backlog (validated, not started)
 | ID | Task | Priority | Evidence |
 |---|---|---|---|
-| T6 | Blog: HTML interview questions (link to CSS post) | High | 15k/mo KD 2; "html css interview questions" 3.1k |
 | T7 | Blog: Node.js interview questions | High | 14k/mo KD 8; Node.js is a framework-track option |
 | T8 | Blog: SEO interview questions + Digital marketing interview questions | Medium | 2k + 1.2k/mo KD 0–1; supports DM/SEO courses |
 | T10 | Blog: WordPress interview questions | Low | 1.3k/mo KD 0 |
