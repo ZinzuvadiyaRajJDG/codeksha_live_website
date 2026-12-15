@@ -18,6 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@500;700&display=swap">
 <link rel="stylesheet" href="/assets/loc/styles.css?v=<?= (int) @filemtime(__DIR__ . '/../assets/loc/styles.css') ?>">
+<?php require_once __DIR__ . '/christmas/christmas.php'; ck_xmas_head(['loc']); /* seasonal theme — switch: inc/christmas/config.php */ ?>
 
 <?php foreach ($ldBlocks as $ld): ?>
 <script type="application/ld+json"><?= json_encode($ld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>

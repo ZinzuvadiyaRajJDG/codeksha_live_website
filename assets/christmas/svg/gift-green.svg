@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 150" role="img" aria-label="Green gift box with gold ribbon">
+<defs>
+  <linearGradient id="f" x1="0" x2="1"><stop offset="0" stop-color="#22865F"/><stop offset="1" stop-color="#125A40"/></linearGradient>
+  <linearGradient id="r" x1="0" x2="1"><stop offset="0" stop-color="#FFF0C2"/><stop offset=".5" stop-color="#E5B84B"/><stop offset="1" stop-color="#A97B1F"/></linearGradient>
+  <linearGradient id="rv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF0C2"/><stop offset=".6" stop-color="#E5B84B"/><stop offset="1" stop-color="#A97B1F"/></linearGradient>
+  <radialGradient id="sh"><stop offset="0" stop-color="#102B4E" stop-opacity=".4"/><stop offset="1" stop-color="#102B4E" stop-opacity="0"/></radialGradient>
+  <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#DCEEFF"/></linearGradient>
+</defs>
+<ellipse cx="72" cy="140" rx="66" ry="8" fill="url(#sh)"/>
+<!-- body -->
+<rect x="14" y="66" width="86" height="72" fill="url(#f)"/>
+<polygon points="100,66 128,52 128,124 100,138" fill="#0A3627"/>
+<!-- ribbon on body -->
+<rect x="50" y="66" width="14" height="72" fill="url(#r)"/>
+<polygon points="100,92 128,78 128,90 100,104" fill="#A97B1F"/>
+<!-- lid -->
+<polygon points="10,58 40,44 132,44 104,58" fill="#3FA57D"/>
+<rect x="10" y="58" width="94" height="14" fill="#0F4B35"/>
+<polygon points="104,58 132,44 132,58 104,72" fill="#0A3627"/>
+<rect x="10" y="70" width="94" height="3" fill="#000" opacity=".12"/>
+<rect x="48" y="58" width="18" height="14" fill="url(#r)"/>
+<polygon points="48,58 66,58 94,44 76,44" fill="url(#rv)"/>
+<polygon points="104,58 132,44 132,49 104,63" fill="#E5B84B" opacity=".9"/>
+<!-- snow on the lid -->
+<path d="M12 58 Q20 51 30 55 Q36 48 46 52 L58 46 Q70 41 84 45 Q96 40 108 45 Q120 40 130 45 L104 58 Q96 62 86 59 Q76 63 66 59 Q50 64 38 60 Q24 64 12 58 Z" fill="url(#snow)" opacity=".95"/>
+<!-- bow -->
+<g transform="translate(66 44)">
+  <path d="M0 0 C-26 -26 -44 -6 -26 6 C-16 12 -6 6 0 0 Z" fill="url(#r)"/>
+  <path d="M0 0 C26 -26 44 -6 26 6 C16 12 6 6 0 0 Z" fill="url(#r)"/>
+  <path d="M-2 2 L-14 26 L-8 22 L-4 30 Z" fill="#A97B1F"/>
+  <path d="M2 2 L14 24 L8 21 L4 29 Z" fill="#A97B1F"/>
+  <path d="M-6 -8 C-16 -16 -26 -12 -24 -4" stroke="#fff" stroke-opacity=".45" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <ellipse rx="7" ry="6" fill="#E5B84B"/>
+  <ellipse cx="-2" cy="-2" rx="2.5" ry="2" fill="#fff" opacity=".6"/>
+</g>
+<!-- highlight -->
+<rect x="16" y="76" width="6" height="56" rx="3" fill="#fff" opacity=".16"/>
+</svg>

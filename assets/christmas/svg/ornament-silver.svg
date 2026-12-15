@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 104" role="img" aria-label="Frosted silver Christmas ornament">
+<defs>
+  <radialGradient id="b" cx="34%" cy="30%" r="78%" fx="30%" fy="26%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".38" stop-color="#C9D3DF"/><stop offset=".82" stop-color="#7D8B9C"/><stop offset="1" stop-color="#2C3542"/></radialGradient>
+  <radialGradient id="bounce" cx="58%" cy="92%" r="45%"><stop offset="0" stop-color="#EAF2FC" stop-opacity=".75"/><stop offset="1" stop-color="#EAF2FC" stop-opacity="0"/></radialGradient>
+  <linearGradient id="win" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <radialGradient id="edge" cx="50%" cy="50%" r="50%"><stop offset=".78" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient>
+</defs>
+<circle cx="40" cy="64" r="34" fill="url(#b)"/>
+<g fill="#fff" opacity=".5"><circle cx="46.3" cy="54.6" r=".9"/><circle cx="42.7" cy="67.0" r=".9"/><circle cx="55.6" cy="59.5" r=".9"/><circle cx="40.3" cy="68.1" r=".9"/><circle cx="42.4" cy="91.3" r=".9"/><circle cx="20.7" cy="45.3" r=".9"/><circle cx="46.6" cy="40.3" r=".9"/><circle cx="31.1" cy="81.8" r=".9"/><circle cx="41.0" cy="70.8" r=".9"/><circle cx="36.4" cy="64.8" r=".9"/><circle cx="32.9" cy="60.6" r=".9"/><circle cx="15.0" cy="71.7" r=".9"/><circle cx="17.1" cy="67.7" r=".9"/><circle cx="39.2" cy="77.5" r=".9"/><circle cx="40.7" cy="64.5" r=".9"/><circle cx="46.6" cy="62.5" r=".9"/><circle cx="23.8" cy="83.2" r=".9"/><circle cx="17.2" cy="60.9" r=".9"/><circle cx="42.8" cy="70.1" r=".9"/><circle cx="31.2" cy="46.2" r=".9"/><circle cx="61.5" cy="49.4" r=".9"/><circle cx="47.3" cy="76.4" r=".9"/><circle cx="42.4" cy="63.4" r=".9"/><circle cx="52.7" cy="57.5" r=".9"/><circle cx="39.7" cy="62.6" r=".9"/><circle cx="20.8" cy="82.8" r=".9"/><circle cx="39.5" cy="38.8" r=".9"/><circle cx="30.4" cy="51.1" r=".9"/><circle cx="40.9" cy="64.8" r=".9"/><circle cx="14.9" cy="56.2" r=".9"/><circle cx="24.1" cy="60.0" r=".9"/><circle cx="54.5" cy="65.1" r=".9"/><circle cx="47.8" cy="68.1" r=".9"/><circle cx="29.6" cy="59.1" r=".9"/><circle cx="26.4" cy="61.5" r=".9"/><circle cx="27.1" cy="59.9" r=".9"/><circle cx="31.1" cy="80.5" r=".9"/><circle cx="33.3" cy="49.3" r=".9"/><circle cx="38.7" cy="62.4" r=".9"/><circle cx="41.4" cy="69.2" r=".9"/></g>
+<circle cx="40" cy="64" r="34" fill="url(#edge)"/>
+<ellipse cx="44" cy="86" rx="22" ry="9" fill="url(#bounce)"/>
+<path d="M17 52 C19 40 28 33 38 32 C34 37 30 45 29 55 C25 57 20 57 17 52 Z" fill="url(#win)" opacity=".75"/>
+<ellipse cx="27" cy="45" rx="4.4" ry="3" transform="rotate(-35 27 45)" fill="#fff"/>
+<circle cx="52" cy="80" r="1.6" fill="#fff" opacity=".55"/>
+
+<defs>
+  <linearGradient id="cap" x1="0" x2="1"><stop offset="0" stop-color="#7A5A1A"/><stop offset=".22" stop-color="#F7E3A1"/><stop offset=".45" stop-color="#D3A743"/><stop offset=".7" stop-color="#FFF3C9"/><stop offset="1" stop-color="#8A651C"/></linearGradient>
+</defs>
+<path d="M40 2 C34 2 33 10 40 10 C47 10 46 2 40 2 Z" fill="none" stroke="#C9A24A" stroke-width="2"/>
+<path d="M31 19 H49 L48 30 H32 Z" fill="url(#cap)"/>
+<path d="M30 17 H50 V21 H30 Z" fill="url(#cap)"/>
+<g stroke="#6E4F14" stroke-opacity=".55" stroke-width=".8"><line x1="35" y1="21" x2="35.4" y2="30"/><line x1="40" y1="21" x2="40" y2="30"/><line x1="45" y1="21" x2="44.6" y2="30"/></g>
+<rect x="30" y="17" width="20" height="1.4" fill="#fff" opacity=".6"/>
+
+</svg>

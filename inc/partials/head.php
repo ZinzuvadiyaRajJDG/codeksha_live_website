@@ -14,6 +14,8 @@
     <link rel="stylesheet" href="/assets/home2.css?v=<?= $ck_v('assets/home2.css') ?>" />
     <link rel="stylesheet" href="/style.css?v=<?= $ck_v('style.css') ?>" />
     <link rel="stylesheet" href="/assets/theme.css?v=<?= $ck_v('assets/theme.css') ?>" />
+<?php /* Seasonal Christmas theme — prints nothing when off/expired. Switch: inc/christmas/config.php */
+require_once __DIR__ . '/../christmas/christmas.php'; ck_xmas_head(['loc', 'home2', 'inner']); ?>
 
     <script src="/assets/form-validate.js?v=<?= $ck_v('assets/form-validate.js') ?>"></script>
 
