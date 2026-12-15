@@ -1,0 +1,568 @@
+/* ==========================================================================
+   CODEKSHA — CHRISTMAS WINTER WONDERLAND THEME (temporary)
+   --------------------------------------------------------------------------
+   Every rule is scoped to  html.ck-xmas , a class that only exists while the
+   theme is active (inc/christmas/config.php). Remove the class / switch the
+   theme off and the original design is untouched. Decorations are injected by
+   christmas.js and all carry the  ckx-  prefix. Only transform/opacity are
+   animated, and every animation stops under prefers-reduced-motion.
+   ========================================================================== */
+
+html.ck-xmas{
+  /* Christmas palette (alongside the original brand blue) */
+  --x-brand:#2563EB;
+  --x-snow:#F8FCFF;
+  --x-ice:#DCEEFF;
+  --x-ice-2:#EEF6FF;
+  --x-green:#145C42;
+  --x-green-2:#1E7A55;
+  --x-red:#C62838;
+  --x-red-2:#E0414E;
+  --x-gold:#E5B84B;
+  --x-gold-2:#F6D98A;
+  --x-night:#102B4E;
+  --x-night-2:#0A1B33;
+  --x-frost:linear-gradient(180deg,rgba(255,255,255,.94),rgba(240,247,255,.9));
+  --x-frost-border:1px solid rgba(160,196,236,.55);
+  --x-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 22px 44px -26px rgba(16,43,78,.45),0 2px 6px -2px rgba(16,43,78,.12);
+  --x-shadow-lift:0 1px 0 rgba(255,255,255,.9) inset,0 34px 60px -28px rgba(16,43,78,.55),0 0 0 1px rgba(229,184,75,.45);
+  --x-ease:cubic-bezier(.2,.8,.2,1);
+
+  /* soften the original light tints into icy tones */
+  --blue-mist:#F2F8FF;
+  --blue-tint:#E3F0FF;
+}
+
+/* ---------- page canvas: faint winter fog ---------- */
+html.ck-xmas body{
+  background:
+    radial-gradient(1200px 520px at 85% -120px,rgba(220,238,255,.9),transparent 70%),
+    radial-gradient(900px 480px at -10% 0,rgba(220,238,255,.7),transparent 70%),
+    var(--x-snow);
+}
+
+/* ---------- shared decoration primitives ---------- */
+.ckx{pointer-events:none;user-select:none;-webkit-user-select:none}
+.ckx img,img.ckx{display:block;max-width:none;height:auto}
+.ckx-abs{position:absolute;z-index:2}
+.ckx-hover{pointer-events:auto;transition:transform .45s var(--x-ease),filter .45s}
+.ckx-hover:hover{transform:translateY(-8px) rotate(-3deg) scale(1.04);filter:drop-shadow(0 14px 14px rgba(16,43,78,.25))}
+.ckx-drop{filter:drop-shadow(0 10px 12px rgba(16,43,78,.22))}
+.ckx-swing{transform-origin:50% 0;animation:ckx-swing 4.6s ease-in-out infinite}
+.ckx-swing.d2{animation-delay:-1.6s}.ckx-swing.d3{animation-delay:-3s}
+.ckx-float{animation:ckx-float 6s ease-in-out infinite}
+.ckx-float.d2{animation-delay:-2s}.ckx-float.d3{animation-delay:-4s}
+@keyframes ckx-swing{0%,100%{transform:rotate(4deg)}50%{transform:rotate(-4deg)}}
+@keyframes ckx-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes ckx-glow{0%,100%{opacity:.95}50%{opacity:.55}}
+
+/* organic snow accumulation sitting ON the top border.
+   Root cause of the old "broken" look: one stretched strip with fixed 10px insets ran past
+   the rounded corners. Now: inset by the container's own corner radius (--r, set by JS),
+   tapered ends, uneven drifts + small overhangs, icy shadow. */
+.ckx-cap{position:absolute;left:calc(var(--r,16px) * .7);right:calc(var(--r,16px) * .7);top:-15px;height:24px;z-index:3;pointer-events:none;
+  background:url("svg/snow-cap-wide.svg") center top/100% 100% no-repeat;filter:drop-shadow(0 3px 3px rgba(40,80,140,.28))}
+.ckx-cap.is-narrow{background-image:url("svg/snow-cap-narrow.svg");top:-13px;height:21px}
+.ckx-cap.is-inset{top:-1px;height:20px;left:calc(var(--r,16px) * .9);right:calc(var(--r,16px) * .9)}
+/* outer decoration layer: for containers that clip (overflow:hidden) the cap is mounted on the
+   parent and positioned over the container's top edge by JS, so the container keeps its own
+   rounded clipping and the snow is never cut */
+.ckx-outer{position:absolute;z-index:4;pointer-events:none}
+.ckx-outer > .ckx-cap{left:calc(var(--r,16px) * .7);right:calc(var(--r,16px) * .7)}
+
+/* ==========================================================================
+   SNOWFALL — one shared canvas (drawn by christmas.js), never intercepts input
+   ========================================================================== */
+.ckx-snow-canvas{position:fixed;inset:0;width:100vw;height:100vh;z-index:45;pointer-events:none;display:block}
+@media print{.ckx-snow-canvas{display:none}}
+
+/* ==========================================================================
+   INTERACTIVE ORNAMENTS & BELLS
+   idle swing / hover / click live on separate nested layers
+   ========================================================================== */
+.ckx-orn,.ckx-bells-btn{position:absolute;top:0;z-index:6;display:block;padding:0 4px 6px;margin:0;border:0;background:none;
+  font:inherit;color:inherit;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent;
+  transform:translateX(-50%);min-width:44px;min-height:44px;border-radius:14px}
+span.ckx-orn,span.ckx-bells-btn{cursor:default}
+.ckx-orn:focus-visible,.ckx-bells-btn:focus-visible{outline:2px solid #E5B84B;outline-offset:2px;box-shadow:0 0 0 6px rgba(229,184,75,.25)}
+.ckx-o-idle,.ckx-o-hover,.ckx-o-hit{display:block;transform-origin:50% 0}
+.ckx-o-idle{animation:ckx-pend var(--sw,4.4s) cubic-bezier(.45,0,.55,1) var(--sd,0s) infinite}
+.ckx-o-hover{transition:rotate .26s cubic-bezier(.2,.8,.2,1),scale .26s cubic-bezier(.2,.8,.2,1)}
+.ckx-o-string{display:block;width:1.5px;height:var(--len,18px);margin:0 auto;
+  background:linear-gradient(180deg,rgba(229,184,75,.35),#E5B84B 40%,#B8862A)}
+.ckx-o-ball{position:relative;display:block;width:var(--w,46px);margin:-2px auto 0;
+  filter:drop-shadow(0 10px 8px rgba(0,0,0,.35));transition:filter .26s}
+.ckx-o-ball img{display:block;width:100%;height:auto}
+/* hover reflection sparkle */
+.ckx-o-gloss{position:absolute;left:24%;top:38%;width:30%;aspect-ratio:1;opacity:0;scale:.4;transition:opacity .25s,scale .3s;
+  background:radial-gradient(circle,#fff 0 12%,transparent 13%),conic-gradient(from 0deg,transparent 0 40deg,rgba(255,255,255,.95) 45deg,transparent 50deg 130deg,rgba(255,255,255,.95) 135deg,transparent 140deg 220deg,rgba(255,255,255,.95) 225deg,transparent 230deg 310deg,rgba(255,255,255,.95) 315deg,transparent 320deg);
+  -webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%)}
+@media (hover:hover){
+  .ckx-orn:hover .ckx-o-hover,.ckx-bells-btn:hover .ckx-o-hover{rotate:5deg;scale:1.08}
+  .ckx-orn:hover .ckx-o-ball{filter:drop-shadow(0 10px 8px rgba(0,0,0,.35)) drop-shadow(0 0 12px rgba(255,214,120,.55)) brightness(1.12) saturate(1.1)}
+  .ckx-orn:hover .ckx-o-gloss{opacity:1;scale:1}
+  .ckx-bells-btn:hover svg{filter:drop-shadow(0 0 10px rgba(255,214,120,.6)) brightness(1.08)}
+}
+.ckx-orn:focus-visible .ckx-o-hover{scale:1.06}
+@keyframes ckx-pend{0%,100%{transform:rotate(var(--amp,5deg))}50%{transform:rotate(calc(var(--amp,5deg) * -1))}}
+
+/* click / tap reactions (per ornament kind) */
+.ckx-orn.is-hit .ckx-o-hit{animation:ckx-hit-swing 1.35s cubic-bezier(.3,0,.3,1)}
+.ckx-orn--red.is-hit .ckx-o-hit{animation:ckx-hit-bounce 1.2s cubic-bezier(.3,0,.3,1)}
+.ckx-orn--green.is-hit .ckx-o-ball{animation:ckx-hit-glow 1.3s ease-out}
+.ckx-orn--silver.is-hit .ckx-o-gloss,.ckx-orn--ice.is-hit .ckx-o-gloss{animation:ckx-hit-shine 1s ease-out}
+.ckx-orn--gold.is-hit .ckx-o-ball,.ckx-orn--blue.is-hit .ckx-o-ball{animation:ckx-hit-glow 1.1s ease-out}
+@keyframes ckx-hit-swing{
+  0%{transform:rotate(0)}12%{transform:rotate(22deg) rotateY(25deg)}30%{transform:rotate(-16deg) rotateY(-15deg)}
+  48%{transform:rotate(10deg)}66%{transform:rotate(-6deg)}82%{transform:rotate(3deg)}100%{transform:rotate(0)}}
+@keyframes ckx-hit-bounce{
+  0%{transform:translateY(0) rotate(0)}15%{transform:translateY(-10px) rotate(-10deg) rotateY(40deg)}
+  35%{transform:translateY(3px) rotate(12deg) rotateY(0)}55%{transform:translateY(-4px) rotate(-6deg)}75%{transform:translateY(1px) rotate(3deg)}100%{transform:none}}
+@keyframes ckx-hit-glow{0%{filter:drop-shadow(0 10px 8px rgba(0,0,0,.35))}25%{filter:drop-shadow(0 10px 8px rgba(0,0,0,.35)) drop-shadow(0 0 18px rgba(255,220,140,.95)) brightness(1.25)}100%{filter:drop-shadow(0 10px 8px rgba(0,0,0,.35))}}
+@keyframes ckx-hit-shine{0%{opacity:0;scale:.3;translate:-60% -40%}30%{opacity:1;scale:1.4}100%{opacity:0;scale:.6;translate:80% 50%}}
+
+/* bells: the pair rings, each clapper swings on its own */
+.ckx-bells-btn{width:var(--bw,70px);padding:0}
+.ckx-bells-btn .ckx-o-idle{animation-name:ckx-pend-s}
+.ckx-bells-btn svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 10px 10px rgba(0,0,0,.35))}
+.ckx-bell .ckx-clapper{transform-box:fill-box;transform-origin:50% 0}
+.ckx-bells-btn.is-hit .ckx-o-hit{animation:ckx-ring 1.6s cubic-bezier(.3,0,.3,1)}
+.ckx-bells-btn.is-hit .ckx-clapper{animation:ckx-clap .32s ease-in-out 5 alternate}
+.ckx-bells-btn.is-hit .ckx-bell-r .ckx-clapper{animation-delay:.08s}
+@keyframes ckx-pend-s{0%,100%{transform:rotate(3deg)}50%{transform:rotate(-3deg)}}
+@keyframes ckx-ring{0%{transform:rotate(0)}8%{transform:rotate(16deg)}22%{transform:rotate(-14deg)}38%{transform:rotate(10deg)}54%{transform:rotate(-7deg)}70%{transform:rotate(4deg)}86%{transform:rotate(-2deg)}100%{transform:rotate(0)}}
+@keyframes ckx-clap{from{transform:rotate(-26deg)}to{transform:rotate(26deg)}}
+
+/* sparkle bursts */
+.ckx-burst{position:absolute;width:0;height:0;z-index:8;pointer-events:none}
+.ckx-burst i{position:absolute;left:-5px;top:-5px;width:10px;height:10px;opacity:0;animation:ckx-spark .85s cubic-bezier(.2,.8,.3,1) forwards}
+.ckx-burst i.is-star{clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);background:linear-gradient(135deg,#FFF6D2,#E5B84B)}
+.ckx-burst i.is-dot{border-radius:50%;width:6px;height:6px;left:-3px;top:-3px;background:#fff;box-shadow:0 0 6px 2px rgba(255,236,180,.8)}
+.ckx-burst--white i.is-star{background:linear-gradient(135deg,#fff,#CFE3FB)}
+.ckx-burst i.is-flake{width:12px;height:12px;left:-6px;top:-6px;background:url("svg/snowflake-white.svg") center/contain no-repeat}
+@keyframes ckx-spark{0%{opacity:0;transform:translate(0,0) scale(.2) rotate(0)}20%{opacity:1}100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(var(--s,1)) rotate(140deg)}}
+
+/* off-screen decorations stop animating */
+.ckx-off .ckx-o-idle,.ckx-off.ckx-nav-garland{animation-play-state:paused}
+
+/* pause control */
+.ckx-motion{position:fixed;left:16px;bottom:16px;z-index:60;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+  border:1px solid rgba(229,184,75,.6);background:rgba(16,29,50,.88);color:#F6D98A;cursor:pointer;
+  box-shadow:0 10px 24px -10px rgba(0,0,0,.7);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:transform .2s,background .2s}
+.ckx-motion:hover{background:#1C304A;transform:translateY(-2px)}
+.ckx-motion:focus-visible{outline:2px solid #E5B84B;outline-offset:3px}
+.ckx-motion svg{width:22px;height:22px}
+.ckx-motion .ckx-motion-x{opacity:0;transition:opacity .2s}
+.ckx-motion[aria-pressed="true"] .ckx-motion-x{opacity:1}
+html.ck-xmas:not([data-christmas-theme="dark"]) .ckx-motion{background:rgba(255,255,255,.92);color:#102B4E;border-color:rgba(16,43,78,.25)}
+@media (max-width:760px){.ckx-motion{left:10px;bottom:10px;width:40px;height:40px}}
+
+/* Santa hop + gifts lift + tree lights */
+.ckx-hero-santa,.ckx-fs-santa{pointer-events:auto}
+.ckx-hero-santa.is-hop img,.ckx-fs-santa.is-hop img{animation:ckx-hop .7s cubic-bezier(.3,0,.3,1)}
+@keyframes ckx-hop{0%,100%{transform:none}35%{transform:translateY(-12px) rotate(-3deg)}65%{transform:translateY(0) rotate(2deg) scaleY(.97)}}
+.ckx-gift{pointer-events:auto;transition:transform .3s cubic-bezier(.2,.8,.2,1),filter .3s}
+@media (hover:hover){.ckx-gift:hover{transform:translateY(-6px) rotate(-2deg)}
+  .ckx-drop[src*="tree"]:hover{filter:drop-shadow(0 10px 12px rgba(0,0,0,.35)) drop-shadow(0 0 16px rgba(255,214,120,.45)) brightness(1.12)}}
+
+
+/* ==========================================================================
+   ANNOUNCEMENT BAR
+   ========================================================================== */
+html.ck-xmas .announce{position:relative;z-index:51;
+  background:
+    radial-gradient(circle,rgba(255,255,255,.55) 0 1px,transparent 1.6px) 0 0/22px 22px,
+    radial-gradient(circle,rgba(255,255,255,.3) 0 1px,transparent 1.5px) 11px 9px/30px 30px,
+    linear-gradient(90deg,#0E4733,var(--x-green) 30%,#0F3F55 70%,var(--x-night));
+  border-bottom:2px solid var(--x-gold);
+  box-shadow:inset 0 -1px 0 rgba(255,255,255,.18),0 6px 18px -10px rgba(10,27,51,.6)}
+html.ck-xmas .announce .wrap > span{letter-spacing:.01em}
+html.ck-xmas .announce code{background:var(--x-red);box-shadow:0 0 0 1.5px var(--x-gold) inset}
+html.ck-xmas .announce button{color:var(--x-gold-2)}
+html.ck-xmas .announce button:hover{color:#fff}
+.ckx-ann-bell{width:28px;height:26px;flex:none;margin-right:2px;transform-origin:50% 0;animation:ckx-swing 3.2s ease-in-out infinite}
+/* bells + ornaments hanging in the side gutters, only where the gutter is wide enough
+   (the old bells sat over page content at <1400px and were cut by the viewport edge) */
+.ckx-gutter{position:absolute;top:100%;width:150px;height:0;z-index:52;pointer-events:none}
+.ckx-gutter.l{left:max(4px,calc((100vw - 1240px) / 4 - 75px))}
+.ckx-gutter.r{right:max(4px,calc((100vw - 1240px) / 4 - 75px))}
+.ckx-gutter .ckx-gbells{--bw:72px;left:50%}
+.ckx-gutter .g1{left:12%}.ckx-gutter .g2{left:88%}
+.ckx-gutter.r .g1{left:88%}.ckx-gutter.r .g2{left:12%}
+@media (max-width:1559px){.ckx-gutter{width:96px}.ckx-gutter .g1,.ckx-gutter .g2{display:none}.ckx-gutter .ckx-gbells{--bw:64px}
+  .ckx-gutter.l{left:max(4px,calc((100vw - 1240px) / 4 - 48px))}.ckx-gutter.r{right:max(4px,calc((100vw - 1240px) / 4 - 48px))}}
+@media (max-width:1439px){.ckx-gutter{display:none}}
+
+/* ==========================================================================
+   HEADER / NAV  — frosted glass with a snow-capped edge
+   ========================================================================== */
+html.ck-xmas .top .nav{position:relative;
+  background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(238,246,255,.82));
+  border:1px solid rgba(160,196,236,.6);
+  box-shadow:0 1px 0 #fff inset,0 14px 34px -20px rgba(16,43,78,.45),0 0 0 4px rgba(220,238,255,.35)}
+html.ck-xmas .top .nav > .ckx-cap{left:calc(var(--r,30px) * .9);right:calc(var(--r,30px) * .9);top:-9px;height:14px}
+/* garland draped along the sticky nav's lower edge: it travels with the header and
+   stays inside the .top padding, so it never covers the content below */
+.ckx-nav-garland{position:absolute;left:28px;right:28px;bottom:-15px;height:24px;z-index:2;pointer-events:none;
+  background:url("svg/garland.svg") 0 0/104px 24px repeat-x;filter:drop-shadow(0 4px 3px rgba(0,0,0,.3))}
+@media (max-width:760px){.ckx-nav-garland{left:18px;right:18px;bottom:-12px;height:19px;background-size:82px 19px}}
+html.ck-xmas .nav-links a{position:relative}
+html.ck-xmas .nav-links a::after{content:"";position:absolute;left:50%;bottom:4px;width:5px;height:5px;border-radius:50%;
+  background:var(--x-gold);box-shadow:-9px 0 0 var(--x-red),9px 0 0 var(--x-green);transform:translateX(-50%) scale(0);transition:transform .3s var(--x-ease)}
+html.ck-xmas .nav-links a:hover{background:var(--x-ice);color:var(--x-night)}
+html.ck-xmas .nav-links a:hover::after,html.ck-xmas .nav-links a[aria-current="page"]::after{transform:translateX(-50%) scale(1)}
+html.ck-xmas .nav-links a[aria-current="page"]{background:linear-gradient(180deg,#fff,var(--x-ice));color:var(--x-night);box-shadow:0 0 0 1px rgba(229,184,75,.55) inset}
+html.ck-xmas .mobile-menu{background:linear-gradient(170deg,var(--x-night),var(--x-night-2));border:1px solid rgba(229,184,75,.4)}
+html.ck-xmas .mobile-menu a span{color:var(--x-gold)}
+html.ck-xmas .burger{background:var(--x-night)}
+
+/* ==========================================================================
+   BUTTONS — premium hover (gold halo + sheen); colours & destinations unchanged
+   ========================================================================== */
+html.ck-xmas .btn-blue,html.ck-xmas .btn-dark,html.ck-xmas .btn-white,html.ck-xmas .hero-enroll-btn,
+html.ck-xmas .cta-btn,html.ck-xmas .contact-submit-btn,html.ck-xmas .lead-submit{position:relative;overflow:hidden;isolation:isolate}
+html.ck-xmas .btn-blue::after,html.ck-xmas .btn-dark::after,html.ck-xmas .btn-white::after,html.ck-xmas .hero-enroll-btn::after,
+html.ck-xmas .cta-btn::after,html.ck-xmas .contact-submit-btn::after,html.ck-xmas .lead-submit::after{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.38) 48%,transparent 66%);transform:translateX(-120%);transition:transform .7s var(--x-ease)}
+html.ck-xmas .btn-blue:hover::after,html.ck-xmas .btn-dark:hover::after,html.ck-xmas .btn-white:hover::after,html.ck-xmas .hero-enroll-btn:hover::after,
+html.ck-xmas .cta-btn:hover::after,html.ck-xmas .contact-submit-btn:hover::after,html.ck-xmas .lead-submit:hover::after{transform:translateX(120%)}
+html.ck-xmas .btn-blue{background:linear-gradient(180deg,#3B7BFF,var(--blue,#1766FF))}
+html.ck-xmas .btn-blue:hover{box-shadow:0 16px 30px -12px rgba(23,102,255,.9),0 0 0 3px rgba(229,184,75,.55),inset 0 -3px 0 rgba(0,0,0,.18)}
+html.ck-xmas .btn-dark{background:var(--x-night)}
+html.ck-xmas .btn-dark:hover{background:var(--x-green);box-shadow:0 0 0 3px rgba(229,184,75,.5)}
+html.ck-xmas .btn-white:hover{box-shadow:0 16px 30px -12px rgba(0,0,0,.45),0 0 0 3px var(--x-gold)}
+html.ck-xmas .hero-enroll-btn:hover,html.ck-xmas .cta-btn:hover{box-shadow:0 0 0 3px rgba(229,184,75,.55)}
+
+/* ==========================================================================
+   HOME HERO (index.php + location pages share .hero)
+   ========================================================================== */
+html.ck-xmas .hero{position:relative;
+  background:
+    radial-gradient(700px 380px at 78% 40%,rgba(220,238,255,.95),transparent 70%),
+    radial-gradient(520px 300px at 8% 80%,rgba(220,238,255,.7),transparent 70%)}
+html.ck-xmas .hero-badge b{background:var(--x-green)}
+html.ck-xmas .hero-badge{border-color:rgba(229,184,75,.6);box-shadow:0 6px 16px -10px rgba(16,43,78,.4)}
+html.ck-xmas .hero .chip{background:#fff;border-color:rgba(160,196,236,.7)}
+html.ck-xmas .hero .chip:nth-child(3n+1):hover{background:var(--x-red)}
+html.ck-xmas .hero .chip:nth-child(3n+2):hover{background:var(--x-green)}
+html.ck-xmas .hero .stars{color:var(--x-gold)}
+html.ck-xmas .hero-panel{box-shadow:0 40px 70px -40px rgba(16,43,78,.65),0 0 0 6px rgba(255,255,255,.75),0 0 0 7px rgba(160,196,236,.6)}
+html.ck-xmas .h2-live .dot{background:var(--x-red);box-shadow:0 0 0 5px rgba(198,40,56,.18)}
+
+/* scene pieces (placed by JS into .hero-visual / .hero-panel) */
+.ckx-hero-santa{right:-60px;bottom:-46px;width:clamp(150px,15vw,224px);z-index:5}
+.ckx-hero-tree{right:-122px;bottom:46px;width:124px;z-index:1;pointer-events:none!important}
+.ckx-hero-gifts{right:150px;bottom:-52px;z-index:6;display:flex;align-items:flex-end;gap:0}
+.ckx-hero-gifts img{width:62px}
+.ckx-hero-gifts img + img{width:46px;margin-left:-14px}
+.ckx-hero-gifts img:nth-child(3){width:38px;margin-left:-8px}
+.ckx-panel-orns{position:absolute;inset:0 0 auto 0;height:0;z-index:4;pointer-events:none}
+.ckx-hero-star{width:46px;right:-14px;top:-30px;z-index:3;animation:ckx-glow 3.4s ease-in-out infinite}
+.ckx-hero-ground{position:absolute;left:0;right:0;bottom:-2px;height:70px;z-index:0;pointer-events:none;
+  background:url("svg/snow-ground.svg") center bottom/100% 100% no-repeat;opacity:.95}
+html.ck-xmas .hero > .wrap{position:relative;z-index:1}
+@media (max-width:1399px){.ckx-hero-tree{display:none}.ckx-hero-santa{right:-14px}}
+@media (max-width:960px){
+  .ckx-hero-santa{right:-6px;bottom:-10px;width:130px}
+  .ckx-hero-gifts{display:none}
+}
+@media (max-width:560px){.ckx-hero-santa{width:92px;right:auto;left:0;bottom:-112px}img.ckx-ann-bell{display:none}.ckx-hero-star{display:none}}
+@media (max-width:760px){.ckx-orn.hide-sm,.ckx-bells-btn.hide-sm{display:none}}
+@media (max-width:1100px){.ckx-orn.hide-md{display:none}}
+@media (max-width:1479px){.ckx-ih-orns .is-gutter{display:none}}
+
+/* ticker bands */
+html.ck-xmas .ticker{background:var(--x-night)}
+html.ck-xmas .track span::after{background:var(--x-gold)}
+html.ck-xmas .ticker.alt .track span::after{background:var(--x-red);box-shadow:0 0 0 2px #fff}
+
+/* ==========================================================================
+   INNER PAGE HEROES (.page-hero / .course-detail-hero / .post-hero)
+   ========================================================================== */
+html.ck-xmas .page-hero,html.ck-xmas .course-detail-hero,html.ck-xmas .post-hero{position:relative;
+  background:
+    radial-gradient(rgba(255,255,255,.95) 1.4px,transparent 1.8px) 0 0/26px 26px,
+    radial-gradient(rgba(143,188,240,.35) 1px,transparent 1.4px) 13px 13px/26px 26px,
+    radial-gradient(900px 340px at 50% 0,#fff,transparent 70%),
+    linear-gradient(180deg,#EAF4FF,#DCEEFF)}
+html.ck-xmas .page-hero > *,html.ck-xmas .course-detail-hero > *,html.ck-xmas .post-hero > *{position:relative;z-index:1}
+html.ck-xmas .page-hero > .ckx,html.ck-xmas .course-detail-hero > .ckx,html.ck-xmas .post-hero > .ckx{position:absolute;z-index:0}
+html.ck-xmas .page-hero > .ckx-ih-orns,html.ck-xmas .course-detail-hero > .ckx-ih-orns,html.ck-xmas .post-hero > .ckx-ih-orns{z-index:3}
+.ckx-ih-ground{left:0;right:0;bottom:0;height:46px;background:url("svg/snow-ground.svg") center bottom/100% 100% no-repeat}
+.ckx-ih-tree{left:max(12px,calc((100vw - 1240px) / 2 - 40px));bottom:8px;width:clamp(96px,9vw,134px)}
+html.ck-xmas .course-detail-hero .ckx-ih-tree,html.ck-xmas .post-hero .ckx-ih-tree{left:auto;right:max(150px,calc((100vw - 1240px) / 2 + 128px))}
+.ckx-ih-right{right:max(12px,calc((100vw - 1240px) / 2 - 40px));bottom:6px;display:flex;align-items:flex-end}
+.ckx-ih-right .s{width:clamp(110px,10vw,150px)}
+.ckx-ih-right .g{width:56px;margin-left:-18px}
+.ckx-ih-orns{position:absolute;left:0;right:0;top:0;height:0;z-index:3!important;pointer-events:none}
+@media (max-width:1100px){.ckx-ih-tree,.ckx-ih-right .s{display:none}.ckx-ih-right .g{width:44px}}
+@media (max-width:640px){.ckx-ih-right{display:none}}
+
+/* ==========================================================================
+   STATS / TRUST
+   ========================================================================== */
+html.ck-xmas .stats{position:relative;border-color:var(--x-night);
+  background:linear-gradient(160deg,#fff 0%,#F2F8FF 55%,var(--x-ice) 100%);box-shadow:var(--x-shadow)}
+html.ck-xmas .stat{border-color:var(--x-night);transition:background .35s,color .35s,transform .35s var(--x-ease)}
+html.ck-xmas .stat:hover{background:linear-gradient(160deg,var(--x-brand),var(--x-night))}
+html.ck-xmas .stat-num sup{color:var(--x-gold)}
+html.ck-xmas .stat.certified{background:
+  radial-gradient(circle,rgba(255,255,255,.5) 0 1px,transparent 1.5px) 0 0/24px 24px,
+  linear-gradient(160deg,#173B66,var(--x-night-2))}
+html.ck-xmas .stats-head .h-sec .hl,html.ck-xmas mark.hl{box-shadow:inset 0 -.12em 0 rgba(229,184,75,.65)}
+html.ck-xmas .eyebrow::before{background:var(--x-red);border-radius:50%;box-shadow:12px 0 0 -1px var(--x-gold);margin-right:10px}
+
+/* feature / step / info cards — frosted with a snowflake corner */
+html.ck-xmas .step-card,html.ck-xmas .info-card,html.ck-xmas .highlight-card,html.ck-xmas .about-step,
+html.ck-xmas .instructor-perk-card,html.ck-xmas .module-card,html.ck-xmas .learn-card,html.ck-xmas .about-centre{
+  position:relative;background:var(--x-frost);border-color:rgba(16,43,78,.85);box-shadow:var(--x-shadow);
+  transition:transform .45s var(--x-ease),box-shadow .45s}
+html.ck-xmas .step-card::after,html.ck-xmas .info-card::after,html.ck-xmas .instructor-perk-card::after,html.ck-xmas .about-step::after{
+  content:"";position:absolute;top:12px;right:12px;width:34px;height:34px;opacity:.55;pointer-events:none;
+  background:url("svg/snowflake.svg") center/contain no-repeat;transition:transform .8s var(--x-ease),opacity .4s}
+html.ck-xmas .step-card:hover,html.ck-xmas .info-card:hover,html.ck-xmas .highlight-card:hover,html.ck-xmas .about-step:hover,
+html.ck-xmas .instructor-perk-card:hover,html.ck-xmas .module-card:hover,html.ck-xmas .learn-card:hover,html.ck-xmas .about-centre:hover{
+  transform:perspective(900px) translateY(-6px) rotateX(3deg);box-shadow:var(--x-shadow-lift)}
+html.ck-xmas .step-card:hover::after,html.ck-xmas .info-card:hover::after,html.ck-xmas .instructor-perk-card:hover::after,html.ck-xmas .about-step:hover::after{transform:rotate(60deg) scale(1.1);opacity:.9}
+html.ck-xmas .feat-ic{background:linear-gradient(160deg,var(--x-green-2),var(--x-green));color:#fff;box-shadow:0 0 0 3px rgba(229,184,75,.45)}
+html.ck-xmas .info-card-icon,html.ck-xmas .course-tile-icon{box-shadow:0 0 0 3px rgba(229,184,75,.4)}
+
+/* ==========================================================================
+   COURSES (home rail .course, catalogue .course-tile, blog .blog-card)
+   ========================================================================== */
+html.ck-xmas .course,html.ck-xmas .course-tile,html.ck-xmas .blog-card{
+  position:relative;background:var(--x-frost);border:var(--x-frost-border);box-shadow:var(--x-shadow);
+  transition:transform .5s var(--x-ease),box-shadow .5s}
+html.ck-xmas .course:hover,html.ck-xmas .course-tile:hover,html.ck-xmas .blog-card:hover{
+  transform:perspective(1000px) translateY(-10px) rotateX(4deg);box-shadow:var(--x-shadow-lift)}
+/* wrapped-gift ribbon across the card corner */
+html.ck-xmas .course::before,html.ck-xmas .course-tile::before,html.ck-xmas .blog-card::before{
+  content:"";position:absolute;z-index:3;top:8px;right:30px;width:16px;height:74px;pointer-events:none;
+  background:linear-gradient(90deg,#8E1622,var(--x-red) 30%,#F06B74 50%,var(--x-red) 70%,#8E1622);
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);filter:drop-shadow(0 3px 4px rgba(16,43,78,.3))}
+html.ck-xmas .course::after,html.ck-xmas .course-tile::after,html.ck-xmas .blog-card::after{
+  content:"";position:absolute;z-index:4;top:-16px;right:4px;width:74px;height:54px;pointer-events:none;filter:drop-shadow(0 4px 5px rgba(16,43,78,.3));
+  background:url("svg/ckx-bow.svg") center/contain no-repeat;transition:transform .5s var(--x-ease)}
+html.ck-xmas .course:nth-child(3n+2)::before,html.ck-xmas .course-tile:nth-child(3n+2)::before,html.ck-xmas .blog-card:nth-child(3n+2)::before{
+  background:linear-gradient(90deg,#8C6114,var(--x-gold) 30%,#FFF0C2 50%,var(--x-gold) 70%,#8C6114)}
+html.ck-xmas .course:nth-child(3n+2)::after,html.ck-xmas .course-tile:nth-child(3n+2)::after,html.ck-xmas .blog-card:nth-child(3n+2)::after{background-image:url("svg/ckx-bow-gold.svg")}
+html.ck-xmas .course:nth-child(3n)::before,html.ck-xmas .course-tile:nth-child(3n)::before,html.ck-xmas .blog-card:nth-child(3n)::before{
+  background:linear-gradient(90deg,#0A3627,var(--x-green-2) 30%,#3FA57D 50%,var(--x-green-2) 70%,#0A3627)}
+html.ck-xmas .course:nth-child(3n)::after,html.ck-xmas .course-tile:nth-child(3n)::after,html.ck-xmas .blog-card:nth-child(3n)::after{background-image:url("svg/ckx-bow-green.svg")}
+html.ck-xmas .course:hover::after,html.ck-xmas .course-tile:hover::after,html.ck-xmas .blog-card:hover::after{transform:rotate(-8deg) scale(1.08)}
+html.ck-xmas .course{overflow:visible}
+html.ck-xmas .course .c-media{border-radius:27px 27px 0 0;overflow:hidden}
+html.ck-xmas .rail{padding-top:30px}
+/* winter category labels */
+html.ck-xmas .c-cat,html.ck-xmas .course-tile-cat,html.ck-xmas .blog-card-cat{
+  display:inline-flex;align-items:center;gap:6px;background:var(--x-ice);color:var(--x-night);border:1px solid rgba(143,188,240,.6)}
+html.ck-xmas .c-cat::before,html.ck-xmas .course-tile-cat::before,html.ck-xmas .blog-card-cat::before{
+  content:"";width:12px;height:12px;flex:none;background:url("svg/snowflake.svg") center/contain no-repeat}
+html.ck-xmas .c-btn{background:var(--x-night)}
+html.ck-xmas .c-btn:hover{background:var(--x-red)}
+html.ck-xmas .c-num{color:var(--x-green)}
+
+/* filter chips */
+html.ck-xmas .cf-chip,html.ck-xmas .category-filter-pill,html.ck-xmas .faq-category-tab,html.ck-xmas .pill-btn{background:#fff;border-color:rgba(16,43,78,.22)}
+html.ck-xmas .cf-chip:hover,html.ck-xmas .category-filter-pill:hover,html.ck-xmas .faq-category-tab:hover,html.ck-xmas .pill-btn:hover{background:var(--x-ice);border-color:var(--x-night);color:var(--x-night)}
+html.ck-xmas .cf-chip.on,html.ck-xmas .category-filter-pill.active,html.ck-xmas .faq-category-tab.active,html.ck-xmas .pill-btn.active{
+  background:linear-gradient(160deg,#173B66,var(--x-night));border-color:var(--x-night);color:#fff;box-shadow:0 0 0 2px rgba(229,184,75,.6)}
+html.ck-xmas .cf-chip.on b{background:var(--x-gold);color:var(--x-night)}
+html.ck-xmas .car-btn.is-fill{background:var(--x-night)}
+html.ck-xmas .car-btn:hover{background:var(--x-red);border-color:var(--x-red)}
+html.ck-xmas .scrub i{background:linear-gradient(90deg,var(--x-red),var(--x-gold),var(--x-green))}
+
+/* ==========================================================================
+   COURSE CATEGORIES (.cat-wrap .path)
+   ========================================================================== */
+html.ck-xmas .cat-wrap{position:relative;background:
+    url("svg/snowflake.svg") right 28px top 26px/64px no-repeat,
+    linear-gradient(170deg,#fff,#F2F8FF)!important;
+  border:var(--x-frost-border);box-shadow:var(--x-shadow)}
+html.ck-xmas .path{position:relative;overflow:hidden;background:linear-gradient(160deg,#fff,var(--x-ice-2));border-color:rgba(16,43,78,.25);
+  transition:transform .45s var(--x-ease),box-shadow .45s,background .45s,color .45s}
+html.ck-xmas .path::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--x-red),var(--x-gold),var(--x-green));opacity:.85}
+html.ck-xmas .path::after{content:"";position:absolute;right:-10px;bottom:-10px;width:64px;height:64px;opacity:.18;pointer-events:none;
+  background:url("svg/snowflake.svg") center/contain no-repeat;transition:transform .9s var(--x-ease),opacity .4s}
+html.ck-xmas .path:hover{transform:perspective(900px) translateY(-6px) rotateX(4deg);box-shadow:var(--x-shadow-lift);background:linear-gradient(160deg,#173B66,var(--x-night));color:#fff}
+html.ck-xmas .path:hover::after{transform:rotate(90deg);opacity:.5;background-image:url("svg/snowflake-white.svg")}
+html.ck-xmas .path .n{color:var(--x-red)}
+html.ck-xmas .path:hover .n{color:var(--x-gold)}
+
+/* ==========================================================================
+   WHY / HIGHLIGHTS (dark band) — winter night with sleigh + trees
+   ========================================================================== */
+html.ck-xmas .section.dark,html.ck-xmas #highlights{position:relative;overflow:hidden;isolation:isolate;
+  background:
+    radial-gradient(circle,rgba(255,255,255,.75) 0 1px,transparent 1.6px) 0 0/46px 46px,
+    radial-gradient(circle,rgba(255,255,255,.45) 0 1px,transparent 1.4px) 23px 17px/62px 62px,
+    radial-gradient(420px 260px at 86% 8%,rgba(246,217,138,.22),transparent 70%),
+    linear-gradient(170deg,#173B66,var(--x-night) 45%,var(--x-night-2))!important}
+html.ck-xmas .section.dark .eyebrow{color:var(--x-gold)}
+.ckx-moon{right:9%;top:46px;width:70px;height:70px;border-radius:50%;z-index:0;
+  background:radial-gradient(circle at 38% 38%,#FFFBEA,#F6D98A 60%,#D9A93A);box-shadow:0 0 40px 10px rgba(246,217,138,.35)}
+.ckx-sleigh{right:14%;top:58px;width:clamp(180px,22vw,300px);z-index:0;opacity:.9;animation:ckx-sleigh 14s ease-in-out infinite}
+@keyframes ckx-sleigh{0%,100%{transform:translate(0,0)}50%{transform:translate(-26px,-10px)}}
+.ckx-dark-ground{left:0;right:0;bottom:-2px;height:56px;z-index:0;background:url("svg/snow-ground.svg") center bottom/100% 100% no-repeat;opacity:.95}
+.ckx-dark-tree{bottom:10px;width:clamp(80px,8vw,118px);z-index:0}
+.ckx-dark-tree.l{left:max(8px,calc((100vw - 1240px) / 2 - 110px))}
+.ckx-dark-tree.r{right:max(8px,calc((100vw - 1240px) / 2 - 110px))}
+.ckx-dark-gifts{right:max(96px,calc((100vw - 1240px) / 2 + 6px));bottom:12px;display:flex;align-items:flex-end;z-index:0}
+.ckx-dark-gifts img{width:48px}.ckx-dark-gifts img + img{width:36px;margin-left:-10px}
+html.ck-xmas .section.dark > .wrap{position:relative;z-index:1}
+@media (max-width:1320px){.ckx-dark-tree,.ckx-dark-gifts{display:none}}
+@media (max-width:760px){.ckx-sleigh{display:none}.ckx-moon{width:44px;height:44px;top:24px;right:6%}}
+html.ck-xmas .flip .face{border-color:rgba(220,238,255,.35)}
+html.ck-xmas .flip .face.front{background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.04));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+html.ck-xmas .flip .face.back{background:linear-gradient(160deg,var(--x-red),#8E1622);border-color:var(--x-gold)}
+html.ck-xmas .flip .face .mono{color:var(--x-gold)}
+html.ck-xmas .why-list .ic{background:var(--x-red);color:#fff;box-shadow:0 0 0 3px rgba(229,184,75,.5)}
+html.ck-xmas .why{position:relative}
+html.ck-xmas .why .faq-img{box-shadow:0 0 0 6px #fff,0 0 0 7px rgba(160,196,236,.7),0 40px 60px -40px rgba(16,43,78,.6)}
+.ckx-why-gifts{left:16px;bottom:10px;display:flex;align-items:flex-end;z-index:3}
+.ckx-why-gifts img{width:72px}.ckx-why-gifts img + img{width:54px;margin-left:-16px}
+.ckx-why-cane{right:18px;bottom:14px;width:40px;z-index:3}
+@media (max-width:760px){.ckx-why-gifts img{width:54px}.ckx-why-gifts img + img{width:40px}.ckx-why-cane{display:none}}
+
+/* inner pages' highlight band */
+html.ck-xmas .highlights-section,html.ck-xmas .about-intro-section,html.ck-xmas .instructor-cta-section{
+  background:
+    radial-gradient(rgba(143,188,240,.28) 1px,transparent 1.4px) 0 0/30px 30px,
+    linear-gradient(180deg,#F2F8FF,#E8F2FF)}
+
+/* ==========================================================================
+   TESTIMONIALS
+   ========================================================================== */
+html.ck-xmas .tcard,html.ck-xmas .testimonial-card{position:relative;background:var(--x-frost);border-color:var(--x-night);box-shadow:var(--x-shadow);transition:transform .45s var(--x-ease),box-shadow .45s}
+html.ck-xmas .tcard:nth-child(even){background:linear-gradient(180deg,#F2F8FF,var(--x-ice))}
+html.ck-xmas .tcard::after,html.ck-xmas .testimonial-card::after{content:"";position:absolute;top:14px;right:14px;width:30px;height:30px;opacity:.6;pointer-events:none;
+  background:url("svg/snowflake-gold.svg") center/contain no-repeat}
+html.ck-xmas .tcard:hover,html.ck-xmas .testimonial-card:hover{transform:translateY(-6px);box-shadow:0 8px 0 var(--x-night),0 0 0 2px var(--x-gold)}
+html.ck-xmas .tcard blockquote::before{color:var(--x-red)}
+html.ck-xmas .tcard .who img,html.ck-xmas .h2-quote .who img{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--x-gold)}
+html.ck-xmas .score{background:
+    radial-gradient(circle,rgba(255,255,255,.55) 0 1px,transparent 1.6px) 0 0/22px 22px,
+    linear-gradient(165deg,var(--x-brand),var(--x-night))}
+html.ck-xmas .score .stars{color:var(--x-gold)}
+.ckx-wreath{right:18px;top:18px;width:74px;z-index:1}
+html.ck-xmas .score > div{position:relative;z-index:2}
+html.ck-xmas #tDots button[aria-current="true"],html.ck-xmas .dots .on,html.ck-xmas .dots [aria-selected="true"]{background:var(--x-red)}
+
+/* ==========================================================================
+   FAQ
+   ========================================================================== */
+html.ck-xmas .acc details{background:var(--x-frost);border-color:var(--x-night);transition:background .35s,box-shadow .35s,color .35s}
+html.ck-xmas .acc details:hover{box-shadow:0 0 0 3px var(--x-ice)}
+html.ck-xmas .acc details[open]{background:
+    radial-gradient(circle,rgba(255,255,255,.35) 0 1px,transparent 1.5px) 0 0/22px 22px,
+    linear-gradient(160deg,#173B66,var(--x-night));color:#fff;box-shadow:6px 6px 0 var(--x-gold)}
+html.ck-xmas .acc details[open] .ans{animation:ckx-open .45s var(--x-ease) both}
+@keyframes ckx-open{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+html.ck-xmas .faq-item{position:relative;background:var(--x-frost);border:var(--x-frost-border);box-shadow:var(--x-shadow);transition:background .35s,box-shadow .35s}
+html.ck-xmas .faq-item.active{background:linear-gradient(180deg,#fff,var(--x-ice-2));box-shadow:inset 4px 0 0 var(--x-red),var(--x-shadow)}
+html.ck-xmas .faq-item.active .faq-question .icon{background:var(--x-red)}
+html.ck-xmas .faq-item.active .faq-answer{animation:ckx-open .45s var(--x-ease) both}
+html.ck-xmas .faq-help{background:var(--x-frost);border:var(--x-frost-border)}
+
+/* ==========================================================================
+   CTA BANDS
+   ========================================================================== */
+html.ck-xmas .cta{position:relative;box-shadow:0 0 0 3px var(--x-gold),0 40px 70px -40px rgba(16,43,78,.7);
+  background:
+    radial-gradient(circle,rgba(255,255,255,.45) 0 1px,transparent 1.6px) 0 0/26px 26px,
+    radial-gradient(500px 300px at 20% 0,rgba(255,255,255,.18),transparent 70%),
+    linear-gradient(150deg,#2F74FF,var(--x-brand) 45%,var(--x-night))}
+html.ck-xmas .cta::before{border-radius:inherit}
+html.ck-xmas .cta h2 span{background:var(--x-red);box-shadow:0 0 0 2px var(--x-gold)}
+html.ck-xmas .cta-img{position:relative}
+.ckx-cta-scene{left:44%;bottom:0;display:flex;align-items:flex-end;z-index:3}
+.ckx-cta-scene .t{width:96px}.ckx-cta-scene .g1{width:64px;margin-left:-20px}.ckx-cta-scene .g2{width:48px;margin-left:-14px}
+.ckx-cta-branch{left:-18px;top:-34px;width:210px;z-index:4;transform:rotate(-6deg);filter:drop-shadow(0 6px 6px rgba(0,0,0,.3))}
+.ckx-cta-orns{position:absolute;left:0;top:-2px;width:0;height:0;z-index:5;pointer-events:none}
+@media (max-width:980px){.ckx-cta-scene{display:none}.ckx-cta-branch{width:150px;left:-10px;top:-26px}.ckx-cta-orns .ckx-orn{left:46px!important}.ckx-cta-orns .ckx-orn + .ckx-orn{left:84px!important}}
+
+html.ck-xmas .about-cta-banner,html.ck-xmas .cta-banner-box,html.ck-xmas .course-cta-band,html.ck-xmas .post-cta-box{
+  position:relative;overflow:visible;box-shadow:0 0 0 3px var(--x-gold),0 30px 60px -34px rgba(16,43,78,.7)}
+html.ck-xmas .course-cta-band,html.ck-xmas .post-cta-box{background:
+    radial-gradient(circle,rgba(255,255,255,.35) 0 1px,transparent 1.5px) 0 0/24px 24px,
+    linear-gradient(150deg,#173B66,var(--x-night) 60%,var(--x-night-2))}
+.ckx-band-gifts{right:18px;bottom:-14px;display:flex;align-items:flex-end;z-index:3}
+.ckx-band-gifts img{width:58px}.ckx-band-gifts img + img{width:42px;margin-left:-12px}
+@media (max-width:760px){.ckx-band-gifts{display:none}}
+
+/* forms & sidebars — light frost only (fields, labels and behaviour unchanged) */
+html.ck-xmas .lead-card,html.ck-xmas .contact-form-card,html.ck-xmas .course-sidebar-card,html.ck-xmas .sidebar-card{position:relative}
+html.ck-xmas .lead-card-head,html.ck-xmas .course-sidebar-head{background:
+    radial-gradient(circle,rgba(255,255,255,.4) 0 1px,transparent 1.5px) 0 0/22px 22px,
+    linear-gradient(150deg,#2F74FF,var(--x-brand) 55%,#1C4CC2)}
+html.ck-xmas .contact-form-card{box-shadow:8px 8px 0 var(--x-gold)}
+
+/* ==========================================================================
+   FOOTER — snowy winter night
+   ========================================================================== */
+html.ck-xmas footer{position:relative;isolation:isolate;
+  background:
+    radial-gradient(circle,rgba(255,255,255,.7) 0 1px,transparent 1.6px) 0 0/48px 48px,
+    radial-gradient(circle,rgba(255,255,255,.4) 0 1px,transparent 1.4px) 24px 18px/70px 70px,
+    radial-gradient(600px 300px at 80% 0,rgba(37,99,235,.28),transparent 70%),
+    linear-gradient(180deg,#173B66,var(--x-night) 35%,var(--x-night-2))}
+html.ck-xmas footer > .wrap{position:relative;z-index:1}
+.ckx-foot-snow{left:0;right:0;top:-12px;height:30px;z-index:2;background:url("svg/snow-cap.svg") center top/100% 100% no-repeat;
+  border-radius:var(--r-xl,32px) var(--r-xl,32px) 0 0;filter:drop-shadow(0 4px 4px rgba(0,0,0,.18))}
+.ckx-foot-garland{left:40px;right:40px;top:12px;height:30px;z-index:2;background:url("svg/garland.svg") 0 0/140px 30px repeat-x}
+.ckx-foot-orns{position:absolute;left:0;right:0;top:18px;height:0;z-index:3;pointer-events:none}
+.ckx-foot-bells{--bw:64px}
+.ckx-foot-bells.l{left:clamp(44px,5vw,84px)}.ckx-foot-bells.r{left:auto;right:clamp(44px,5vw,84px);transform:translateX(50%)}
+html.ck-xmas .foot{padding-top:clamp(84px,9vw,118px)}
+html.ck-xmas .foot h4{color:var(--x-gold-2)}
+html.ck-xmas .foot ul a:hover{color:#fff}
+html.ck-xmas .socials a{transition:transform .3s var(--x-ease),background .3s,box-shadow .3s}
+html.ck-xmas .socials a:hover{background:var(--x-red);box-shadow:0 0 0 2px var(--x-gold);transform:translateY(-3px)}
+html.ck-xmas .foot-batches,html.ck-xmas .foot-bot{border-color:rgba(220,238,255,.18)}
+html.ck-xmas .giant{position:relative;overflow:visible;-webkit-text-stroke-color:rgba(220,238,255,.3)}
+html.ck-xmas .giant span{color:var(--x-red)}
+.ckx-giant-scene{position:absolute;inset:auto 0 -6px 0;height:0;z-index:2}
+.ckx-giant-scene .ckx-abs{bottom:0}
+.ckx-fs-tree{left:-10px;width:clamp(90px,10vw,150px)}
+.ckx-fs-tree2{left:clamp(70px,8vw,120px);width:clamp(60px,6vw,92px)}
+.ckx-fs-santa{right:-6px;width:clamp(120px,13vw,190px)}
+.ckx-fs-gifts{right:clamp(110px,13vw,190px);display:flex;align-items:flex-end}
+.ckx-fs-gifts img{width:62px}.ckx-fs-gifts img + img{width:46px;margin-left:-14px}.ckx-fs-gifts img:nth-child(3){width:36px;margin-left:-8px}
+.ckx-fs-cane{right:clamp(220px,25vw,330px);width:34px}
+.ckx-fs-sleigh{right:6%;top:-150px;bottom:auto!important;width:clamp(180px,20vw,280px);opacity:.75;animation:ckx-sleigh 16s ease-in-out infinite}
+@media (max-width:900px){.ckx-fs-tree2,.ckx-fs-cane,.ckx-fs-sleigh{display:none}.ckx-fs-gifts img{width:46px}.ckx-fs-gifts img + img{width:34px}}
+@media (max-width:560px){.ckx-fs-santa{width:96px}.ckx-fs-tree{width:72px}.ckx-fs-gifts{right:96px}.ckx-foot-bells{--bw:48px}.ckx-foot-garland{left:16px;right:16px}}
+
+/* ==========================================================================
+   PROMO POPUP (CK-10OFF) — festive frame, same form
+   ========================================================================== */
+html.ck-xmas .promo-card{border-color:var(--x-night);box-shadow:8px 8px 0 var(--x-gold)}
+html.ck-xmas .promo-x{z-index:6}
+html.ck-xmas .promo-head{position:relative;background:
+    radial-gradient(circle,rgba(255,255,255,.45) 0 1px,transparent 1.6px) 0 0/22px 22px,
+    linear-gradient(150deg,#2F74FF,var(--x-brand) 55%,var(--x-night));border-radius:calc(var(--r-lg) - 2px) calc(var(--r-lg) - 2px) 0 0}
+.ckx-promo-orns{position:absolute;right:76px;top:6px;width:0;height:0;z-index:5;pointer-events:none}
+.ckx-promo-bells{--bw:46px}
+
+/* ==========================================================================
+   MASCOT (home + location pages) — gets a Santa hat via JS; nothing else
+   ========================================================================== */
+
+/* ==========================================================================
+   MOTION SAFETY
+   ========================================================================== */
+html.ckx-still .ckx-o-idle,html.ckx-still .ckx-o-hit,html.ckx-still .ckx-o-ball,html.ckx-still .ckx-o-gloss,html.ckx-still .ckx-clapper,
+html.ckx-still .ckx-swing,html.ckx-still .ckx-float,html.ckx-still .ckx-ann-bell,html.ckx-still .ckx-sleigh,html.ckx-still .ckx-fs-sleigh,
+html.ckx-still .ckx-hero-star,html.ckx-still .ckx img{animation:none!important}
+html.ckx-still .ckx-burst{display:none}
+@media (prefers-reduced-motion:reduce){
+  .ckx-o-idle,.ckx-o-hit,.ckx-o-ball,.ckx-o-gloss,.ckx-clapper,.ckx img{animation:none!important}
+  .ckx-burst{display:none}
+  .ckx-o-hover,.ckx-gift{transition:none}
+  .ckx-swing,.ckx-float,.ckx-ann-bell,.ckx-sleigh,.ckx-fs-sleigh,.ckx-hero-star{animation:none!important}
+  html.ck-xmas .course:hover,html.ck-xmas .course-tile:hover,html.ck-xmas .blog-card:hover,html.ck-xmas .path:hover,
+  html.ck-xmas .step-card:hover,html.ck-xmas .info-card:hover,.ckx-hover:hover{transform:none}
+  html.ck-xmas .acc details[open] .ans,html.ck-xmas .faq-item.active .faq-answer{animation:none}
+}
+@media print{.ckx,.ckx-snow-canvas,.ckx-cap,.ckx-motion,.ckx-orn,.ckx-bells-btn{display:none!important}}

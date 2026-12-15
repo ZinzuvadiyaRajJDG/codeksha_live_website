@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 70" role="img" aria-label="Santa's sleigh and reindeer flying across the sky">
+<g fill="#EAF4FF" stroke="#EAF4FF" opacity=".95">
+  <path d="M10 34 Q12 52 34 52 L84 52 Q96 52 100 40 L104 26 L90 26 Q88 36 76 36 L40 36 Q30 36 28 26 L18 26 Z"/>
+  <path d="M6 58 H96 Q110 58 112 48" fill="none" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M30 52 V58 M80 52 V58" stroke-width="2"/>
+  <circle cx="52" cy="18" r="9"/><path d="M42 30 Q52 12 64 30 Z"/><path d="M46 12 Q54 -2 64 8 L70 14 L64 15 Z"/>
+  <path d="M100 30 L150 26 M150 26 L206 22 M206 22 L262 18" fill="none" stroke-width="1" opacity=".7"/>
+  <g transform="translate(150 28)"><path d="M0 0 Q14 -6 30 -2 L36 -12 L40 -11 L37 -2 Q42 0 40 4 L34 4 L32 14 L29 14 L29 5 L12 6 L8 16 L5 16 L6 6 Q-4 6 -6 0 L-12 -4 L-10 -6 Z"/><path d="M37 -12 L34 -20 M37 -12 L42 -19 M36 -16 L31 -18 M40 -16 L44 -14" stroke-width="1.6" fill="none"/></g>
+  <g transform="translate(206 24)"><path d="M0 0 Q14 -6 30 -2 L36 -12 L40 -11 L37 -2 Q42 0 40 4 L34 4 L32 14 L29 14 L29 5 L12 6 L8 16 L5 16 L6 6 Q-4 6 -6 0 L-12 -4 L-10 -6 Z"/><path d="M37 -12 L34 -20 M37 -12 L42 -19 M36 -16 L31 -18 M40 -16 L44 -14" stroke-width="1.6" fill="none"/></g>
+  <g transform="translate(256 18)"><path d="M0 0 Q14 -6 30 -2 L36 -12 L40 -11 L37 -2 Q42 0 40 4 L34 4 L32 14 L29 14 L29 5 L12 6 L8 16 L5 16 L6 6 Q-4 6 -6 0 L-12 -4 L-10 -6 Z"/><path d="M37 -12 L34 -20 M37 -12 L42 -19 M36 -16 L31 -18 M40 -16 L44 -14" stroke-width="1.6" fill="none"/></g>
+</g>
+</svg>

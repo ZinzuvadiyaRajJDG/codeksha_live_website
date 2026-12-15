@@ -1,0 +1,257 @@
+/* ==========================================================================
+   CODEKSHA CHRISTMAS — DARK "WINTER NIGHT" APPEARANCE  (temporary)
+   --------------------------------------------------------------------------
+   Loaded only when inc/christmas/config.php has 'appearance' => 'dark' and the
+   theme is active. Every selector is scoped to html[data-christmas-theme="dark"],
+   an attribute that exists only while the theme runs. Load order:
+     dark/*.css (generated dark transform of the original stylesheets)
+     -> christmas.css (festive layer) -> this file (dark festive overrides).
+   No global invert filter; photos, logos and certificates keep their colours.
+   ========================================================================== */
+
+html[data-christmas-theme="dark"]{
+  color-scheme:dark;
+  --d-page:#080F1E;
+  --d-alt:#101D32;
+  --d-card:#16263D;
+  --d-elev:#1C304A;
+  --d-text:#F8FAFC;
+  --d-text2:#CBD5E1;
+  --d-muted:#94A3B8;
+  --d-border:rgba(148,163,184,.18);
+  --d-border-2:rgba(148,163,184,.3);
+  --d-link:#7FA8FF;
+
+  /* festive tokens re-tuned for the night */
+  --x-frost:linear-gradient(180deg,rgba(28,48,74,.94),rgba(22,38,61,.94));
+  --x-frost-border:1px solid var(--d-border);
+  --x-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 24px 48px -28px rgba(0,0,0,.8),0 2px 8px -2px rgba(0,0,0,.4);
+  --x-shadow-lift:0 1px 0 rgba(255,255,255,.08) inset,0 36px 64px -28px rgba(0,0,0,.9),0 0 0 1px rgba(229,184,75,.5),0 0 34px -8px rgba(229,184,75,.25);
+  --x-ice:#1C304A;
+  --x-ice-2:#16263D;
+  --blue-mist:#101D32;
+  --blue-tint:#1C304A;
+}
+
+/* ---------- page canvas: midnight blue with soft ambient lights ---------- */
+html[data-christmas-theme="dark"] body{
+  color:var(--d-text);
+  background:
+    radial-gradient(1100px 600px at 82% -160px,rgba(37,99,235,.22),transparent 70%),
+    radial-gradient(900px 520px at -10% 8%,rgba(20,92,66,.16),transparent 70%),
+    radial-gradient(700px 420px at 50% 115%,rgba(229,184,75,.06),transparent 70%),
+    linear-gradient(180deg,#0A1428 0,var(--d-page) 900px) var(--d-page);
+  background-attachment:fixed;
+}
+@media (max-width:760px){html[data-christmas-theme="dark"] body{background-attachment:scroll}}
+html[data-christmas-theme="dark"] ::selection{background:rgba(37,99,235,.55);color:#fff}
+html[data-christmas-theme="dark"] a:not([class]){color:var(--d-link)}
+html[data-christmas-theme="dark"] :focus-visible{outline-color:#E5B84B}
+html[data-christmas-theme="dark"] hr{border-color:var(--d-border)}
+
+/* ---------- inline styles written into the page markup (cannot be reached otherwise) ---------- */
+html[data-christmas-theme="dark"] [style*="background:#f8fafc"],
+html[data-christmas-theme="dark"] [style*="background: #f8fafc"],
+html[data-christmas-theme="dark"] [style*="background:var(--blue-mist)"]{background:var(--d-alt)!important}
+html[data-christmas-theme="dark"] [style*="background:#ffffff"],
+html[data-christmas-theme="dark"] [style*="background:#fff;"],
+html[data-christmas-theme="dark"] [style*="background:var(--paper)"]{background:var(--d-card)!important}
+html[data-christmas-theme="dark"] [style*="color:#64748b"],
+html[data-christmas-theme="dark"] [style*="color:var(--muted)"],
+html[data-christmas-theme="dark"] [style*="color:var(--faint)"]{color:var(--d-muted)!important}
+html[data-christmas-theme="dark"] [style*="color:#1a2b4e"],
+html[data-christmas-theme="dark"] [style*="color:var(--ink-soft)"]{color:var(--d-text2)!important}
+html[data-christmas-theme="dark"] [style*="color:#2563eb"]{color:var(--d-link)!important}
+
+/* ---------- typography that used the ink colour ---------- */
+html[data-christmas-theme="dark"] h1,html[data-christmas-theme="dark"] h2,html[data-christmas-theme="dark"] h3,
+html[data-christmas-theme="dark"] h4,html[data-christmas-theme="dark"] h5{color:inherit}
+html[data-christmas-theme="dark"] mark.hl{color:#fff}
+
+/* ==========================================================================
+   ANNOUNCEMENT BAR + HEADER
+   ========================================================================== */
+html[data-christmas-theme="dark"] .announce{
+  background:
+    radial-gradient(circle,rgba(255,255,255,.4) 0 1px,transparent 1.6px) 0 0/22px 22px,
+    linear-gradient(90deg,#0B3A29,var(--x-green) 32%,#0E2E4E 72%,#0A1B33);
+  border-bottom-color:rgba(229,184,75,.85)}
+html[data-christmas-theme="dark"] .top .nav{
+  background:linear-gradient(180deg,rgba(28,48,74,.9),rgba(16,29,50,.86));
+  border:1px solid var(--d-border-2);
+  backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);
+  box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 18px 40px -22px rgba(0,0,0,.9),0 0 0 4px rgba(37,99,235,.08)}
+html[data-christmas-theme="dark"] .top .nav-links a{color:var(--d-text2)}
+html[data-christmas-theme="dark"] .top .nav-links a:hover{background:rgba(148,163,184,.12);color:#fff}
+html[data-christmas-theme="dark"] .top .nav-links a[aria-current="page"]{background:linear-gradient(180deg,#22406A,#1C304A);color:#fff;box-shadow:0 0 0 1px rgba(229,184,75,.55) inset}
+html[data-christmas-theme="dark"] .burger{background:#1C304A;color:#fff;box-shadow:0 0 0 1px var(--d-border-2)}
+html[data-christmas-theme="dark"] .burger span,html[data-christmas-theme="dark"] .burger i{background:#fff}
+html[data-christmas-theme="dark"] .mobile-menu{background:linear-gradient(170deg,#13243F,#0A1528);border-color:rgba(229,184,75,.4)}
+html[data-christmas-theme="dark"] .mobile-menu a{color:var(--d-text)}
+html[data-christmas-theme="dark"] .logo img{filter:drop-shadow(0 0 10px rgba(37,99,235,.35)) brightness(1.18)}
+
+/* ==========================================================================
+   BUTTONS
+   ========================================================================== */
+html[data-christmas-theme="dark"] .btn-line{background:rgba(22,38,61,.7);color:var(--d-text);border-color:var(--d-border-2)}
+html[data-christmas-theme="dark"] .btn-line:hover{background:#22406A;color:#fff;border-color:rgba(229,184,75,.6)}
+html[data-christmas-theme="dark"] .btn-white{background:#F8FAFC;color:#0A1528}
+html[data-christmas-theme="dark"] .btn-dark{background:#1C304A;color:#fff;box-shadow:0 0 0 1px var(--d-border-2) inset}
+
+/* ==========================================================================
+   HEROES
+   ========================================================================== */
+html[data-christmas-theme="dark"] .hero{
+  background:
+    radial-gradient(720px 420px at 78% 38%,rgba(37,99,235,.26),transparent 70%),
+    radial-gradient(520px 320px at 6% 82%,rgba(20,92,66,.22),transparent 70%),
+    radial-gradient(360px 200px at 60% 0,rgba(229,184,75,.1),transparent 70%)}
+html[data-christmas-theme="dark"] .hero .chip{background:rgba(22,38,61,.85);border-color:var(--d-border-2);color:var(--d-text2)}
+html[data-christmas-theme="dark"] .hero .chip:hover{color:#fff}
+html[data-christmas-theme="dark"] .hero-badge{background:rgba(22,38,61,.85);color:var(--d-text2)}
+html[data-christmas-theme="dark"] .hero-panel{box-shadow:0 40px 80px -40px rgba(0,0,0,.95),0 0 0 6px rgba(28,48,74,.9),0 0 0 7px rgba(229,184,75,.45),0 0 60px -10px rgba(37,99,235,.35)}
+html[data-christmas-theme="dark"] .page-hero,html[data-christmas-theme="dark"] .course-detail-hero,html[data-christmas-theme="dark"] .post-hero{
+  background:
+    radial-gradient(rgba(255,255,255,.22) 1.2px,transparent 1.7px) 0 0/28px 28px,
+    radial-gradient(900px 380px at 50% -40px,rgba(37,99,235,.3),transparent 70%),
+    radial-gradient(500px 260px at 92% 100%,rgba(20,92,66,.22),transparent 70%),
+    linear-gradient(180deg,#0E1C33,#0A1528)}
+html[data-christmas-theme="dark"] .breadcrumb,html[data-christmas-theme="dark"] .breadcrumbs,
+html[data-christmas-theme="dark"] .breadcrumb a,html[data-christmas-theme="dark"] .breadcrumbs a{color:var(--d-muted)}
+html[data-christmas-theme="dark"] .breadcrumb a:hover,html[data-christmas-theme="dark"] .breadcrumbs a:hover{color:#fff}
+
+/* ==========================================================================
+   SECTIONS, CARDS, STATS
+   ========================================================================== */
+html[data-christmas-theme="dark"] .highlights-section,html[data-christmas-theme="dark"] .about-intro-section,html[data-christmas-theme="dark"] .instructor-cta-section{
+  background:
+    radial-gradient(rgba(148,163,184,.14) 1px,transparent 1.4px) 0 0/30px 30px,
+    linear-gradient(180deg,#0E1B30,var(--d-alt))}
+html[data-christmas-theme="dark"] .stats{border-color:var(--d-border-2);
+  background:linear-gradient(160deg,#1C304A 0%,#16263D 55%,#122038 100%);box-shadow:var(--x-shadow)}
+html[data-christmas-theme="dark"] .stat{border-color:var(--d-border-2)}
+html[data-christmas-theme="dark"] .stat:hover{background:linear-gradient(160deg,var(--x-brand),#0E2E5C);color:#fff}
+html[data-christmas-theme="dark"] .stat.certified{background:
+  radial-gradient(circle,rgba(255,255,255,.28) 0 1px,transparent 1.5px) 0 0/24px 24px,
+  linear-gradient(160deg,#0F2C55,#081428)}
+
+html[data-christmas-theme="dark"] .step-card,html[data-christmas-theme="dark"] .info-card,html[data-christmas-theme="dark"] .highlight-card,
+html[data-christmas-theme="dark"] .about-step,html[data-christmas-theme="dark"] .instructor-perk-card,html[data-christmas-theme="dark"] .module-card,
+html[data-christmas-theme="dark"] .learn-card,html[data-christmas-theme="dark"] .about-centre{border-color:var(--d-border-2)}
+html[data-christmas-theme="dark"] .step-card::after,html[data-christmas-theme="dark"] .info-card::after,
+html[data-christmas-theme="dark"] .instructor-perk-card::after,html[data-christmas-theme="dark"] .about-step::after{background-image:url("svg/snowflake-white.svg");opacity:.32}
+
+/* course / blog cards */
+html[data-christmas-theme="dark"] .course,html[data-christmas-theme="dark"] .course-tile,html[data-christmas-theme="dark"] .blog-card{
+  background:linear-gradient(180deg,#1C304A,#16263D 46%);border:1px solid var(--d-border-2)}
+html[data-christmas-theme="dark"] .c-cat,html[data-christmas-theme="dark"] .course-tile-cat,html[data-christmas-theme="dark"] .blog-card-cat{
+  background:rgba(37,99,235,.16);color:#BFD3FF;border-color:rgba(127,168,255,.35)}
+html[data-christmas-theme="dark"] .c-cat::before,html[data-christmas-theme="dark"] .course-tile-cat::before,html[data-christmas-theme="dark"] .blog-card-cat::before{background-image:url("svg/snowflake-white.svg")}
+html[data-christmas-theme="dark"] .c-btn{background:#22406A;color:#fff}
+html[data-christmas-theme="dark"] .c-btn:hover{background:var(--x-red)}
+html[data-christmas-theme="dark"] .c-num{color:#5FD3A2}
+
+/* filter chips / tabs */
+html[data-christmas-theme="dark"] .cf-chip,html[data-christmas-theme="dark"] .category-filter-pill,
+html[data-christmas-theme="dark"] .faq-category-tab,html[data-christmas-theme="dark"] .pill-btn{background:var(--d-card);border-color:var(--d-border-2);color:var(--d-text2)}
+html[data-christmas-theme="dark"] .cf-chip:hover,html[data-christmas-theme="dark"] .category-filter-pill:hover,
+html[data-christmas-theme="dark"] .faq-category-tab:hover,html[data-christmas-theme="dark"] .pill-btn:hover{background:var(--d-elev);border-color:rgba(229,184,75,.5);color:#fff}
+html[data-christmas-theme="dark"] .cf-chip.on,html[data-christmas-theme="dark"] .category-filter-pill.active,
+html[data-christmas-theme="dark"] .faq-category-tab.active,html[data-christmas-theme="dark"] .pill-btn.active{background:linear-gradient(160deg,#2563EB,#1A47B8);border-color:#2563EB;color:#fff}
+html[data-christmas-theme="dark"] .car-btn{background:var(--d-card);color:#fff;border-color:var(--d-border-2)}
+html[data-christmas-theme="dark"] .car-btn.is-fill{background:#2563EB;border-color:#2563EB}
+
+/* category paths */
+html[data-christmas-theme="dark"] .cat-wrap{background:
+    url("svg/snowflake-white.svg") right 28px top 26px/64px no-repeat,
+    linear-gradient(170deg,#16263D,#101D32)!important;border:1px solid var(--d-border-2)}
+html[data-christmas-theme="dark"] .cat-wrap::before{opacity:.06}
+html[data-christmas-theme="dark"] .path{background:linear-gradient(160deg,#1C304A,#16263D);border-color:var(--d-border-2);color:var(--d-text)}
+html[data-christmas-theme="dark"] .path::after{background-image:url("svg/snowflake-white.svg");opacity:.14}
+html[data-christmas-theme="dark"] .path:hover{background:linear-gradient(160deg,#22406A,#132A4C)}
+html[data-christmas-theme="dark"] .path .n{color:#F27782}
+
+/* dark highlight band — deeper night */
+html[data-christmas-theme="dark"] .section.dark,html[data-christmas-theme="dark"] #highlights{
+  background:
+    radial-gradient(circle,rgba(255,255,255,.6) 0 1px,transparent 1.6px) 0 0/46px 46px,
+    radial-gradient(circle,rgba(255,255,255,.35) 0 1px,transparent 1.4px) 23px 17px/62px 62px,
+    radial-gradient(420px 260px at 86% 8%,rgba(246,217,138,.18),transparent 70%),
+    linear-gradient(170deg,#0F2747,#0B1D38 45%,#06101F)!important;
+  box-shadow:0 0 0 1px var(--d-border) inset}
+html[data-christmas-theme="dark"] .why .faq-img{box-shadow:0 0 0 6px #1C304A,0 0 0 7px rgba(229,184,75,.45),0 40px 60px -40px rgba(0,0,0,.9)}
+
+/* testimonials (content untouched) */
+html[data-christmas-theme="dark"] .tcard,html[data-christmas-theme="dark"] .testimonial-card{border-color:var(--d-border-2);color:var(--d-text2)}
+html[data-christmas-theme="dark"] .tcard:nth-child(even){background:linear-gradient(180deg,#1C304A,#182A44)}
+html[data-christmas-theme="dark"] .tcard:hover,html[data-christmas-theme="dark"] .testimonial-card:hover{box-shadow:0 8px 0 #050B16,0 0 0 2px var(--x-gold)}
+html[data-christmas-theme="dark"] .tcard .who img,html[data-christmas-theme="dark"] .h2-quote .who img{box-shadow:0 0 0 2px #16263D,0 0 0 4px var(--x-gold)}
+
+/* FAQ */
+html[data-christmas-theme="dark"] .acc details{border-color:var(--d-border-2);color:var(--d-text)}
+html[data-christmas-theme="dark"] .acc details:hover{box-shadow:0 0 0 3px rgba(37,99,235,.25)}
+html[data-christmas-theme="dark"] .acc details[open]{background:
+    radial-gradient(circle,rgba(255,255,255,.2) 0 1px,transparent 1.5px) 0 0/22px 22px,
+    linear-gradient(160deg,#1E3D69,#13284A);box-shadow:6px 6px 0 rgba(229,184,75,.85)}
+html[data-christmas-theme="dark"] .faq-item.active{background:linear-gradient(180deg,#1E3355,#16263D)}
+html[data-christmas-theme="dark"] .faq-item,html[data-christmas-theme="dark"] .faq-question,html[data-christmas-theme="dark"] .faq-answer{color:var(--d-text2)}
+html[data-christmas-theme="dark"] .faq-question{color:var(--d-text)}
+
+/* CTA / bands */
+html[data-christmas-theme="dark"] .cta{box-shadow:0 0 0 2px rgba(229,184,75,.9),0 40px 80px -40px rgba(0,0,0,.95),0 0 70px -20px rgba(37,99,235,.55)}
+
+/* forms */
+html[data-christmas-theme="dark"] input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]),
+html[data-christmas-theme="dark"] select,html[data-christmas-theme="dark"] textarea{
+  background-color:#0E1A2E;color:var(--d-text);border-color:rgba(148,163,184,.34)}
+html[data-christmas-theme="dark"] input::placeholder,html[data-christmas-theme="dark"] textarea::placeholder{color:#7D8CA3;opacity:1}
+html[data-christmas-theme="dark"] input:focus,html[data-christmas-theme="dark"] select:focus,html[data-christmas-theme="dark"] textarea:focus{border-color:#5B8DEF;box-shadow:0 0 0 3px rgba(37,99,235,.3)}
+html[data-christmas-theme="dark"] select option{background:#16263D;color:var(--d-text)}
+html[data-christmas-theme="dark"] input:-webkit-autofill{-webkit-text-fill-color:var(--d-text);-webkit-box-shadow:0 0 0 40px #0E1A2E inset}
+html[data-christmas-theme="dark"] label{color:var(--d-text2)}
+html[data-christmas-theme="dark"] .contact-form-card{box-shadow:8px 8px 0 rgba(229,184,75,.85)}
+
+/* tables */
+html[data-christmas-theme="dark"] table{color:var(--d-text2)}
+html[data-christmas-theme="dark"] th{background:var(--d-elev);color:var(--d-text)}
+html[data-christmas-theme="dark"] td,html[data-christmas-theme="dark"] th{border-color:var(--d-border-2)}
+html[data-christmas-theme="dark"] tbody tr:nth-child(even) td{background:rgba(148,163,184,.05)}
+
+/* blog article body */
+html[data-christmas-theme="dark"] .post-body,html[data-christmas-theme="dark"] .post-body p,html[data-christmas-theme="dark"] .post-body li{color:var(--d-text2)}
+html[data-christmas-theme="dark"] .post-body h2,html[data-christmas-theme="dark"] .post-body h3{color:var(--d-text)}
+html[data-christmas-theme="dark"] .post-body a{color:var(--d-link)}
+html[data-christmas-theme="dark"] code,html[data-christmas-theme="dark"] pre{background:#0B1628;color:#E2E8F0;border-color:var(--d-border-2)}
+html[data-christmas-theme="dark"] .announce code{background:var(--x-red);color:#fff}
+
+/* promo popup + cookie consent */
+html[data-christmas-theme="dark"] .promo-card{background:#16263D;color:var(--d-text);border-color:var(--d-border-2);box-shadow:8px 8px 0 rgba(229,184,75,.9),0 40px 80px -30px #000}
+html[data-christmas-theme="dark"] .promo-overlay,html[data-christmas-theme="dark"] .promo-backdrop{background:rgba(3,8,18,.72)}
+html[data-christmas-theme="dark"] .ck-cc{background:#16263D;border-color:var(--d-border-2);color:var(--d-text2);box-shadow:0 24px 60px -20px #000}
+html[data-christmas-theme="dark"] .ck-cc h4{color:var(--d-text)}
+html[data-christmas-theme="dark"] .ck-cc p{color:var(--d-muted)}
+html[data-christmas-theme="dark"] .ck-cc p a{color:var(--d-link)}
+html[data-christmas-theme="dark"] .ck-cc__ic{background:#1C304A}
+html[data-christmas-theme="dark"] .ck-cc__ic svg{color:#7FA8FF}
+html[data-christmas-theme="dark"] .ck-cc__rej{background:#1C304A;color:var(--d-text2)}
+html[data-christmas-theme="dark"] .ck-cc__rej:hover{background:#22406A}
+
+/* footer: one step deeper than the page so it still reads as a band */
+html[data-christmas-theme="dark"] footer{
+  background:
+    radial-gradient(circle,rgba(255,255,255,.55) 0 1px,transparent 1.6px) 0 0/48px 48px,
+    radial-gradient(circle,rgba(255,255,255,.3) 0 1px,transparent 1.4px) 24px 18px/70px 70px,
+    radial-gradient(600px 300px at 80% 0,rgba(37,99,235,.24),transparent 70%),
+    linear-gradient(180deg,#10233F,#0A1730 35%,#050B16);
+  box-shadow:0 0 0 1px var(--d-border) inset}
+
+/* mascot walker speech bubble etc. */
+html[data-christmas-theme="dark"] .ck-mascot-bubble,html[data-christmas-theme="dark"] .mascot-bubble{background:#16263D;color:var(--d-text);border-color:var(--d-border-2)}
+
+/* photos & logos keep their own colours (no filters); give light-background images a frame */
+html[data-christmas-theme="dark"] img[src*="certificate" i]{background:#fff;border-radius:8px}
+
+/* illustrations lit for the night: deeper ground shadow + faint moonlit rim; trees glow warmly */
+html[data-christmas-theme="dark"] .ckx-drop{filter:drop-shadow(0 12px 14px rgba(0,0,0,.55)) drop-shadow(0 0 1.5px rgba(220,235,255,.45))}
+html[data-christmas-theme="dark"] .ckx-drop[src*="tree"]{filter:drop-shadow(0 12px 14px rgba(0,0,0,.55)) drop-shadow(0 0 18px rgba(255,205,110,.28))}
+html[data-christmas-theme="dark"] .ckx-hero-ground,html[data-christmas-theme="dark"] .ckx-ih-ground,html[data-christmas-theme="dark"] .ckx-dark-ground{opacity:.9;filter:drop-shadow(0 -6px 12px rgba(150,190,255,.15))}

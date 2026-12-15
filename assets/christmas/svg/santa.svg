@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 330" role="img" aria-label="Santa Claus sitting on a pile of Christmas presents">
+<defs>
+  <radialGradient id="sCoat" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#E8484B"/><stop offset=".55" stop-color="#C62838"/><stop offset="1" stop-color="#8E1622"/></radialGradient>
+  <linearGradient id="sSleeve" x1="0" x2="1"><stop offset="0" stop-color="#D6343F"/><stop offset="1" stop-color="#9A1824"/></linearGradient>
+  <linearGradient id="sLeg" x1="0" x2="1"><stop offset="0" stop-color="#B71F2E"/><stop offset=".5" stop-color="#D43440"/><stop offset="1" stop-color="#8E1622"/></linearGradient>
+  <radialGradient id="sSkin" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#FFE0C9"/><stop offset=".7" stop-color="#F4C3A1"/><stop offset="1" stop-color="#E0A383"/></radialGradient>
+  <linearGradient id="sFur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE6F1"/></linearGradient>
+  <radialGradient id="sBeard" cx="45%" cy="25%" r="85%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".7" stop-color="#F1F5FA"/><stop offset="1" stop-color="#C9D6E6"/></radialGradient>
+  <linearGradient id="sBoot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A3D48"/><stop offset="1" stop-color="#111217"/></linearGradient>
+  <linearGradient id="sGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE7A3"/><stop offset=".45" stop-color="#E5B84B"/><stop offset="1" stop-color="#A97B1F"/></linearGradient>
+  <radialGradient id="sMitt" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#2E8A63"/><stop offset="1" stop-color="#0D4430"/></radialGradient>
+  <linearGradient id="sHat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E5464A"/><stop offset="1" stop-color="#9A1824"/></linearGradient>
+  <radialGradient id="sShadow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#102B4E" stop-opacity=".38"/><stop offset="1" stop-color="#102B4E" stop-opacity="0"/></radialGradient>
+  <!-- box faces -->
+  <linearGradient id="bRedF" x1="0" x2="1"><stop offset="0" stop-color="#D93644"/><stop offset="1" stop-color="#A91F2E"/></linearGradient>
+  <linearGradient id="bGrnF" x1="0" x2="1"><stop offset="0" stop-color="#1D7A57"/><stop offset="1" stop-color="#0F4B35"/></linearGradient>
+  <linearGradient id="bBluF" x1="0" x2="1"><stop offset="0" stop-color="#3D7EF5"/><stop offset="1" stop-color="#1C4CC2"/></linearGradient>
+  <linearGradient id="bSilver" x1="0" x2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#D9E2EC"/><stop offset="1" stop-color="#A9B8C9"/></linearGradient>
+</defs>
+
+<ellipse cx="150" cy="318" rx="146" ry="12" fill="url(#sShadow)"/>
+
+<!-- ===== lower red box ===== -->
+<polygon points="14,262 30,251 148,251 132,262" fill="#E8606A"/>
+<rect x="14" y="262" width="118" height="56" fill="url(#bRedF)"/>
+<polygon points="132,262 148,251 148,307 132,318" fill="#7E1420"/>
+<rect x="66" y="262" width="12" height="56" fill="url(#sGold)"/>
+<rect x="14" y="283" width="118" height="9" fill="url(#sGold)"/>
+<polygon points="132,283 148,272 148,281 132,292" fill="#A97B1F"/>
+<polygon points="66,262 78,262 94,251 82,251" fill="#F3D27A"/>
+<path d="M14 262 q8 -6 18 -2 q10 -6 20 0 q10 -5 18 0 q8 -4 16 -1 L30 251 Z" fill="#fff" opacity=".9"/>
+
+<!-- ===== lower green box ===== -->
+<polygon points="158,270 172,260 276,260 262,270" fill="#3A9A73"/>
+<rect x="158" y="270" width="104" height="48" fill="url(#bGrnF)"/>
+<polygon points="262,270 276,260 276,308 262,318" fill="#0A3627"/>
+<rect x="204" y="270" width="11" height="48" fill="url(#sGold)"/>
+<rect x="158" y="289" width="104" height="8" fill="url(#sGold)"/>
+<polygon points="262,289 276,279 276,287 262,297" fill="#A97B1F"/>
+<path d="M226 266 q8 -6 18 -1 q10 -5 18 0 q8 -3 14 -5 L262 270 Z" fill="#fff" opacity=".92"/>
+<!-- bow on green box -->
+<g transform="translate(244 262)">
+  <path d="M0 0 C-16 -14 -26 -2 -14 6 C-8 9 -3 4 0 0 Z" fill="url(#sGold)"/>
+  <path d="M0 0 C16 -14 26 -2 14 6 C8 9 3 4 0 0 Z" fill="url(#sGold)"/>
+  <circle r="4.2" fill="#C99A2E"/>
+</g>
+
+<!-- ===== small white gift, front right ===== -->
+<polygon points="236,294 244,288 292,288 284,294" fill="#FFFFFF"/>
+<rect x="236" y="294" width="48" height="26" rx="1.5" fill="#EEF3F9"/>
+<polygon points="284,294 292,288 292,314 284,320" fill="#C6D3E2"/>
+<rect x="256" y="294" width="7" height="26" fill="#C62838"/>
+<rect x="236" y="303" width="48" height="6" fill="#C62838"/>
+<polygon points="256,294 263,294 271,288 264,288" fill="#E05561"/>
+<g transform="translate(262 290)"><path d="M0 0 C-9 -9 -15 -1 -8 3 Z" fill="#C62838"/><path d="M0 0 C9 -9 15 -1 8 3 Z" fill="#C62838"/><circle r="2.6" fill="#8E1622"/></g>
+
+<!-- ===== seat box (blue, silver ribbon) ===== -->
+<polygon points="78,214 98,200 238,200 218,214" fill="#7AA7FF"/>
+<rect x="78" y="214" width="140" height="56" fill="url(#bBluF)"/>
+<polygon points="218,214 238,200 238,256 218,270" fill="#143A96"/>
+<rect x="140" y="214" width="14" height="56" fill="url(#bSilver)"/>
+<rect x="78" y="236" width="140" height="10" fill="url(#bSilver)"/>
+<polygon points="218,236 238,222 238,232 218,246" fill="#93A4B8"/>
+<rect x="78" y="214" width="140" height="56" fill="none" stroke="#0E2E7A" stroke-opacity=".25"/>
+
+<!-- ===== legs ===== -->
+<ellipse cx="116" cy="214" rx="22" ry="12" fill="#A51B2A"/>
+<ellipse cx="182" cy="214" rx="22" ry="12" fill="#A51B2A"/>
+<path d="M96 212 Q94 245 99 270 L131 270 Q136 245 137 212 Z" fill="url(#sLeg)"/>
+<path d="M161 212 Q162 245 167 270 L199 270 Q203 245 202 212 Z" fill="url(#sLeg)"/>
+<!-- boot cuffs -->
+<rect x="92" y="262" width="44" height="14" rx="7" fill="url(#sFur)"/>
+<rect x="161" y="262" width="44" height="14" rx="7" fill="url(#sFur)"/>
+<!-- boots -->
+<path d="M96 275 H134 V290 Q134 302 122 302 H86 Q76 302 76 294 Q76 286 88 285 L96 284 Z" fill="url(#sBoot)"/>
+<path d="M164 275 H202 V284 L210 285 Q222 286 222 294 Q222 302 212 302 H176 Q164 302 164 290 Z" fill="url(#sBoot)"/>
+<path d="M84 291 q10 -3 22 -2" stroke="#fff" stroke-opacity=".25" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<path d="M192 289 q12 -1 22 2" stroke="#fff" stroke-opacity=".25" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+
+<!-- ===== resting arm (left) — behind coat ===== -->
+<path d="M102 132 Q68 150 70 200 L96 204 Q94 168 114 148 Z" fill="url(#sSleeve)"/>
+
+<!-- ===== coat ===== -->
+<path d="M92 126 Q78 170 82 222 Q150 240 218 222 Q222 170 208 126 Q150 106 92 126 Z" fill="url(#sCoat)"/>
+<ellipse cx="118" cy="160" rx="16" ry="30" fill="#fff" opacity=".09"/>
+<!-- centre fur strip -->
+<rect x="141" y="150" width="18" height="78" rx="8" fill="url(#sFur)"/>
+<!-- belt -->
+<path d="M85 184 Q150 197 215 184 L216 201 Q150 214 84 201 Z" fill="#191A21"/>
+<path d="M88 187 Q150 199 212 187" stroke="#fff" stroke-opacity=".12" stroke-width="2" fill="none"/>
+<rect x="133" y="186" width="34" height="23" rx="4" fill="none" stroke="url(#sGold)" stroke-width="5"/>
+<rect x="147" y="191" width="6" height="13" rx="1.5" fill="url(#sGold)"/>
+<!-- hem -->
+<path d="M80 214 Q150 234 220 214 L221 230 Q150 252 79 230 Z" fill="url(#sFur)"/>
+<path d="M86 222 q10 4 18 2 M124 232 q10 3 20 1 M170 230 q10 1 18 -3" stroke="#C9D6E6" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+<!-- resting hand on knee -->
+<ellipse cx="84" cy="201" rx="16" ry="8.5" fill="url(#sFur)"/>
+<ellipse cx="88" cy="213" rx="13" ry="11" fill="url(#sMitt)"/>
+<ellipse cx="99" cy="209" rx="5" ry="6" fill="#145C42"/>
+
+<!-- ===== waving arm (right) ===== -->
+<path d="M200 132 Q234 118 244 82 L268 90 Q258 142 214 160 Z" fill="url(#sSleeve)"/>
+<ellipse cx="257" cy="86" rx="15" ry="8" transform="rotate(18 257 86)" fill="url(#sFur)"/>
+<ellipse cx="262" cy="69" rx="12" ry="15" transform="rotate(14 262 69)" fill="url(#sMitt)"/>
+<ellipse cx="250" cy="70" rx="5" ry="7" transform="rotate(-30 250 70)" fill="#1A6E4E"/>
+
+<!-- ===== head ===== -->
+<ellipse cx="150" cy="176" rx="38" ry="9" fill="#5E0C15" opacity=".35"/>
+<ellipse cx="119" cy="96" rx="7" ry="9" fill="#E8AE8C"/>
+<ellipse cx="181" cy="96" rx="7" ry="9" fill="#E8AE8C"/>
+<ellipse cx="150" cy="92" rx="31" ry="31" fill="url(#sSkin)"/>
+<!-- beard -->
+<path d="M116 96 Q104 132 120 160 Q134 186 150 188 Q166 186 180 160 Q196 132 184 96 Q172 122 150 122 Q128 122 116 96 Z" fill="url(#sBeard)"/>
+<g fill="#FFFFFF"><circle cx="120" cy="150" r="9"/><circle cx="180" cy="150" r="9"/><circle cx="134" cy="172" r="10"/><circle cx="166" cy="172" r="10"/><circle cx="150" cy="182" r="9"/><circle cx="113" cy="128" r="7"/><circle cx="187" cy="128" r="7"/></g>
+<path d="M128 148 q4 10 0 18 M150 150 q3 12 0 24 M172 148 q-4 10 0 18" stroke="#D3DEEA" stroke-width="2" fill="none" stroke-linecap="round"/>
+<!-- mouth + mustache -->
+<path d="M139 114 Q150 128 161 114 Q150 118 139 114 Z" fill="#8A2430"/>
+<path d="M144 119.5 Q150 124 156 119.5 Q150 121 144 119.5 Z" fill="#E2717C"/>
+<path d="M150 108 Q137 99 124 105 Q116 111 126 115 Q140 118 150 111 Q160 118 174 115 Q184 111 176 105 Q163 99 150 108 Z" fill="url(#sBeard)" stroke="#C9D6E6" stroke-width="1"/>
+<!-- cheeks, nose, eyes, brows -->
+<ellipse cx="130" cy="100" rx="8" ry="5.5" fill="#F08C8C" opacity=".55"/>
+<ellipse cx="170" cy="100" rx="8" ry="5.5" fill="#F08C8C" opacity=".55"/>
+<ellipse cx="150" cy="101" rx="7.5" ry="6.5" fill="#EBA088"/>
+<ellipse cx="148" cy="99" rx="2.4" ry="1.8" fill="#fff" opacity=".6"/>
+<ellipse cx="138" cy="88" rx="3.6" ry="4.2" fill="#2B1B17"/>
+<ellipse cx="162" cy="88" rx="3.6" ry="4.2" fill="#2B1B17"/>
+<circle cx="139.3" cy="86.6" r="1.3" fill="#fff"/>
+<circle cx="163.3" cy="86.6" r="1.3" fill="#fff"/>
+<path d="M129 80 Q137 74 145 79" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M155 79 Q163 74 171 80" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>
+
+<!-- ===== hat ===== -->
+<path d="M118 66 Q120 22 162 16 Q208 12 230 50 Q236 62 226 70 Q210 42 188 42 Q194 56 184 66 Z" fill="url(#sHat)"/>
+<path d="M134 52 Q150 26 176 22" stroke="#fff" stroke-opacity=".18" stroke-width="5" fill="none" stroke-linecap="round"/>
+<rect x="112" y="58" width="76" height="22" rx="11" fill="url(#sFur)"/>
+<path d="M118 66 q8 -3 16 0 q8 3 16 0 q8 -3 16 0 q8 3 16 0" stroke="#C9D6E6" stroke-width="1.6" fill="none"/>
+<circle cx="228" cy="74" r="13" fill="url(#sFur)"/>
+<circle cx="224" cy="70" r="4" fill="#fff"/>
+</svg>
