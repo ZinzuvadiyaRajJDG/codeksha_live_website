@@ -54,6 +54,17 @@ function ck_xmas_active(?int $now = null): bool
     return true;
 }
 
+/** True when the current URL is listed in config 'exclude_paths' (that page keeps the original design). */
+function ck_xmas_excluded(): bool
+{
+    $path = (string) parse_url((string) ($_SERVER['REQUEST_URI'] ?? '/'), PHP_URL_PATH);
+    $norm = static fn (string $p): string => strtolower(rtrim(preg_replace('/\.php$/i', '', $p), '/'));
+    foreach ((array) (ck_xmas_config()['exclude_paths'] ?? []) as $ex) {
+        if ($norm($path) === $norm((string) $ex)) return true;
+    }
+    return false;
+}
+
 /** Cache-busted URL for a file under /assets/christmas/. */
 function ck_xmas_asset(string $file): string
 {
@@ -71,7 +82,7 @@ function ck_xmas_asset(string $file): string
  */
 function ck_xmas_head(array $sheets = ['loc', 'home2', 'inner']): void
 {
-    if (!ck_xmas_active()) return;
+    if (ck_xmas_excluded() || !ck_xmas_active()) return;
     $c       = ck_xmas_config();
     $preview = !empty($c['allow_preview_param']) && strtolower((string) ($_GET['xmas'] ?? '')) === 'on';
     $to      = ck_xmas_ts((string) $c['expires_at']);
