@@ -41,7 +41,7 @@ return [
 
     // Pages that never get the theme (always the original light design).
     // Path as in the browser address bar; trailing slash optional.
-    'exclude_paths' => ['/walk-in-enquiry/'],
+    'exclude_paths' => ['/walk-in-enquiry/', '/college-internship-enquiry/'],
 
     // Preview helper for checking the site: add ?xmas=off (or ?xmas=on) to any URL.
     // Only changes what that one request shows; set to false to ignore the parameter.

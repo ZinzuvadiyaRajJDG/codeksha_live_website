@@ -4,6 +4,7 @@ require_login();
 require __DIR__ . '/inc/stats.php';
 $db = admin_db();
 require __DIR__ . '/inc/callstatus.php';   // $CALL, $canEdit, ck_call_* helpers
+require_once __DIR__ . '/../inc/internship.php';   // ck_intern_money() for internship rows
 ck_call_handle($db, $CALL, $canEdit);
 
 /* ---- actions (workflow) ---- */
@@ -31,7 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             admin_log('submission_delete', '#' . implode(',#', $ids));
         }
         $back = (string) ($_POST['back'] ?? '');
-        if (!preg_match('#^/admin/(submissions|walkins)\.php(\?[^\s]*)?$#', $back)) $back = '/admin/submissions.php';
+        if (!preg_match('#^/admin/(submissions|walkins|internships)\.php(\?[^\s]*)?$#', $back)) $back = '/admin/submissions.php';
         $back = rtrim(preg_replace('/([?&])deleted=\d+&?/', '$1', $back), '?&');   // drop an earlier flash param
         header('Location: ' . $back . (str_contains($back, '?') ? '&' : '?') . 'deleted=' . count($ids));
         exit;
@@ -62,7 +63,7 @@ if (isset($_GET['id'])) {
     <?php if (isset($_GET['ok'])): ?><div class="flash ok"><?= h($flash ?: 'Saved.') ?></div><?php endif; ?>
     <div class="grid-2">
       <?php
-        $typeLabel = ['contact' => 'Contact', 'instructor' => 'Instructor', 'demo' => 'Free demo class', 'popup' => 'Promo popup callback', 'enquiry' => 'Course enquiry', 'walkin' => 'Walk-in inquiry'][$row['form_type']] ?? ucfirst($row['form_type']);
+        $typeLabel = ['contact' => 'Contact', 'instructor' => 'Instructor', 'demo' => 'Free demo class', 'popup' => 'Promo popup callback', 'enquiry' => 'Course enquiry', 'walkin' => 'Walk-in inquiry', 'internship' => 'College internship'][$row['form_type']] ?? ucfirst($row['form_type']);
         $isDemo = $row['form_type'] === 'demo';
       ?>
       <div class="panel"><div class="panel-head"><h2><?= h($typeLabel) ?> submission</h2>
@@ -71,7 +72,13 @@ if (isset($_GET['id'])) {
           <dt>Name</dt><dd><?= h($row['name'] ?: '—') ?></dd>
           <dt>Email</dt><dd><?php if ($row['email']): ?><a href="mailto:<?= h($row['email']) ?>"><?= h($row['email']) ?></a><?php else: ?>—<?php endif; ?></dd>
           <dt>Phone</dt><dd><?php if ($row['phone']): ?><a href="tel:<?= h(preg_replace('/[^\d+]/', '', $row['phone'])) ?>"><?= h($row['phone']) ?></a><?php else: ?>—<?php endif; ?></dd>
-          <?php if ($row['field1']): ?><dt><?= ($isDemo || in_array($row['form_type'], ['enquiry', 'walkin'], true)) ? 'Course' : ($row['form_type'] === 'popup' ? 'Promo code' : 'Subject') ?></dt><dd><?= h($row['field1']) ?></dd><?php endif; ?>
+          <?php if ($row['form_type'] === 'internship'): $ix = json_decode((string) $row['extra_json'], true) ?: []; ?>
+            <dt>Mode</dt><dd><?= h($row['field2'] ?: '—') ?><?= isset($ix['fee_monthly']) ? ' &middot; ' . h(ck_intern_money((int) $ix['fee_monthly'])) . ' / month' : '' ?></dd>
+            <dt>Domain</dt><dd><?= h($row['field1'] ?: '—') ?></dd>
+            <?php foreach (['college' => 'College', 'branch' => 'Branch / specialization', 'semester' => 'Current semester', 'start_year' => 'College starting year', 'end_year' => 'College ending year'] as $k => $lbl): ?>
+              <dt><?= h($lbl) ?></dt><dd><?= h($ix[$k] ?? '—') ?></dd>
+            <?php endforeach; ?>
+          <?php elseif ($row['field1']): ?><dt><?= ($isDemo || in_array($row['form_type'], ['enquiry', 'walkin'], true)) ? 'Course' : ($row['form_type'] === 'popup' ? 'Promo code' : 'Subject') ?></dt><dd><?= h($row['field1']) ?></dd><?php endif; ?>
           <?php if ($row['form_type'] === 'walkin'): ?>
             <dt>Interested in</dt><dd><?= h($row['field2'] ?: '—') ?></dd>
             <?php $labels = ['status' => 'Currently', 'qualification' => 'Qualification / college', 'goal' => 'Goal', 'start' => 'Plans to start', 'batch' => 'Preferred batch', 'city' => 'City / area', 'source' => 'Heard about us via'];
@@ -80,7 +87,7 @@ if (isset($_GET['id'])) {
             <?php endforeach; ?>
           <?php endif; ?>
           <?php if ($isDemo): ?><dt>Preferred time</dt><dd><?= h($row['field2'] ?: 'Any time') ?></dd><?php endif; ?>
-          <?php if ($row['message'] || !in_array($row['form_type'], ['popup', 'enquiry'], true)): ?>
+          <?php if ($row['message'] || !in_array($row['form_type'], ['popup', 'enquiry', 'internship'], true)): ?>
           <dt><?= $isDemo ? 'Notes' : 'Message' ?></dt><dd style="white-space:pre-wrap"><?= h($row['message'] ?: '—') ?></dd>
           <?php endif; ?>
           <dt>Received (IST)</dt><dd><?= h(fmt_ist($row['created_at'])) ?> &nbsp;<span class="tag"><?= h(fmt_ago($row['created_at'])) ?></span></dd>
@@ -138,7 +145,7 @@ $per = 30;
 $type = q_str('ftype', 32);
 $call = q_str('call', 16);
 $search = q_str('q');
-$w = ["form_type<>'walkin'"]; $args = [];   // walk-in enquiries live in their own tab (walkins.php)
+$w = ["form_type NOT IN ('walkin','internship')"]; $args = [];   // walk-in + internship enquiries live in their own tabs (walkins.php, internships.php)
 if ($type !== '')   { $w[] = 'form_type=?'; $args[] = $type; }
 ck_call_where($call, $CALL, $w, $args);
 if ($search !== '') { $w[] = '(name LIKE ? OR email LIKE ? OR phone LIKE ? OR message LIKE ?)'; array_push($args, "%$search%", "%$search%", "%$search%", "%$search%"); }
@@ -154,7 +161,7 @@ $rows->execute($args);
 $rows = $rows->fetchAll();
 
 $counts = [];
-foreach ($db->query("SELECT COALESCE(JSON_UNQUOTE(JSON_EXTRACT(extra_json,'$.call_status')),'none') s, COUNT(*) c FROM form_submissions WHERE form_type<>'walkin' GROUP BY s") as $r) $counts[$r['s']] = $r['c'];
+foreach ($db->query("SELECT COALESCE(JSON_UNQUOTE(JSON_EXTRACT(extra_json,'$.call_status')),'none') s, COUNT(*) c FROM form_submissions WHERE form_type NOT IN ('walkin','internship') GROUP BY s") as $r) $counts[$r['s']] = $r['c'];
 
 $PAGE_TITLE = 'Form Submissions';
 $ACTIVE = 'submissions';

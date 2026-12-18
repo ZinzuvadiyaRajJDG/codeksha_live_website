@@ -72,6 +72,16 @@ status workflow (new / read / replied / spam) + private notes. Demo
 bookings store the chosen course in `field1` and the preferred time slot in
 `field2`; the dashboard shows a **Leads** panel counting each form type.
 
+**College internship enquiries** (`/college-internship-enquiry/`, `form_type = 'internship'`)
+use the same `form_submissions` table, so no migration is needed: `field1` = preferred
+domain, `field2` = mode label (Online / Offline Internship), and `extra_json` holds
+`mode`, `fee_monthly` (INR, set by the server from the mode), `fee_currency`, `college`,
+`branch`, `semester`, `start_year`, `end_year`. Modes, fees, domains, semesters and year
+ranges are defined once in `inc/internship.php`; change a fee there and the page, server
+check, alert email and admin tab all follow. These enquiries have their own admin tab
+(**College Internships**, `admin/internships.php`) and are left out of **Form Submissions**,
+the same way walk-in inquiries are.
+
 Bots and any IPs on the exclusion list are still recorded but hidden from
 every stat (tick **"include bots"** on any list page to see them).
 
@@ -87,6 +97,8 @@ every stat (tick **"include bots"** on any list page to see them).
 | **Page Views** | Per-page summary (views, unique, avg time, avg scroll) + raw log |
 | **Interactions** | All click/CTA/outbound/form events; most-clicked report |
 | **Form Submissions** | Inbox with search, status workflow, notes, per-submission detail |
+| **Walk-in Inquiries** | Answers from the office walk-in form, call status, details popup |
+| **College Internships** | Internship enquiries: mode + monthly fee, domain, college details, call status, CSV export |
 | **Live** | Auto-refreshing view of who is on the site right now + recent events |
 | **Settings** | Password change, data retention, IP exclusions, email alerts + SMTP, blocked IPs |
 | **Admin Users** | Add/disable/delete admins, roles (Admin vs read-only Viewer), password resets, activity log |
