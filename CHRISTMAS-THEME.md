@@ -35,6 +35,7 @@ Other switches in the same file (all only affect the theme while it is on):
 | `'interactive_ornaments' => false` | ornaments and bells become plain images (no buttons) |
 | `'animations' => false` | everything static |
 | `'snowflakes'` | snow particles on screen: desktop / mobile |
+| `'exclude_paths'` | pages that always keep the original light design. Currently `/walk-in-enquiry/` |
 
 Visitors can also pause snowfall and decorative motion with the round snowflake button
 (bottom left); the choice is remembered in their browser. Anyone with *reduced motion*
