@@ -238,7 +238,7 @@
           </div>
           <div class="faq-item">
             <button class="faq-question"><span>Do you provide internships in Rajkot?</span><i class="fa-solid fa-plus icon"></i></button>
-            <div class="faq-answer"><p>Yes. We offer internship certificates and live project exposure to help you gain practical experience that stands out.</p></div>
+            <div class="faq-answer"><p>Yes. We offer internship certificates and live project exposure to help you gain practical experience that stands out. College students can apply through our <a href="/college-internship-enquiry/">internship form</a> for an online or offline internship.</p></div>
           </div>
           <div class="faq-item">
             <button class="faq-question"><span>Which IT courses are most in demand in Rajkot?</span><i class="fa-solid fa-plus icon"></i></button>

@@ -1,16 +1,17 @@
 {
-  "last_run": "2026-12-14",
-  "run_number": 2,
+  "last_run": "2026-12-21",
+  "run_number": 3,
   "baseline_done": true,
-  "next_run": "2026-12-21",
+  "next_run": "2026-12-28",
   "tools": {
     "ahrefs": "available (Standard plan; ~33k/200k API-key units used before run)",
     "ahrefs_project_codeksha": 10358329,
     "gsc_via_ahrefs": "NO DATA - GSC not connected to the Ahrefs project",
     "ga4": "not available in this environment",
     "google_business_profile": "not available",
-    "live_web_fetch": "blocked by network policy (codeksha.com and all competitor domains)",
-    "task_platform": "Asana/Notion/Monday failed to connect - using automation/task-tracker.md"
+    "live_web_fetch": "codeksha.com + 3 of 4 competitors reachable this run; ittrainingrajkot.com returns 406 without a browser User-Agent, 200 with one",
+    "task_platform": "Asana/Notion/Monday failed to connect - using automation/task-tracker.md",
+    "ga4_gsc": "read via Google Sheet (latest WEEKLY_7D still 2026-12-05..11, refreshed 2026-12-14)"
   },
   "baseline_metrics_2026-12-10_IN": {
     "codeksha.com": {
@@ -72,13 +73,12 @@
   "committed": true,
   "pushed": true,
   "next_priorities": [
-    "T-001 spam URLs (owner action, Critical)",
-    "T7 Node.js interview questions blog",
-    "T9 React claim",
-    "T8 SEO/DM interview blog",
-    "re-check competitor pages when network allows"
+    "GA4: mark generate_lead/phone_click/whatsapp_click as key events and confirm GTM tags (owner, GA4/GTM admin)",
+    "T9 React claim (owner decision)",
+    "Blog: practical projects / tech comparison category next (no interview posts)",
+    "Re-read GSC when a new WEEKLY_7D period lands"
   ],
-  "branch": "claude/sweet-cray-bq6erm",
+  "branch": "claude/sweet-cray-sj63xf",
   "run_1_merged": "PR #1 merged into main (4f9bd6e)",
   "gsc_ga4_note": "GSC_Weekly period 2026-12-05..11 (same as last run); no new period yet. GA4 not read this run.",
   "modified_files_run2": [
@@ -87,5 +87,16 @@
     "blog.php",
     "course/frontend-development.php",
     "automation/*"
-  ]
+  ],
+  "cycle": "2026-12-21..2026-12-27",
+  "blogs_this_cycle": 1,
+  "run3_changes": [
+    "blog/career-after-bca-it-paths-and-skills.php (new, Career, proposed 2026-12-24)",
+    "Images/blog/live/career-after-bca-it-paths-and-skills.webp (new)",
+    "blog.php card",
+    "inc/partials/site-footer.php: College Internship link (page was orphaned)",
+    "college-internship-enquiry.php: title/OG/description retargeted to internship in Rajkot for BCA/MCA/IT students",
+    "it-training-rajkot.php: internship FAQ links to the form"
+  ],
+  "t001_status": "All spam URLs return a real 404 on live; none in sitemap; no matching files in repo. Residual: legacy indexed URLs, owner to check GSC Security Issues/Manual Actions and request removals"
 }

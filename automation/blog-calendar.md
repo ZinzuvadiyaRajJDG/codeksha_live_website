@@ -10,3 +10,4 @@ Publishing requires the owner to push or deploy (no CMS scheduler). Dates are **
 | 2026-12-25 (proposed) | /blog/node-js-interview-questions/ | node js interview questions (14k, KD 8) | — | Planned (T7) |
 
 Featured images are generated locally (1200×630 WebP, same code-window style as the existing interview posts).
+| 2026-12-24 | /blog/career-after-bca-it-paths-and-skills/ | career after bca (200/mo, KD 0) | bca career options, internship for bca students | Ready for My Review (T15) |

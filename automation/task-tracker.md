@@ -64,3 +64,10 @@ Statuses: Backlog · In Progress · Ready for My Review · Blocked · Needs Appr
 | T11 | Placement / career-support page | Needs Approval | TOPS job-fest/hire pages growing; requires verified Codeksha placement facts — do not invent |
 | T12 | Verify competitor page UX (forms, WhatsApp, demo offers, trust signals) | Medium | Blocked on run 1 by network policy |
 | T13 | Ask the owner to allow codeksha.com + competitor domains in the session network, or use the Chrome browser tool, so live pages can be audited | Medium | Tooling |
+
+## Run 3 additions (2026-12-21)
+| ID | Task | Status |
+|---|---|---|
+| T14 | Link the orphaned internship page (footer, FAQ) and retarget its title | Ready for My Review |
+| T15 | Blog: Career after BCA | Ready for My Review (proposed 2026-12-24) |
+| T16 | GA4: mark generate_lead, phone_click, whatsapp_click as key events and verify the GTM tags | Owner action |

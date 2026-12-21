@@ -17,3 +17,9 @@ QA method: PHP built-in server with a router that mimics the course/blog rewrite
 ## Run 2 — 2026-12-14
 - Added `blog/html-interview-questions.php` (47 Q&As), featured image, blog card, link from Frontend course page. QA: php -l, local render 200, JSON-LD valid.
 - Not done: competitor re-check (network blocked in run 1; not retried), GA4 (unavailable), T-001 needs owner.
+
+## Run 3 - 2026-12-21
+- New blog `blog/career-after-bca-it-paths-and-skills.php` (Career category, 5-path comparison table, FAQ schema) plus a custom featured image and a card in `blog.php`. Proposed publish 2026-12-24.
+- `college-internship-enquiry.php` was linked from nowhere (sitemap only). Added a footer link (all pages), retargeted title/OG/description to "Internship in Rajkot for BCA, MCA & IT Students", and linked it from the internship FAQ on `it-training-rajkot.php`.
+- QA: php -l on all changed files, local render 200, JSON-LD parses, no horizontal overflow at 390px, no page errors, sitemap auto-includes the new URLs, all internal links resolve. External CDNs are blocked in the sandbox, so fonts/icons were not visually checked.
+- Live checks: spam URLs return 404; events.js is served live (GTM-P83GZKCT). GA4 still shows 0 key events, so the remaining step is GA4/GTM admin (owner).

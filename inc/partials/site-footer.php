@@ -21,7 +21,7 @@
           </div>
           <div>
             <h4>Quick links</h4>
-            <ul><li><a href="/about-us/">About Codeksha</a></li><li><a href="/courses/">All Courses</a></li><li><a href="/gallery/">Gallery</a></li><li><a href="/blog/">Blog</a></li></ul>
+            <ul><li><a href="/about-us/">About Codeksha</a></li><li><a href="/courses/">All Courses</a></li><li><a href="/gallery/">Gallery</a></li><li><a href="/blog/">Blog</a></li><li><a href="/college-internship-enquiry/">College Internship</a></li></ul>
           </div>
           <div>
             <h4>Get in touch</h4>
