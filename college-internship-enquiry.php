@@ -18,7 +18,7 @@ $modeIcon = [
 ];
 $modeLabels = array_map(static fn($m) => $m['label'], $modes);
 $url  = 'https://codeksha.com/college-internship-enquiry/';
-$desc = 'Internship form for college students. Do an online or offline internship with Codeksha, Rajkot: work on real projects in full stack, digital marketing, SEO, UI/UX or AI, and get a certificate for your resume.';
+$desc = 'Internship in Rajkot for BCA, MCA and other college students. Do an online or offline internship with Codeksha: work on real projects in full stack, digital marketing, SEO, UI/UX or AI, and get a certificate for your resume.';
 $ok   = '<div class="wk-act"><button type="button" class="wk-btn pri" data-ok>OK <i class="fa-solid fa-check"></i></button><span class="wk-hintkey">press <kbd>Enter</kbd></span></div>';
 $qh   = '<div class="wk-qh"><span class="wk-qn"><b class="wk-n"></b><i class="fa-solid fa-arrow-right"></i></span><h2></h2></div>';
 ?>
@@ -27,20 +27,20 @@ $qh   = '<div class="wk-qh"><span class="wk-qn"><b class="wk-n"></b><i class="fa
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Internship Form for College Students | Online &amp; Offline Internship in Rajkot | Codeksha</title>
+    <title>Internship in Rajkot for BCA, MCA &amp; IT Students | Online &amp; Offline | Codeksha</title>
     <meta name="description" content="<?= $h($desc) ?>" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="<?= $url ?>" />
     <meta name="theme-color" content="#1766FF" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Codeksha" />
-    <meta property="og:title" content="Internship Form for College Students | Codeksha Rajkot" />
+    <meta property="og:title" content="Internship in Rajkot for BCA, MCA &amp; IT Students | Codeksha" />
     <meta property="og:description" content="<?= $h($desc) ?>" />
     <meta property="og:url" content="<?= $url ?>" />
     <meta property="og:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
     <meta property="og:locale" content="en_IN" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Internship Form for College Students | Codeksha Rajkot" />
+    <meta name="twitter:title" content="Internship in Rajkot for BCA, MCA &amp; IT Students | Codeksha" />
     <meta name="twitter:description" content="<?= $h($desc) ?>" />
     <meta name="twitter:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
 
@@ -52,7 +52,7 @@ $qh   = '<div class="wk-qh"><span class="wk-qn"><b class="wk-n"></b><i class="fa
         '@graph' => [
             [
                 '@type' => 'WebPage', '@id' => $url . '#webpage', 'url' => $url,
-                'name' => 'Internship Form for College Students | Codeksha', 'description' => $desc, 'inLanguage' => 'en-IN',
+                'name' => 'Internship in Rajkot for BCA, MCA & IT Students | Codeksha', 'description' => $desc, 'inLanguage' => 'en-IN',
                 'isPartOf' => ['@type' => 'WebSite', 'name' => 'Codeksha', 'url' => 'https://codeksha.com/'],
                 'breadcrumb' => ['@id' => $url . '#breadcrumb'],
             ],
