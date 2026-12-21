@@ -21,7 +21,7 @@
           </div>
           <div>
             <h4>Quick links</h4>
-            <ul><li><a href="/about-us/">About Codeksha</a></li><li><a href="/courses/">All Courses</a></li><li><a href="/gallery/">Gallery</a></li><li><a href="/blog/">Blog</a></li><li><a href="/college-internship-enquiry/">College Internship</a></li><li><a href="/compare/">Compare Institutes</a></li></ul>
+            <ul><li><a href="/about-us/">About Codeksha</a></li><li><a href="/courses/">All Courses</a></li><li><a href="/gallery/">Gallery</a></li><li><a href="/blog/">Blog</a></li><li><a href="/college-internship-enquiry/">College Internship</a></li></ul>
           </div>
           <div>
             <h4>Get in touch</h4>
@@ -39,6 +39,16 @@
             <?php foreach ($CK_LOC as $ck_k => $ck_r): ?>
             <li><a href="/<?= $ck_h($ck_k) ?>/"><?= $ck_h($CK_FOCUS[$ck_r['focus']]['h1'] . ' for Students from ' . $ck_r['name']) ?></a></li>
             <?php endforeach; ?>
+          </ul>
+        </div>
+        <?php require_once __DIR__ . '/../compare-data.php'; ?>
+        <div class="foot-towns foot-compare">
+          <h4>Compare Codeksha with other Rajkot institutes</h4>
+          <ul>
+            <?php foreach ($CMP as $ck_cs => $ck_cd): ?>
+            <li><a href="/compare/<?= $ck_h($ck_cs) ?>/">Codeksha vs <?= $ck_h($ck_cd['name']) ?></a></li>
+            <?php endforeach; ?>
+            <li><a href="/compare/">All comparisons</a></li>
           </ul>
         </div>
         <div class="giant" aria-hidden="true">Codeksha<span>.</span></div>
