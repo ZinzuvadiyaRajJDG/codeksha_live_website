@@ -66,7 +66,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$locked) {
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/admin.css"></head><body>
 <div class="login-wrap"><form class="login-card" method="post" autocomplete="off">
-  <img src="/Images/Codeksha-Logo.png" alt="Codeksha">
+  <img src="/Images/logo/dark_logo_footer.png" alt="Codeksha">
   <h1>Admin sign in</h1>
   <p class="sub">Codeksha website control panel</p>
   <?php if ($notice): ?><div class="flash ok"><?= h($notice) ?></div><?php endif; ?>

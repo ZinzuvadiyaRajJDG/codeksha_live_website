@@ -100,7 +100,7 @@ $faqs[] = ['Can I pay in installments?', 'Installment plans are available for ce
 $ldBlocks = [
     [
         '@context' => 'https://schema.org', '@type' => 'EducationalOrganization', 'name' => 'Codeksha', 'url' => $BASE . '/',
-        'logo' => $BASE . '/Images/Codeksha-Logo.png', 'email' => 'info@codeksha.com', 'telephone' => '+91-6355559016',
+        'logo' => $BASE . '/Images/logo/dark_logo.png', 'email' => 'info@codeksha.com', 'telephone' => '+91-6355559016',
         'address' => ['@type' => 'PostalAddress', 'streetAddress' => 'A-1110, RK Iconic, Near Sheetal Park, 150 Feet Ring Rd', 'addressLocality' => 'Rajkot', 'addressRegion' => 'Gujarat', 'postalCode' => '360006', 'addressCountry' => 'IN'],
     ],
     [

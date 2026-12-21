@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="/Images/fevicon.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Codeksha">
 <meta property="og:title" content="<?= e($title) ?>"><meta property="og:description" content="<?= e($desc) ?>">
-<meta property="og:url" content="<?= e($BASE . $path) ?>"><meta property="og:image" content="<?= e($BASE) ?>/Images/Codeksha-Logo.png"><meta property="og:locale" content="en_IN">
+<meta property="og:url" content="<?= e($BASE . $path) ?>"><meta property="og:image" content="<?= e($BASE) ?>/Images/logo/dark_logo.png"><meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="<?= e($title) ?>"><meta name="twitter:description" content="<?= e($desc) ?>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,7 +31,7 @@
 <header class="top" id="top">
   <div class="wrap">
     <nav class="nav" aria-label="Main">
-      <a href="/" class="logo" aria-label="Codeksha home"><img src="/assets/loc/img/codeksha-logo.png" alt="Codeksha" width="102" height="40"></a>
+      <a href="/" class="logo" aria-label="Codeksha home"><img class="logo-light-bg" src="/Images/logo/dark_logo.png" alt="Codeksha" width="159" height="40"><img class="logo-dark-bg" src="/Images/logo/light_logo.png" alt="" aria-hidden="true" width="159" height="40"></a>
       <ul class="nav-links">
         <li><a href="/">Home</a></li>
         <li><a href="/about-us/">About Us</a></li>
@@ -680,7 +680,7 @@ $highlights = [
   <div class="wrap foot">
     <div class="foot-top">
       <div class="foot-brand">
-        <span class="logo-chip"><img src="/assets/loc/img/codeksha-logo.png" alt="Codeksha" width="112" height="44"></span>
+        <span class="logo-chip"><img src="/Images/logo/light_logo.png" alt="Codeksha" width="159" height="40"></span>
         <p>Project-based IT training in Rajkot, taught by developers who work on real client projects.</p>
         <div class="socials">
           <a href="https://www.instagram.com/codeksha_official" target="_blank" rel="noopener" aria-label="Codeksha on Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.7a5.1 5.1 0 100 10.2 5.1 5.1 0 000-10.2zm0 8.4a3.3 3.3 0 110-6.6 3.3 3.3 0 010 6.6zm5.3-9.8a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4z"/></svg></a>

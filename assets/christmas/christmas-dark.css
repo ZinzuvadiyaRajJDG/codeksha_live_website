@@ -88,7 +88,8 @@ html[data-christmas-theme="dark"] .burger{background:#1C304A;color:#fff;box-shad
 html[data-christmas-theme="dark"] .burger span,html[data-christmas-theme="dark"] .burger i{background:#fff}
 html[data-christmas-theme="dark"] .mobile-menu{background:linear-gradient(170deg,#13243F,#0A1528);border-color:rgba(229,184,75,.4)}
 html[data-christmas-theme="dark"] .mobile-menu a{color:var(--d-text)}
-html[data-christmas-theme="dark"] .logo img{filter:drop-shadow(0 0 10px rgba(37,99,235,.35)) brightness(1.18)}
+html[data-christmas-theme="dark"] .logo .logo-light-bg{display:none}
+html[data-christmas-theme="dark"] .logo .logo-dark-bg{display:inline-block}
 
 /* ==========================================================================
    BUTTONS

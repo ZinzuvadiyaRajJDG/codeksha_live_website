@@ -17,12 +17,12 @@
     <meta property="og:title" content="IT Courses in Rajkot | Codeksha Course Catalog" />
     <meta property="og:description" content="Browse all IT courses in Rajkot at Codeksha: full stack, frontend, backend, WordPress, digital marketing, AI and more, in live classes." />
     <meta property="og:url" content="https://codeksha.com/courses/" />
-    <meta property="og:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta property="og:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
     <meta property="og:locale" content="en_IN" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="IT Courses in Rajkot | Codeksha Course Catalog" />
     <meta name="twitter:description" content="Browse all IT courses in Rajkot at Codeksha: full stack, frontend, backend, WordPress, digital marketing, AI and more, in live classes." />
-    <meta name="twitter:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta name="twitter:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
 
     <?php require __DIR__ . '/inc/partials/head.php'; ?>
 

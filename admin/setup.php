@@ -37,7 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/admin.css"></head><body>
 <div class="login-wrap"><form class="login-card" method="post">
-  <img src="/Images/Codeksha-Logo.png" alt="Codeksha">
+  <img src="/Images/logo/dark_logo_footer.png" alt="Codeksha">
   <h1>Create admin account</h1>
   <p class="sub">This one-time page is only available until the first account exists.</p>
   <?php if ($err): ?><div class="flash err"><?= h($err) ?></div><?php endif; ?>

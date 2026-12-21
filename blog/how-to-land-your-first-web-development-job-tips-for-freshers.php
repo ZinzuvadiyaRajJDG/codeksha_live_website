@@ -14,12 +14,12 @@
     <meta property="og:title" content="How to Land Your First Web Development Job: Tips for Freshers" />
     <meta property="og:description" content="Honest advice for freshers on landing a first web development job: what employers value beyond knowing how to code." />
     <meta property="og:url" content="https://codeksha.com/blog/how-to-land-your-first-web-development-job-tips-for-freshers/" />
-    <meta property="og:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta property="og:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
     <meta property="og:locale" content="en_IN" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="How to Land Your First Web Development Job: Tips for Freshers" />
     <meta name="twitter:description" content="Honest advice for freshers on landing a first web development job: what employers value beyond knowing how to code." />
-    <meta name="twitter:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta name="twitter:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
 
     <?php require __DIR__ . '/../inc/partials/head.php'; ?>
 
@@ -42,7 +42,7 @@
       "description": "Practical, honest advice for freshers trying to land their first web development job - what actually matters to employers beyond just knowing how to code.",
       "datePublished": "2025-11-22",
       "author": { "@type": "Organization", "name": "Codeksha" },
-      "publisher": { "@type": "Organization", "name": "Codeksha", "logo": { "@type": "ImageObject", "url": "https://codeksha.com/Images/Codeksha-Logo.png" } },
+      "publisher": { "@type": "Organization", "name": "Codeksha", "logo": { "@type": "ImageObject", "url": "https://codeksha.com/Images/logo/dark_logo.png" } },
       "mainEntityOfPage": "https://codeksha.com/blog/how-to-land-your-first-web-development-job-tips-for-freshers/"
     }
     </script>

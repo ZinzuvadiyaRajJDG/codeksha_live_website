@@ -56,7 +56,7 @@ $cur = $ACTIVE ?? '';
 <div class="layout">
   <aside class="sidebar" id="sidebar">
     <div class="sb-brand">
-      <img src="/Images/Codeksha-Logo.png" alt="Codeksha" height="28">
+      <img src="/Images/logo/dark_logo.png" alt="Codeksha" height="28">
       <span>Admin</span>
     </div>
     <nav class="sb-nav">

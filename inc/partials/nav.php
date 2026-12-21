@@ -25,7 +25,7 @@ $ck_nav = [
     <header class="top" id="top">
       <div class="wrap">
         <nav class="nav" aria-label="Main">
-          <a href="/" class="logo" aria-label="Codeksha home"><img src="/assets/loc/img/codeksha-logo.png" alt="Codeksha" width="102" height="40"></a>
+          <a href="/" class="logo" aria-label="Codeksha home"><img class="logo-light-bg" src="/Images/logo/dark_logo.png" alt="Codeksha" width="159" height="40"><img class="logo-dark-bg" src="/Images/logo/light_logo.png" alt="" aria-hidden="true" width="159" height="40"></a>
           <ul class="nav-links">
 <?php foreach ($ck_nav as $ck_k => [$ck_href, $ck_label]): ?>
             <li><a href="<?= $ck_href ?>"<?= $ck_k === $ck_active ? ' aria-current="page"' : '' ?>><?= $ck_label ?></a></li>

@@ -14,12 +14,12 @@
     <meta property="og:title" content="How to Build a Strong Foundation in Web Development: A Beginner's Guide" />
     <meta property="og:description" content="A practical, step-by-step guide to building a genuinely solid foundation in web development, for absolute beginners." />
     <meta property="og:url" content="https://codeksha.com/blog/how-to-build-a-strong-foundation-in-web-development-a-beginners-guide/" />
-    <meta property="og:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta property="og:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
     <meta property="og:locale" content="en_IN" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="How to Build a Strong Foundation in Web Development: A Beginner's Guide" />
     <meta name="twitter:description" content="A practical, step-by-step guide to building a genuinely solid foundation in web development, for absolute beginners." />
-    <meta name="twitter:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta name="twitter:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
 
     <?php require __DIR__ . '/../inc/partials/head.php'; ?>
 
@@ -42,7 +42,7 @@
       "description": "A practical, step-by-step guide to building a genuinely solid foundation in web development, for absolute beginners.",
       "datePublished": "2025-11-12",
       "author": { "@type": "Organization", "name": "Codeksha" },
-      "publisher": { "@type": "Organization", "name": "Codeksha", "logo": { "@type": "ImageObject", "url": "https://codeksha.com/Images/Codeksha-Logo.png" } },
+      "publisher": { "@type": "Organization", "name": "Codeksha", "logo": { "@type": "ImageObject", "url": "https://codeksha.com/Images/logo/dark_logo.png" } },
       "mainEntityOfPage": "https://codeksha.com/blog/how-to-build-a-strong-foundation-in-web-development-a-beginners-guide/"
     }
     </script>

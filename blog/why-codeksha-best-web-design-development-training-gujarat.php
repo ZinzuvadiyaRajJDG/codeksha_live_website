@@ -14,12 +14,12 @@
     <meta property="og:title" content="Web Design &amp; Development Training in Gujarat | Codeksha" />
     <meta property="og:description" content="Why students across Gujarat choose Codeksha for web design and development training: developer-led teaching and real projects." />
     <meta property="og:url" content="https://codeksha.com/blog/why-codeksha-best-web-design-development-training-gujarat/" />
-    <meta property="og:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta property="og:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
     <meta property="og:locale" content="en_IN" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Web Design &amp; Development Training in Gujarat | Codeksha" />
     <meta name="twitter:description" content="Why students across Gujarat choose Codeksha for web design and development training: developer-led teaching and real projects." />
-    <meta name="twitter:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta name="twitter:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
 
     <?php require __DIR__ . '/../inc/partials/head.php'; ?>
 
@@ -42,7 +42,7 @@
       "description": "What makes Codeksha's web design and development training distinct for students across Gujarat - developer-led teaching and real project work.",
       "datePublished": "2025-12-08",
       "author": { "@type": "Organization", "name": "Codeksha" },
-      "publisher": { "@type": "Organization", "name": "Codeksha", "logo": { "@type": "ImageObject", "url": "https://codeksha.com/Images/Codeksha-Logo.png" } },
+      "publisher": { "@type": "Organization", "name": "Codeksha", "logo": { "@type": "ImageObject", "url": "https://codeksha.com/Images/logo/dark_logo.png" } },
       "mainEntityOfPage": "https://codeksha.com/blog/why-codeksha-best-web-design-development-training-gujarat/"
     }
     </script>

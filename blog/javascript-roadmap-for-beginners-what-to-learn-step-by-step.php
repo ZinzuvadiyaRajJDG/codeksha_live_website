@@ -14,12 +14,12 @@
     <meta property="og:title" content="JavaScript Roadmap for Beginners: Step-by-Step Guide" />
     <meta property="og:description" content="Follow this JavaScript roadmap for beginners: what to learn first, in what order, and how to build your first real projects." />
     <meta property="og:url" content="https://codeksha.com/blog/javascript-roadmap-for-beginners-what-to-learn-step-by-step/" />
-    <meta property="og:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta property="og:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
     <meta property="og:locale" content="en_IN" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="JavaScript Roadmap for Beginners: Step-by-Step Guide" />
     <meta name="twitter:description" content="Follow this JavaScript roadmap for beginners: what to learn first, in what order, and how to build your first real projects." />
-    <meta name="twitter:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta name="twitter:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
 
     <?php require __DIR__ . '/../inc/partials/head.php'; ?>
 
@@ -42,7 +42,7 @@
       "description": "A practical JavaScript roadmap for beginners - what to learn first, in what order, and which mistakes to avoid, from the basics to your first real project.",
       "datePublished": "2026-09-23",
       "author": { "@type": "Organization", "name": "Codeksha" },
-      "publisher": { "@type": "Organization", "name": "Codeksha", "logo": { "@type": "ImageObject", "url": "https://codeksha.com/Images/Codeksha-Logo.png" } },
+      "publisher": { "@type": "Organization", "name": "Codeksha", "logo": { "@type": "ImageObject", "url": "https://codeksha.com/Images/logo/dark_logo.png" } },
       "mainEntityOfPage": "https://codeksha.com/blog/javascript-roadmap-for-beginners-what-to-learn-step-by-step/"
     }
     </script>

@@ -14,12 +14,12 @@
     <meta property="og:title" content="The Story of PHP: From a Personal Tool to Powering Most of the Web" />
     <meta property="og:description" content="The history of PHP, from Rasmus Lerdorf's Personal Home Page Tools to millions of websites today, and why it is still worth learning." />
     <meta property="og:url" content="https://codeksha.com/blog/story-of-php/" />
-    <meta property="og:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta property="og:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
     <meta property="og:locale" content="en_IN" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="The Story of PHP: From a Personal Tool to Powering Most of the Web" />
     <meta name="twitter:description" content="The history of PHP, from Rasmus Lerdorf's Personal Home Page Tools to millions of websites today, and why it is still worth learning." />
-    <meta name="twitter:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta name="twitter:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
 
     <?php require __DIR__ . '/../inc/partials/head.php'; ?>
 
@@ -42,7 +42,7 @@
       "description": "The history of PHP - from Rasmus Lerdorf's Personal Home Page Tools to the language behind millions of websites today - and why it's still worth learning.",
       "datePublished": "2025-11-08",
       "author": { "@type": "Organization", "name": "Codeksha" },
-      "publisher": { "@type": "Organization", "name": "Codeksha", "logo": { "@type": "ImageObject", "url": "https://codeksha.com/Images/Codeksha-Logo.png" } },
+      "publisher": { "@type": "Organization", "name": "Codeksha", "logo": { "@type": "ImageObject", "url": "https://codeksha.com/Images/logo/dark_logo.png" } },
       "mainEntityOfPage": "https://codeksha.com/blog/story-of-php/"
     }
     </script>

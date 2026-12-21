@@ -14,12 +14,12 @@
     <meta property="og:title" content="IT & Web Development Course Training in Rajkot" />
     <meta property="og:description" content="A guide to IT and web development course training in Rajkot: what is covered, how classroom training works and how to choose." />
     <meta property="og:url" content="https://codeksha.com/blog/it-web-development-course-training-rajkot/" />
-    <meta property="og:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta property="og:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
     <meta property="og:locale" content="en_IN" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="IT & Web Development Course Training in Rajkot" />
     <meta name="twitter:description" content="A guide to IT and web development course training in Rajkot: what is covered, how classroom training works and how to choose." />
-    <meta name="twitter:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta name="twitter:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
 
     <?php require __DIR__ . '/../inc/partials/head.php'; ?>
 
@@ -42,7 +42,7 @@
       "description": "A guide to IT and web development course training in Rajkot - what's covered, how classroom training works, and how to choose the right course.",
       "datePublished": "2025-12-10",
       "author": { "@type": "Organization", "name": "Codeksha" },
-      "publisher": { "@type": "Organization", "name": "Codeksha", "logo": { "@type": "ImageObject", "url": "https://codeksha.com/Images/Codeksha-Logo.png" } },
+      "publisher": { "@type": "Organization", "name": "Codeksha", "logo": { "@type": "ImageObject", "url": "https://codeksha.com/Images/logo/dark_logo.png" } },
       "mainEntityOfPage": "https://codeksha.com/blog/it-web-development-course-training-rajkot/"
     }
     </script>

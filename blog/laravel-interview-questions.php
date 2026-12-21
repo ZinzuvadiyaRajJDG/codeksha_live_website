@@ -70,7 +70,7 @@
     "name": "Codeksha",
     "logo": {
       "@type": "ImageObject",
-      "url": "https://codeksha.com/Images/Codeksha-Logo.png"
+      "url": "https://codeksha.com/Images/logo/dark_logo.png"
     }
   },
   "mainEntityOfPage": "https://codeksha.com/blog/laravel-interview-questions/",

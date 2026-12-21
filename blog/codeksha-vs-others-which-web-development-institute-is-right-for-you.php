@@ -14,12 +14,12 @@
     <meta property="og:title" content="Codeksha vs. Other Institutes: Which Web Development Training Is Right for You?" />
     <meta property="og:description" content="An honest look at what sets Codeksha's web development training in Rajkot apart, so you can decide what fits your learning style." />
     <meta property="og:url" content="https://codeksha.com/blog/codeksha-vs-others-which-web-development-institute-is-right-for-you/" />
-    <meta property="og:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta property="og:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
     <meta property="og:locale" content="en_IN" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Codeksha vs. Other Institutes: Which Web Development Training Is Right for You?" />
     <meta name="twitter:description" content="An honest look at what sets Codeksha's web development training in Rajkot apart, so you can decide what fits your learning style." />
-    <meta name="twitter:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta name="twitter:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
 
     <?php require __DIR__ . '/../inc/partials/head.php'; ?>
 
@@ -42,7 +42,7 @@
       "description": "An honest look at what distinguishes Codeksha's approach to web development training in Rajkot, to help you decide what fits your learning style.",
       "datePublished": "2025-12-04",
       "author": { "@type": "Organization", "name": "Codeksha" },
-      "publisher": { "@type": "Organization", "name": "Codeksha", "logo": { "@type": "ImageObject", "url": "https://codeksha.com/Images/Codeksha-Logo.png" } },
+      "publisher": { "@type": "Organization", "name": "Codeksha", "logo": { "@type": "ImageObject", "url": "https://codeksha.com/Images/logo/dark_logo.png" } },
       "mainEntityOfPage": "https://codeksha.com/blog/codeksha-vs-others-which-web-development-institute-is-right-for-you/"
     }
     </script>

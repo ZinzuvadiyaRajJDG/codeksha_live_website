@@ -194,7 +194,7 @@ $opts = static function (string $name, array $items, string $type = 'radio') use
 <?php require __DIR__ . '/inc/partials/gtm-body.php'; ?>
     <header class="wk-top">
       <div class="wk-top-in">
-        <a href="/" aria-label="Codeksha home"><img src="/assets/loc/img/codeksha-logo.png" alt="Codeksha" width="102" height="40"></a>
+        <a href="/" aria-label="Codeksha home"><img src="/Images/logo/dark_logo.png" alt="Codeksha" width="159" height="40"></a>
         <span class="wk-top-sp"></span>
         <span class="wk-count" id="wkCount" aria-live="polite"></span>
         <button type="button" class="wk-back" id="wkBack" hidden aria-label="Go back one question"><i class="fa-solid fa-arrow-up"></i> Back</button>

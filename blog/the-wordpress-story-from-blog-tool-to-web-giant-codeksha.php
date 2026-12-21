@@ -14,12 +14,12 @@
     <meta property="og:title" content="The WordPress Story: From Blog Tool to Web Giant" />
     <meta property="og:description" content="How WordPress grew from a 2003 blogging tool into the CMS behind a huge share of the web, and what that means if you are learning it." />
     <meta property="og:url" content="https://codeksha.com/blog/the-wordpress-story-from-blog-tool-to-web-giant-codeksha/" />
-    <meta property="og:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta property="og:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
     <meta property="og:locale" content="en_IN" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="The WordPress Story: From Blog Tool to Web Giant" />
     <meta name="twitter:description" content="How WordPress grew from a 2003 blogging tool into the CMS behind a huge share of the web, and what that means if you are learning it." />
-    <meta name="twitter:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta name="twitter:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
 
     <?php require __DIR__ . '/../inc/partials/head.php'; ?>
 
@@ -42,7 +42,7 @@
       "description": "How WordPress grew from a simple blogging tool in 2003 into the CMS behind a huge share of the web - and what that means for anyone learning it today.",
       "datePublished": "2025-11-10",
       "author": { "@type": "Organization", "name": "Codeksha" },
-      "publisher": { "@type": "Organization", "name": "Codeksha", "logo": { "@type": "ImageObject", "url": "https://codeksha.com/Images/Codeksha-Logo.png" } },
+      "publisher": { "@type": "Organization", "name": "Codeksha", "logo": { "@type": "ImageObject", "url": "https://codeksha.com/Images/logo/dark_logo.png" } },
       "mainEntityOfPage": "https://codeksha.com/blog/the-wordpress-story-from-blog-tool-to-web-giant-codeksha/"
     }
     </script>

@@ -14,12 +14,12 @@
     <meta property="og:title" content="Freelance Web Development: How to Get Started and Succeed" />
     <meta property="og:description" content="A practical, realistic guide to starting a freelance web development career - from your first client to sustainable, repeat business." />
     <meta property="og:url" content="https://codeksha.com/blog/freelance-web-development-how-to-get-started-and-succeed/" />
-    <meta property="og:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta property="og:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
     <meta property="og:locale" content="en_IN" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Freelance Web Development: How to Get Started and Succeed" />
     <meta name="twitter:description" content="A practical, realistic guide to starting a freelance web development career - from your first client to sustainable, repeat business." />
-    <meta name="twitter:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta name="twitter:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
 
     <?php require __DIR__ . '/../inc/partials/head.php'; ?>
 
@@ -42,7 +42,7 @@
       "description": "A practical, realistic guide to starting a freelance web development career - from your first client to sustainable, repeat business.",
       "datePublished": "2025-11-24",
       "author": { "@type": "Organization", "name": "Codeksha" },
-      "publisher": { "@type": "Organization", "name": "Codeksha", "logo": { "@type": "ImageObject", "url": "https://codeksha.com/Images/Codeksha-Logo.png" } },
+      "publisher": { "@type": "Organization", "name": "Codeksha", "logo": { "@type": "ImageObject", "url": "https://codeksha.com/Images/logo/dark_logo.png" } },
       "mainEntityOfPage": "https://codeksha.com/blog/freelance-web-development-how-to-get-started-and-succeed/"
     }
     </script>

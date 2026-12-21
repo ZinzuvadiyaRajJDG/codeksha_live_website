@@ -14,12 +14,12 @@
     <meta property="og:title" content="How to Choose an IT Training Institute in Rajkot: A Practical Checklist" />
     <meta property="og:description" content="A practical checklist for choosing an IT training institute in Rajkot: what really matters when picking where to learn web development." />
     <meta property="og:url" content="https://codeksha.com/blog/how-to-choose-the-best-it-training-institute-in-rajkot/" />
-    <meta property="og:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta property="og:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
     <meta property="og:locale" content="en_IN" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="How to Choose an IT Training Institute in Rajkot: A Practical Checklist" />
     <meta name="twitter:description" content="A practical checklist for choosing an IT training institute in Rajkot: what really matters when picking where to learn web development." />
-    <meta name="twitter:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta name="twitter:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
 
     <?php require __DIR__ . '/../inc/partials/head.php'; ?>
 
@@ -42,7 +42,7 @@
       "description": "A practical, honest checklist for evaluating IT training institutes in Rajkot - what actually matters when choosing where to learn web development.",
       "datePublished": "2025-12-02",
       "author": { "@type": "Organization", "name": "Codeksha" },
-      "publisher": { "@type": "Organization", "name": "Codeksha", "logo": { "@type": "ImageObject", "url": "https://codeksha.com/Images/Codeksha-Logo.png" } },
+      "publisher": { "@type": "Organization", "name": "Codeksha", "logo": { "@type": "ImageObject", "url": "https://codeksha.com/Images/logo/dark_logo.png" } },
       "mainEntityOfPage": "https://codeksha.com/blog/how-to-choose-the-best-it-training-institute-in-rajkot/"
     }
     </script>

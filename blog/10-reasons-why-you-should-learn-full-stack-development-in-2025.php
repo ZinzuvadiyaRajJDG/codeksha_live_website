@@ -14,12 +14,12 @@
     <meta property="og:title" content="10 Reasons Why You Should Learn Full Stack Development" />
     <meta property="og:description" content="Ten reasons to learn full stack development: career flexibility, freelancing and building real products. See why it is worth your time." />
     <meta property="og:url" content="https://codeksha.com/blog/10-reasons-why-you-should-learn-full-stack-development-in-2025/" />
-    <meta property="og:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta property="og:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
     <meta property="og:locale" content="en_IN" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="10 Reasons Why You Should Learn Full Stack Development" />
     <meta name="twitter:description" content="Ten reasons to learn full stack development: career flexibility, freelancing and building real products. See why it is worth your time." />
-    <meta name="twitter:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta name="twitter:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
 
     <?php require __DIR__ . '/../inc/partials/head.php'; ?>
 
@@ -42,7 +42,7 @@
       "description": "Ten practical reasons full stack development remains one of the most valuable skills to learn - for career flexibility, freelancing, and building real products.",
       "datePublished": "2025-11-14",
       "author": { "@type": "Organization", "name": "Codeksha" },
-      "publisher": { "@type": "Organization", "name": "Codeksha", "logo": { "@type": "ImageObject", "url": "https://codeksha.com/Images/Codeksha-Logo.png" } },
+      "publisher": { "@type": "Organization", "name": "Codeksha", "logo": { "@type": "ImageObject", "url": "https://codeksha.com/Images/logo/dark_logo.png" } },
       "mainEntityOfPage": "https://codeksha.com/blog/10-reasons-why-you-should-learn-full-stack-development-in-2025/"
     }
     </script>

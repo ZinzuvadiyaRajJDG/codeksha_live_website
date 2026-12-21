@@ -19,12 +19,12 @@
     <meta property="og:title" content="About Codeksha | IT Training Institute in Rajkot" />
     <meta property="og:description" content="Codeksha is a developer-led IT training institute in Rajkot. Learn web development, digital marketing and AI." />
     <meta property="og:url" content="https://codeksha.com/about-us/" />
-    <meta property="og:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta property="og:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
     <meta property="og:locale" content="en_IN" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="About Codeksha | IT Training Institute in Rajkot" />
     <meta name="twitter:description" content="Codeksha is a developer-led IT training institute in Rajkot. Learn web development, digital marketing and AI." />
-    <meta name="twitter:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta name="twitter:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
 
     <?php require __DIR__ . '/inc/partials/head.php'; ?>
 
@@ -47,8 +47,8 @@
       "alternateName": "Codeksha IT Training Institute",
       "slogan": "Where code meets siksha",
       "url": "https://codeksha.com/",
-      "logo": "https://codeksha.com/Images/Codeksha-Logo.png",
-      "image": "https://codeksha.com/Images/Codeksha-Logo.png",
+      "logo": "https://codeksha.com/Images/logo/dark_logo.png",
+      "image": "https://codeksha.com/Images/logo/dark_logo.png",
       "description": "Codeksha is a developer-led IT and web development training institute in Rajkot, Gujarat, offering classroom, project-based courses in full stack development, frontend, backend, WordPress, digital marketing & SEO and AI & automation.",
       "email": "info@codeksha.com",
       "telephone": "+91-6355559016",
@@ -88,7 +88,7 @@
       "@type": "AboutPage",
       "name": "About Codeksha",
       "url": "https://codeksha.com/about-us/",
-      "primaryImageOfPage": "https://codeksha.com/Images/Codeksha-Logo.png",
+      "primaryImageOfPage": "https://codeksha.com/Images/logo/dark_logo.png",
       "mainEntity": { "@id": "https://codeksha.com/#organization" }
     }
     </script>

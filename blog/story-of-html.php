@@ -14,12 +14,12 @@
     <meta property="og:title" content="The Story of HTML: From Simple Documents to the Backbone of the Web" />
     <meta property="og:description" content="The history of HTML, from Tim Berners-Lee's original proposal to HTML5, and why it still matters if you are learning web development." />
     <meta property="og:url" content="https://codeksha.com/blog/story-of-html/" />
-    <meta property="og:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta property="og:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
     <meta property="og:locale" content="en_IN" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="The Story of HTML: From Simple Documents to the Backbone of the Web" />
     <meta name="twitter:description" content="The history of HTML, from Tim Berners-Lee's original proposal to HTML5, and why it still matters if you are learning web development." />
-    <meta name="twitter:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta name="twitter:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
 
     <?php require __DIR__ . '/../inc/partials/head.php'; ?>
 
@@ -42,7 +42,7 @@
       "description": "The history of HTML - from Tim Berners-Lee's original proposal to HTML5 - and why it still matters for anyone learning web development today.",
       "datePublished": "2025-11-04",
       "author": { "@type": "Organization", "name": "Codeksha" },
-      "publisher": { "@type": "Organization", "name": "Codeksha", "logo": { "@type": "ImageObject", "url": "https://codeksha.com/Images/Codeksha-Logo.png" } },
+      "publisher": { "@type": "Organization", "name": "Codeksha", "logo": { "@type": "ImageObject", "url": "https://codeksha.com/Images/logo/dark_logo.png" } },
       "mainEntityOfPage": "https://codeksha.com/blog/story-of-html/"
     }
     </script>
