@@ -17,12 +17,12 @@
     <meta property="og:title" content="Blog | Codeksha - Web Development & IT Training Insights" />
     <meta property="og:description" content="Articles on web development, IT training in Rajkot and careers from Codeksha, covering HTML, CSS, JavaScript, PHP, frameworks and more." />
     <meta property="og:url" content="https://codeksha.com/blog/" />
-    <meta property="og:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta property="og:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
     <meta property="og:locale" content="en_IN" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Blog | Codeksha - Web Development & IT Training Insights" />
     <meta name="twitter:description" content="Articles on web development, IT training in Rajkot and careers from Codeksha, covering HTML, CSS, JavaScript, PHP, frameworks and more." />
-    <meta name="twitter:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta name="twitter:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
 
     <?php require __DIR__ . '/inc/partials/head.php'; ?>
 

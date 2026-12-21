@@ -112,7 +112,7 @@ table.data td.wrap{white-space:normal;max-width:360px}
 /* ---- login ---- */
 .login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);padding:20px}
 .login-card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:34px 32px;width:100%;max-width:380px}
-.login-card img{height:30px;margin-bottom:6px}
+.login-card img{height:64px;width:auto;margin-bottom:8px}
 .login-card h1{font-size:20px;margin-bottom:4px}
 .login-card p.sub{color:var(--muted);font-size:13.5px;margin:0 0 22px}
 .login-card .field{margin-bottom:14px;display:flex;flex-direction:column;gap:6px}

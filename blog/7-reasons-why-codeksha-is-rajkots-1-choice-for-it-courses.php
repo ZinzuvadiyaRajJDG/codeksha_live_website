@@ -14,12 +14,12 @@
     <meta property="og:title" content="Why Choose Codeksha for IT Courses in Rajkot? 7 Reasons" />
     <meta property="og:description" content="Seven reasons students choose Codeksha for IT courses in Rajkot: developer-led teaching, real projects and classroom-based learning." />
     <meta property="og:url" content="https://codeksha.com/blog/7-reasons-why-codeksha-is-rajkots-1-choice-for-it-courses/" />
-    <meta property="og:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta property="og:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
     <meta property="og:locale" content="en_IN" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Why Choose Codeksha for IT Courses in Rajkot? 7 Reasons" />
     <meta name="twitter:description" content="Seven reasons students choose Codeksha for IT courses in Rajkot: developer-led teaching, real projects and classroom-based learning." />
-    <meta name="twitter:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta name="twitter:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
 
     <?php require __DIR__ . '/../inc/partials/head.php'; ?>
 
@@ -42,7 +42,7 @@
       "description": "Seven genuine, specific reasons students choose Codeksha for IT training in Rajkot - developer-led teaching, real projects, and classroom-based learning.",
       "datePublished": "2025-12-06",
       "author": { "@type": "Organization", "name": "Codeksha" },
-      "publisher": { "@type": "Organization", "name": "Codeksha", "logo": { "@type": "ImageObject", "url": "https://codeksha.com/Images/Codeksha-Logo.png" } },
+      "publisher": { "@type": "Organization", "name": "Codeksha", "logo": { "@type": "ImageObject", "url": "https://codeksha.com/Images/logo/dark_logo.png" } },
       "mainEntityOfPage": "https://codeksha.com/blog/7-reasons-why-codeksha-is-rajkots-1-choice-for-it-courses/"
     }
     </script>

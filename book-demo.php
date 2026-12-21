@@ -17,12 +17,12 @@
     <meta property="og:title" content="Book a Free Demo Class in Rajkot | Codeksha" />
     <meta property="og:description" content="Book a free demo class at Codeksha in Rajkot. Sit in on a real session, meet the instructor and see how our project-based courses work." />
     <meta property="og:url" content="https://codeksha.com/book-demo/" />
-    <meta property="og:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta property="og:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
     <meta property="og:locale" content="en_IN" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Book a Free Demo Class in Rajkot | Codeksha" />
     <meta name="twitter:description" content="Book a free demo class at Codeksha in Rajkot. Sit in on a real session, meet the instructor and see how our project-based courses work." />
-    <meta name="twitter:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta name="twitter:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
 
     <?php require __DIR__ . '/inc/partials/head.php'; ?>
 

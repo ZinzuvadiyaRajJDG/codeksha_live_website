@@ -37,12 +37,12 @@ $qh   = '<div class="wk-qh"><span class="wk-qn"><b class="wk-n"></b><i class="fa
     <meta property="og:title" content="Internship in Rajkot for BCA, MCA &amp; IT Students | Codeksha" />
     <meta property="og:description" content="<?= $h($desc) ?>" />
     <meta property="og:url" content="<?= $url ?>" />
-    <meta property="og:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta property="og:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
     <meta property="og:locale" content="en_IN" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Internship in Rajkot for BCA, MCA &amp; IT Students | Codeksha" />
     <meta name="twitter:description" content="<?= $h($desc) ?>" />
-    <meta name="twitter:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta name="twitter:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
 
     <?php require __DIR__ . '/inc/partials/head.php'; ?>
 
@@ -224,7 +224,7 @@ $qh   = '<div class="wk-qh"><span class="wk-qn"><b class="wk-n"></b><i class="fa
 <?php require __DIR__ . '/inc/partials/gtm-body.php'; ?>
     <header class="wk-top">
       <div class="wk-top-in">
-        <a href="/" aria-label="Codeksha home"><img src="/assets/loc/img/codeksha-logo.png" alt="Codeksha" width="102" height="40"></a>
+        <a href="/" aria-label="Codeksha home"><img src="/Images/logo/dark_logo.png" alt="Codeksha" width="159" height="40"></a>
         <span class="wk-top-sp"></span>
         <span class="wk-count" id="icCount" aria-live="polite"></span>
         <button type="button" class="wk-back" id="icBack" hidden aria-label="Go back one question"><i class="fa-solid fa-arrow-up"></i> Back</button>

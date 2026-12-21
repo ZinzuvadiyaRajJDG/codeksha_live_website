@@ -14,12 +14,12 @@
     <meta property="og:title" content="IT Training After 12th or Graduation in Rajkot: What to Consider" />
     <meta property="og:description" content="A practical guide for students in Rajkot deciding on IT training after 12th grade or graduation - what to evaluate before choosing a course." />
     <meta property="og:url" content="https://codeksha.com/blog/it-training-after-12th-or-graduation-rajkot/" />
-    <meta property="og:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta property="og:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
     <meta property="og:locale" content="en_IN" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="IT Training After 12th or Graduation in Rajkot: What to Consider" />
     <meta name="twitter:description" content="A practical guide for students in Rajkot deciding on IT training after 12th grade or graduation - what to evaluate before choosing a course." />
-    <meta name="twitter:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta name="twitter:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
 
     <?php require __DIR__ . '/../inc/partials/head.php'; ?>
 
@@ -42,7 +42,7 @@
       "description": "A practical guide for students in Rajkot deciding on IT training after 12th grade or graduation - what to evaluate before choosing a course.",
       "datePublished": "2025-12-18",
       "author": { "@type": "Organization", "name": "Codeksha" },
-      "publisher": { "@type": "Organization", "name": "Codeksha", "logo": { "@type": "ImageObject", "url": "https://codeksha.com/Images/Codeksha-Logo.png" } },
+      "publisher": { "@type": "Organization", "name": "Codeksha", "logo": { "@type": "ImageObject", "url": "https://codeksha.com/Images/logo/dark_logo.png" } },
       "mainEntityOfPage": "https://codeksha.com/blog/it-training-after-12th-or-graduation-rajkot/"
     }
     </script>

@@ -14,12 +14,12 @@
     <meta property="og:title" content="Importance of JavaScript: Why Every Developer Needs It" />
     <meta property="og:description" content="Understand the importance of JavaScript: why it runs the web, powers frontends and backends with Node.js, and why developers learn it." />
     <meta property="og:url" content="https://codeksha.com/blog/the-power-of-javascript-why-every-developer-needs-it/" />
-    <meta property="og:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta property="og:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
     <meta property="og:locale" content="en_IN" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Importance of JavaScript: Why Every Developer Needs It" />
     <meta name="twitter:description" content="Understand the importance of JavaScript: why it runs the web, powers frontends and backends with Node.js, and why developers learn it." />
-    <meta name="twitter:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta name="twitter:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
 
     <?php require __DIR__ . '/../inc/partials/head.php'; ?>
 
@@ -42,7 +42,7 @@
       "description": "Why JavaScript remains essential for every web developer - from interactive frontends to full backend systems with Node.js.",
       "datePublished": "2025-11-18",
       "author": { "@type": "Organization", "name": "Codeksha" },
-      "publisher": { "@type": "Organization", "name": "Codeksha", "logo": { "@type": "ImageObject", "url": "https://codeksha.com/Images/Codeksha-Logo.png" } },
+      "publisher": { "@type": "Organization", "name": "Codeksha", "logo": { "@type": "ImageObject", "url": "https://codeksha.com/Images/logo/dark_logo.png" } },
       "mainEntityOfPage": "https://codeksha.com/blog/the-power-of-javascript-why-every-developer-needs-it/"
     }
     </script>

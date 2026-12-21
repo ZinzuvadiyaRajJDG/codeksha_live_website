@@ -14,12 +14,12 @@
     <meta property="og:title" content="PHP & Backend Development Training in Rajkot" />
     <meta property="og:description" content="A guide to PHP and backend development training in Rajkot: what to look for in a course and how classes work at Codeksha." />
     <meta property="og:url" content="https://codeksha.com/blog/php-backend-training-rajkot/" />
-    <meta property="og:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta property="og:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
     <meta property="og:locale" content="en_IN" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="PHP & Backend Development Training in Rajkot" />
     <meta name="twitter:description" content="A guide to PHP and backend development training in Rajkot: what to look for in a course and how classes work at Codeksha." />
-    <meta name="twitter:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta name="twitter:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
 
     <?php require __DIR__ . '/../inc/partials/head.php'; ?>
 
@@ -42,7 +42,7 @@
       "description": "A guide to PHP and backend development training in Rajkot - what to look for in a course, and how classroom-based training works at Codeksha.",
       "datePublished": "2025-12-12",
       "author": { "@type": "Organization", "name": "Codeksha" },
-      "publisher": { "@type": "Organization", "name": "Codeksha", "logo": { "@type": "ImageObject", "url": "https://codeksha.com/Images/Codeksha-Logo.png" } },
+      "publisher": { "@type": "Organization", "name": "Codeksha", "logo": { "@type": "ImageObject", "url": "https://codeksha.com/Images/logo/dark_logo.png" } },
       "mainEntityOfPage": "https://codeksha.com/blog/php-backend-training-rajkot/"
     }
     </script>

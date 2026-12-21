@@ -14,12 +14,12 @@
     <meta property="og:title" content="Cloud Computing in Web Development: What to Know" />
     <meta property="og:description" content="See how cloud computing is changing web development: how apps are hosted, scaled and deployed, and what developers should know." />
     <meta property="og:url" content="https://codeksha.com/blog/how-cloud-computing-is-shaping-the-future-of-web-development/" />
-    <meta property="og:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta property="og:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
     <meta property="og:locale" content="en_IN" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Cloud Computing in Web Development: What to Know" />
     <meta name="twitter:description" content="See how cloud computing is changing web development: how apps are hosted, scaled and deployed, and what developers should know." />
-    <meta name="twitter:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta name="twitter:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
 
     <?php require __DIR__ . '/../inc/partials/head.php'; ?>
 
@@ -42,7 +42,7 @@
       "description": "How cloud platforms have changed how web applications are hosted, scaled and deployed - and what developers should understand about it.",
       "datePublished": "2025-11-28",
       "author": { "@type": "Organization", "name": "Codeksha" },
-      "publisher": { "@type": "Organization", "name": "Codeksha", "logo": { "@type": "ImageObject", "url": "https://codeksha.com/Images/Codeksha-Logo.png" } },
+      "publisher": { "@type": "Organization", "name": "Codeksha", "logo": { "@type": "ImageObject", "url": "https://codeksha.com/Images/logo/dark_logo.png" } },
       "mainEntityOfPage": "https://codeksha.com/blog/how-cloud-computing-is-shaping-the-future-of-web-development/"
     }
     </script>

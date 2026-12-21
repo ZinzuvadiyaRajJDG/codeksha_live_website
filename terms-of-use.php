@@ -17,12 +17,12 @@
     <meta property="og:title" content="Terms of Use | Codeksha Training Institute, Rajkot" />
     <meta property="og:description" content="Read the terms of use that govern access to Codeksha's website, offline IT training programs and other services in Rajkot." />
     <meta property="og:url" content="https://codeksha.com/terms-of-use/" />
-    <meta property="og:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta property="og:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
     <meta property="og:locale" content="en_IN" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Terms of Use | Codeksha Training Institute, Rajkot" />
     <meta name="twitter:description" content="Read the terms of use that govern access to Codeksha's website, offline IT training programs and other services in Rajkot." />
-    <meta name="twitter:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta name="twitter:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
 
     <?php require __DIR__ . '/inc/partials/head.php'; ?>
 

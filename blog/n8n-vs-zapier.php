@@ -14,12 +14,12 @@
     <meta property="og:title" content="n8n vs Zapier: Which Should You Learn in 2026?" />
     <meta property="og:description" content="n8n vs Zapier compared for learners: pricing, learning curve, AI features and which automation tool to learn in 2026." />
     <meta property="og:url" content="https://codeksha.com/blog/n8n-vs-zapier/" />
-    <meta property="og:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta property="og:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
     <meta property="og:locale" content="en_IN" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="n8n vs Zapier: Which Should You Learn in 2026?" />
     <meta name="twitter:description" content="n8n vs Zapier compared for learners: pricing, learning curve, AI features and which automation tool to learn in 2026." />
-    <meta name="twitter:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta name="twitter:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
 
     <?php require __DIR__ . '/../inc/partials/head.php'; ?>
 
@@ -42,7 +42,7 @@
       "description": "n8n vs Zapier compared for people deciding what to learn in 2026 - pricing, learning curve, AI capabilities, and which one actually makes sense for your goals.",
       "datePublished": "2026-09-30",
       "author": { "@type": "Organization", "name": "Codeksha" },
-      "publisher": { "@type": "Organization", "name": "Codeksha", "logo": { "@type": "ImageObject", "url": "https://codeksha.com/Images/Codeksha-Logo.png" } },
+      "publisher": { "@type": "Organization", "name": "Codeksha", "logo": { "@type": "ImageObject", "url": "https://codeksha.com/Images/logo/dark_logo.png" } },
       "mainEntityOfPage": "https://codeksha.com/blog/n8n-vs-zapier/"
     }
     </script>

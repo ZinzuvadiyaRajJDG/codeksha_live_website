@@ -14,12 +14,12 @@
     <meta property="og:title" content="Top 5 Web Development Frameworks You Should Learn" />
     <meta property="og:description" content="Compare the top web development frameworks worth learning, what each is best for, and how to choose the right one for your goals and career." />
     <meta property="og:url" content="https://codeksha.com/blog/the-top-5-web-development-frameworks-you-should-learn-in-2025/" />
-    <meta property="og:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta property="og:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
     <meta property="og:locale" content="en_IN" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Top 5 Web Development Frameworks You Should Learn" />
     <meta name="twitter:description" content="Compare the top web development frameworks worth learning, what each is best for, and how to choose the right one for your goals and career." />
-    <meta name="twitter:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta name="twitter:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
 
     <?php require __DIR__ . '/../inc/partials/head.php'; ?>
 
@@ -42,7 +42,7 @@
       "description": "A practical overview of five web development frameworks worth learning - what each is good for, and how to decide which fits your goals.",
       "datePublished": "2025-11-20",
       "author": { "@type": "Organization", "name": "Codeksha" },
-      "publisher": { "@type": "Organization", "name": "Codeksha", "logo": { "@type": "ImageObject", "url": "https://codeksha.com/Images/Codeksha-Logo.png" } },
+      "publisher": { "@type": "Organization", "name": "Codeksha", "logo": { "@type": "ImageObject", "url": "https://codeksha.com/Images/logo/dark_logo.png" } },
       "mainEntityOfPage": "https://codeksha.com/blog/the-top-5-web-development-frameworks-you-should-learn-in-2025/"
     }
     </script>

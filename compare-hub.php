@@ -50,12 +50,12 @@ $ld = [
     <meta property="og:title" content="<?= cmp_e($title) ?>" />
     <meta property="og:description" content="<?= cmp_e($desc) ?>" />
     <meta property="og:url" content="<?= cmp_e($url) ?>" />
-    <meta property="og:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta property="og:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
     <meta property="og:locale" content="en_IN" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="<?= cmp_e($title) ?>" />
     <meta name="twitter:description" content="<?= cmp_e($desc) ?>" />
-    <meta name="twitter:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta name="twitter:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
 
     <?php require __DIR__ . '/inc/partials/head.php'; ?>
     <link rel="stylesheet" href="/assets/compare.css?v=5" />

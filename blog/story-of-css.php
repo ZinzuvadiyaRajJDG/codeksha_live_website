@@ -14,12 +14,12 @@
     <meta property="og:title" content="History of CSS: How the Web Learned to Look Good" />
     <meta property="og:description" content="Explore the history of CSS, from Hakon Wium Lie's first proposal to Flexbox and Grid, and why knowing it helps you write better stylesheets." />
     <meta property="og:url" content="https://codeksha.com/blog/story-of-css/" />
-    <meta property="og:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta property="og:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
     <meta property="og:locale" content="en_IN" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="History of CSS: How the Web Learned to Look Good" />
     <meta name="twitter:description" content="Explore the history of CSS, from Hakon Wium Lie's first proposal to Flexbox and Grid, and why knowing it helps you write better stylesheets." />
-    <meta name="twitter:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta name="twitter:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
 
     <?php require __DIR__ . '/../inc/partials/head.php'; ?>
 
@@ -42,7 +42,7 @@
       "description": "The history of CSS - from Hakon Wium Lie's original proposal to modern Flexbox and Grid - and why understanding it helps you write better stylesheets.",
       "datePublished": "2025-11-06",
       "author": { "@type": "Organization", "name": "Codeksha" },
-      "publisher": { "@type": "Organization", "name": "Codeksha", "logo": { "@type": "ImageObject", "url": "https://codeksha.com/Images/Codeksha-Logo.png" } },
+      "publisher": { "@type": "Organization", "name": "Codeksha", "logo": { "@type": "ImageObject", "url": "https://codeksha.com/Images/logo/dark_logo.png" } },
       "mainEntityOfPage": "https://codeksha.com/blog/story-of-css/"
     }
     </script>

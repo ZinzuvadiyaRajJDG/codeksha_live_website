@@ -43,7 +43,7 @@
       "image": "https://codeksha.com/Images/blog/live/importance-of-digital-marketing.webp",
       "datePublished": "2026-10-13",
       "author": { "@type": "Organization", "name": "Codeksha" },
-      "publisher": { "@type": "Organization", "name": "Codeksha", "logo": { "@type": "ImageObject", "url": "https://codeksha.com/Images/Codeksha-Logo.png" } },
+      "publisher": { "@type": "Organization", "name": "Codeksha", "logo": { "@type": "ImageObject", "url": "https://codeksha.com/Images/logo/dark_logo.png" } },
       "mainEntityOfPage": "https://codeksha.com/blog/importance-of-digital-marketing/"
     }
     </script>

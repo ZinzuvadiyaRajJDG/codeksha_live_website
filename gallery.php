@@ -17,12 +17,12 @@
     <meta property="og:title" content="Gallery | Coding Classes in Rajkot | Codeksha" />
     <meta property="og:description" content="See Codeksha's coding classes in Rajkot in action: classroom training, hands-on workshops, live projects and student life." />
     <meta property="og:url" content="https://codeksha.com/gallery/" />
-    <meta property="og:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta property="og:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
     <meta property="og:locale" content="en_IN" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Gallery | Coding Classes in Rajkot | Codeksha" />
     <meta name="twitter:description" content="See Codeksha's coding classes in Rajkot in action: classroom training, hands-on workshops, live projects and student life." />
-    <meta name="twitter:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta name="twitter:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
 
     <?php require __DIR__ . '/inc/partials/head.php'; ?>
 

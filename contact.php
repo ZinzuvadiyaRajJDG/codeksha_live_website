@@ -17,12 +17,12 @@
     <meta property="og:title" content="Contact Codeksha | IT Training Institute in Rajkot" />
     <meta property="og:description" content="Got a question about our courses? Reach Codeksha by phone, email, or visit our Rajkot training centre." />
     <meta property="og:url" content="https://codeksha.com/contact/" />
-    <meta property="og:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta property="og:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
     <meta property="og:locale" content="en_IN" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Contact Codeksha | IT Training Institute in Rajkot" />
     <meta name="twitter:description" content="Got a question about our courses? Reach Codeksha by phone, email, or visit our Rajkot training centre." />
-    <meta name="twitter:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta name="twitter:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
 
     <?php require __DIR__ . '/inc/partials/head.php'; ?>
 

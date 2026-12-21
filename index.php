@@ -112,7 +112,7 @@ $faqs = [
 $ld = [
     [
         '@context' => 'https://schema.org', '@type' => 'EducationalOrganization', 'name' => 'Codeksha',
-        'url' => 'https://codeksha.com/', 'logo' => 'https://codeksha.com/Images/Codeksha-Logo.png',
+        'url' => 'https://codeksha.com/', 'logo' => 'https://codeksha.com/Images/logo/dark_logo.png',
         'email' => 'info@codeksha.com', 'telephone' => '+91-6355559016',
         'address' => ['@type' => 'PostalAddress', 'streetAddress' => 'A-1110, RK Iconic, Near Sheetal Park, 150 Feet Ring Rd',
                       'addressLocality' => 'Rajkot', 'addressRegion' => 'Gujarat', 'postalCode' => '360006', 'addressCountry' => 'IN'],
@@ -140,8 +140,8 @@ $ld = [
 <link rel="apple-touch-icon" href="/Images/fevicon.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Codeksha">
 <meta property="og:title" content="<?= $h($title) ?>"><meta property="og:description" content="<?= $h($desc) ?>">
-<meta property="og:url" content="https://codeksha.com/"><meta property="og:image" content="https://codeksha.com/Images/Codeksha-Logo.png"><meta property="og:locale" content="en_IN">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="<?= $h($title) ?>"><meta name="twitter:description" content="<?= $h($desc) ?>"><meta name="twitter:image" content="https://codeksha.com/Images/Codeksha-Logo.png">
+<meta property="og:url" content="https://codeksha.com/"><meta property="og:image" content="https://codeksha.com/Images/logo/dark_logo.png"><meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="<?= $h($title) ?>"><meta name="twitter:description" content="<?= $h($desc) ?>"><meta name="twitter:image" content="https://codeksha.com/Images/logo/dark_logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@500;700&display=swap">

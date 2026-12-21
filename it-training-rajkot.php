@@ -17,12 +17,12 @@
     <meta property="og:title" content="IT Training Rajkot | Codeksha Training Centre" />
     <meta property="og:description" content="Join an IT training institute in Rajkot with hands-on, developer-led courses in full stack, backend, frontend, Laravel and WordPress." />
     <meta property="og:url" content="https://codeksha.com/it-training-rajkot/" />
-    <meta property="og:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta property="og:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
     <meta property="og:locale" content="en_IN" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="IT Training Rajkot | Codeksha Training Centre" />
     <meta name="twitter:description" content="Join an IT training institute in Rajkot with hands-on, developer-led courses in full stack, backend, frontend, Laravel and WordPress." />
-    <meta name="twitter:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta name="twitter:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
 
     <?php require __DIR__ . '/inc/partials/head.php'; ?>
 

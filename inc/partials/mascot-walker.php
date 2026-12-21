@@ -91,7 +91,7 @@ $ck_mascot_css_v = (int) @filemtime(__DIR__ . '/../../assets/mascot.css');
             <circle cx="167.5" cy="-17.5" r="1.3" fill="#94A3B8"/>
             <circle cx="78.5" cy="11.5" r="1.3" fill="#94A3B8"/>
             <circle cx="167.5" cy="11.5" r="1.3" fill="#94A3B8"/>
-            <image href="/Images/Codeksha-Logo.png" x="80" y="-20" width="86" height="34" preserveAspectRatio="xMidYMid meet"/>
+            <image href="/Images/logo/dark_logo.png" x="80" y="-20" width="86" height="34" preserveAspectRatio="xMidYMid meet"/>
             <circle cx="122" cy="71" r="6.5" fill="#fff" stroke="#1C1917" stroke-width="2"/>
           </g>
         </g>

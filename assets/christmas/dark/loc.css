@@ -187,7 +187,7 @@ html[data-christmas-theme="dark"] .cta .btn-line:hover{background:#16263D;color:
 html[data-christmas-theme="dark"] .callrow{color:rgba(255,255,255,.85)}
 html[data-christmas-theme="dark"] .callrow b{color:var(--paper)}
 html[data-christmas-theme="dark"] footer{background:#0B1A30;color:var(--paper)}
-html[data-christmas-theme="dark"] .foot-brand .logo-chip{background:#16263D}
+
 html[data-christmas-theme="dark"] .foot-brand p{color:var(--on-dark-soft)}
 html[data-christmas-theme="dark"] .foot h4{color:#7fa9ff}
 html[data-christmas-theme="dark"] .foot ul a{color:var(--on-dark-soft)}

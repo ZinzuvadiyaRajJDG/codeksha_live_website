@@ -14,12 +14,12 @@
     <meta property="og:title" content="How to Build a Portfolio That Gets You Hired as a Web Developer" />
     <meta property="og:description" content="What actually makes a developer portfolio effective - real project selection, presentation, and the details employers actually notice." />
     <meta property="og:url" content="https://codeksha.com/blog/how-to-build-a-portfolio-that-gets-you-hired-as-a-web-developer/" />
-    <meta property="og:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta property="og:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
     <meta property="og:locale" content="en_IN" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="How to Build a Portfolio That Gets You Hired as a Web Developer" />
     <meta name="twitter:description" content="What actually makes a developer portfolio effective - real project selection, presentation, and the details employers actually notice." />
-    <meta name="twitter:image" content="https://codeksha.com/Images/Codeksha-Logo.png" />
+    <meta name="twitter:image" content="https://codeksha.com/Images/logo/dark_logo.png" />
 
     <?php require __DIR__ . '/../inc/partials/head.php'; ?>
 
@@ -42,7 +42,7 @@
       "description": "What actually makes a developer portfolio effective - real project selection, presentation, and the details employers actually notice.",
       "datePublished": "2025-11-26",
       "author": { "@type": "Organization", "name": "Codeksha" },
-      "publisher": { "@type": "Organization", "name": "Codeksha", "logo": { "@type": "ImageObject", "url": "https://codeksha.com/Images/Codeksha-Logo.png" } },
+      "publisher": { "@type": "Organization", "name": "Codeksha", "logo": { "@type": "ImageObject", "url": "https://codeksha.com/Images/logo/dark_logo.png" } },
       "mainEntityOfPage": "https://codeksha.com/blog/how-to-build-a-portfolio-that-gets-you-hired-as-a-web-developer/"
     }
     </script>
