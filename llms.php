@@ -197,6 +197,15 @@ echo "- [Gallery]({$base}/gallery/): photos from the training centre\n";
 echo "- [FAQs]({$base}/faqs/): common questions about courses, fees and admissions\n";
 echo "- [Contact]({$base}/contact/): phone, email and address\n\n";
 
+// Competitor comparison pages (data: inc/compare-data.php)
+require __DIR__ . '/inc/compare-data.php';
+echo "## Compare Codeksha with other Rajkot institutes\n\n";
+echo "- [All comparisons]({$base}/compare/): how Codeksha compares on course length, focus, GEO/AEO, demo classes and teaching (competitor details checked {$CMP_CHECKED_HUMAN})\n";
+foreach ($CMP as $cs => $cd) {
+    echo "- [Codeksha vs {$cd['name']}]({$base}/compare/{$cs}/): " . $cd['quick'] . "\n";
+}
+echo "\n";
+
 echo "## Guides & articles\n\n";
 foreach (glob($root . '/blog/*.php') as $f) {
     $slug = basename($f, '.php');

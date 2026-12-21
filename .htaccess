@@ -94,6 +94,12 @@ Options -Indexes
   # 2d) Common typo: plural /courses/<slug>/ -> singular /course/<slug>/
   RewriteRule ^courses/([a-zA-Z0-9_-]+)/?$ /course/$1/ [R=301,L]
 
+  # Competitor comparison pages: /compare/ and /compare/<slug>/ (data in inc/compare-data.php)
+  RewriteRule ^compare$ /compare/ [R=301,L]
+  RewriteRule ^compare/$ compare-hub.php [L]
+  RewriteRule ^compare/([a-z0-9-]+)$ /compare/$1/ [R=301,L]
+  RewriteRule ^compare/([a-z0-9-]+)/$ compare.php?c=$1 [L,QSA]
+
   # 3) Listing pages (before the nested rules and the directory check)
   RewriteRule ^courses/?$ courses.php [L]
   RewriteRule ^blog/?$    blog.php    [L]

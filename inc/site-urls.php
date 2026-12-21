@@ -45,9 +45,16 @@ function ck_site_urls(): array
         ['/contact/',              '0.5', 'yearly',  $mtime('contact.php')],
         ['/become-an-instructor/', '0.4', 'yearly',  $mtime('become-an-instructor.php')],
         ['/college-internship-enquiry/', '0.6', 'monthly', $mtime('college-internship-enquiry.php')],
+        ['/compare/',              '0.7', 'monthly', $mtime('compare-hub.php')],
         ['/terms-of-use/',         '0.2', 'yearly',  $mtime('terms-of-use.php')],
         ['/policy/',               '0.2', 'yearly',  $mtime('policy.php')],
     ];
+
+    // Competitor comparison pages (slugs live in inc/compare-data.php)
+    require __DIR__ . '/compare-data.php';
+    foreach (array_keys($CMP) as $cslug) {
+        $rows[] = ['/compare/' . $cslug . '/', '0.7', 'monthly', $mtime('inc/compare-data.php')];
+    }
 
     foreach (glob($root . '/course/*.php') as $f) {
         $slug = basename($f, '.php');
