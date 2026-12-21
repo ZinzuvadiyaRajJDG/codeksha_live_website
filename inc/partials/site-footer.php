@@ -41,6 +41,16 @@
             <?php endforeach; ?>
           </ul>
         </div>
+        <?php require_once __DIR__ . '/../compare-data.php'; ?>
+        <div class="foot-towns foot-compare">
+          <h4>Compare Codeksha with other Rajkot institutes</h4>
+          <ul>
+            <?php foreach ($CMP as $ck_cs => $ck_cd): ?>
+            <li><a href="/compare/<?= $ck_h($ck_cs) ?>/">Codeksha vs <?= $ck_h($ck_cd['name']) ?></a></li>
+            <?php endforeach; ?>
+            <li><a href="/compare/">All comparisons</a></li>
+          </ul>
+        </div>
         <div class="giant" aria-hidden="true">Codeksha<span>.</span></div>
         <div class="foot-bot">
           <span>© 2026 Codeksha. All rights reserved.</span>
