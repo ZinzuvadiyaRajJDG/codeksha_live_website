@@ -10,11 +10,11 @@ require_once __DIR__ . '/mailer.php';
 $wantsJson = str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json')
     || strtolower($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '') === 'xmlhttprequest';
 
-function ck_form_respond(bool $ok, string $msg, bool $json): void
+function ck_form_respond(bool $ok, string $msg, bool $json, array $extra = []): void
 {
     if ($json) {
         header('Content-Type: application/json');
-        echo json_encode(['ok' => $ok, 'message' => $msg]);
+        echo json_encode(['ok' => $ok, 'message' => $msg] + $extra, JSON_UNESCAPED_UNICODE);
         exit;
     }
     $back = $_SERVER['HTTP_REFERER'] ?? (ck_config()['site_url'] . '/');
@@ -28,7 +28,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
 }
 
 $cfg = ck_config();
-$type = in_array($_POST['form_type'] ?? '', ['instructor', 'demo', 'popup', 'enquiry', 'walkin'], true) ? $_POST['form_type'] : 'contact';
+$type = in_array($_POST['form_type'] ?? '', ['instructor', 'demo', 'popup', 'enquiry', 'walkin', 'internship'], true) ? $_POST['form_type'] : 'contact';
 
 // ---- anti-spam -----------------------------------------------------------
 $ip = ck_client_ip();
@@ -116,6 +116,42 @@ if ($type === 'walkin') {
         'source'        => $pick('source', ['Google search', 'Instagram', 'Facebook', 'YouTube', 'Friend / family', 'Passing by the office', 'Other']),
         'consent'       => 'yes',
     ], static fn($v) => $v !== ''), JSON_UNESCAPED_UNICODE);
+} elseif ($type === 'internship') {
+    // College internship enquiry (/college-internship-enquiry/). Options + fees live in inc/internship.php;
+    // the fee is looked up from the chosen mode here and never read from the browser.
+    require_once __DIR__ . '/internship.php';
+    $modes    = ck_intern_modes();
+    $modeKey  = (string) ($_POST['mode'] ?? '');
+    $domain   = trim((string) ($_POST['domain'] ?? ''));
+    $college  = trim(preg_replace('/\s+/', ' ', (string) ($_POST['college'] ?? '')));
+    $semester = trim((string) ($_POST['semester'] ?? ''));
+    $branch   = trim(preg_replace('/\s+/', ' ', (string) ($_POST['branch'] ?? '')));
+    $startY   = (int) ($_POST['start_year'] ?? 0);
+    $endY     = (int) ($_POST['end_year'] ?? 0);
+    if (in_array('email', $errors, true) && !preg_grep('/email/i', $fieldErrors)) $fieldErrors[] = 'Please enter a valid email address.';
+    if (!isset($modes[$modeKey]))                                   { $errors[] = 'mode';    $fieldErrors[] = 'Please choose Online or Offline internship.'; }
+    if (!in_array($domain, ck_intern_domains(), true))              { $errors[] = 'domain';   $fieldErrors[] = 'Please choose your preferred internship domain.'; }
+    if (mb_strlen($college) < 2 || mb_strlen($college) > 150)       { $errors[] = 'college';  $fieldErrors[] = 'Please enter your college name.'; }
+    if (!in_array($semester, ck_intern_semesters(), true))          { $errors[] = 'semester'; $fieldErrors[] = 'Please choose your current semester.'; }
+    if (mb_strlen($branch) < 2 || mb_strlen($branch) > 120)         { $errors[] = 'branch';   $fieldErrors[] = 'Please enter your branch or specialization.'; }
+    if (!in_array($startY, ck_intern_start_years(), true))          { $errors[] = 'start_year'; $fieldErrors[] = 'Please choose your college starting year.'; }
+    if (!in_array($endY, ck_intern_end_years(), true))              { $errors[] = 'end_year';   $fieldErrors[] = 'Please choose your college ending year.'; }
+    elseif ($startY && $endY <= $startY)                            { $errors[] = 'end_year';   $fieldErrors[] = 'The college ending year must be later than the starting year.'; }
+    $mode    = $modes[$modeKey] ?? null;
+    $field1  = $domain;                                             // preferred internship domain
+    $field2  = $mode ? $mode['label'] : null;                       // Online / Offline Internship
+    $message = null;
+    $extra = json_encode([
+        'mode'          => $modeKey,
+        'fee_monthly'   => $mode ? $mode['fee'] : null,             // INR per month, from inc/internship.php
+        'fee_currency'  => 'INR',
+        'college'       => $college,
+        'semester'      => $semester,
+        'branch'        => $branch,
+        'start_year'    => $startY,
+        'end_year'      => $endY,
+        'certificate'   => 'Internship certificate upon successful completion',
+    ], JSON_UNESCAPED_UNICODE);
 } elseif ($type === 'instructor') {
     $field1  = trim($_POST['subject'] ?? '');
     $message = trim($_POST['message'] ?? '');
@@ -211,6 +247,7 @@ try {
             'popup'      => 'callback request (promo popup)',
             'enquiry'    => 'course enquiry',
             'walkin'     => 'walk-in inquiry (office visit form)',
+            'internship' => 'college internship enquiry',
             default      => 'contact enquiry',
         };
         $lines = [
@@ -229,6 +266,14 @@ try {
             foreach (json_decode((string) $extra, true) ?: [] as $k => $v) {
                 if ($k !== 'consent') $lines[] = str_pad(ucfirst($k) . ':', 9) . $v;
             }
+        } elseif ($type === 'internship') {
+            $ix = json_decode((string) $extra, true) ?: [];
+            $lines[] = "Mode:     {$field2} (" . ck_intern_money((int) $ix['fee_monthly']) . " / month)";
+            $lines[] = "Domain:   {$field1}";
+            $lines[] = "College:  {$ix['college']}";
+            $lines[] = "Branch:   {$ix['branch']}";
+            $lines[] = "Semester: {$ix['semester']}";
+            $lines[] = "Years:    {$ix['start_year']} - {$ix['end_year']}";
         } elseif ($type === 'enquiry') {
             $lines[] = "Course:  {$field1}";
         } elseif ($type === 'popup') {
@@ -253,8 +298,12 @@ try {
 ck_form_respond(true, match ($type) {
     'demo'       => 'Thanks — your free demo request is in. We\'ll call or email to confirm your slot shortly.',
     'instructor' => 'Thanks — we\'ve received your application and our team will get back to you soon.',
+    'internship' => 'Thank you! Your internship enquiry is in. Our team will call you within one working day.',
     'walkin'     => 'Thank you! Your details are saved. Please take a seat - our counsellor will be with you shortly.',
     'enquiry'    => 'Thanks! Our counsellor will call you shortly with the syllabus, fees and free demo details.',
     'popup'      => 'Thanks! Save code CK-10OFF — our team will call you back shortly.',
     default      => 'Thanks — we\'ve received your message and will get back to you shortly.',
-}, $wantsJson);
+}, $wantsJson, $type === 'internship' ? [
+    // the internship page shows the fee only after submitting; it comes from here (inc/internship.php), not the browser
+    'summary' => ['mode' => $field2, 'domain' => $field1, 'fee' => ck_intern_money((int) $mode['fee']), 'per' => 'month'],
+] : []);
