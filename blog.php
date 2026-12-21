@@ -81,6 +81,51 @@
               <div class="blog-card-meta"><span>17 min read</span><span>Read more &rarr;</span></div>
             </div>
           </a>
+          <a href="/blog/node-js-interview-questions/" class="blog-card" style="text-decoration:none;" data-cat="Web Development">
+            <div class="blog-card-img"><img src="/Images/blog/live/node-js-interview-questions.webp" alt="Node.js interview questions on the event loop, Express and REST APIs" loading="lazy" width="1200" height="630"></div>
+            <div class="blog-card-body">
+              <span class="blog-card-cat">Web Development</span>
+              <h3>Node.js Interview Questions and Answers for Freshers (2026)</h3>
+              <p>49 Node.js interview questions with code: event loop, async, modules, streams, Express, REST APIs and security.</p>
+              <div class="blog-card-meta"><span>17 min read</span><span>Read more &rarr;</span></div>
+            </div>
+          </a>
+          <a href="/blog/digital-marketing-interview-questions/" class="blog-card" style="text-decoration:none;" data-cat="Digital Marketing">
+            <div class="blog-card-img"><img src="/Images/blog/live/digital-marketing-interview-questions.webp" alt="Digital marketing interview questions on SEO, ads, social media and analytics" loading="lazy" width="1200" height="630"></div>
+            <div class="blog-card-body">
+              <span class="blog-card-cat">Digital Marketing</span>
+              <h3>Digital Marketing Interview Questions and Answers for Freshers (2026)</h3>
+              <p>52 digital marketing interview questions with answers: SEO, Google Ads, Meta Ads, social media, email, analytics and key metrics.</p>
+              <div class="blog-card-meta"><span>17 min read</span><span>Read more &rarr;</span></div>
+            </div>
+          </a>
+          <a href="/blog/seo-interview-questions/" class="blog-card" style="text-decoration:none;" data-cat="Digital Marketing">
+            <div class="blog-card-img"><img src="/Images/blog/live/seo-interview-questions.webp" alt="SEO interview questions on on-page, technical SEO and Search Console" loading="lazy" width="1200" height="630"></div>
+            <div class="blog-card-body">
+              <span class="blog-card-cat">Digital Marketing</span>
+              <h3>SEO Interview Questions and Answers for Freshers (2026)</h3>
+              <p>56 SEO interview questions with answers: on-page, technical and off-page SEO, keyword research, Search Console, GA4, local SEO and AI search.</p>
+              <div class="blog-card-meta"><span>18 min read</span><span>Read more &rarr;</span></div>
+            </div>
+          </a>
+          <a href="/blog/wordpress-interview-questions/" class="blog-card" style="text-decoration:none;" data-cat="Web Development">
+            <div class="blog-card-img"><img src="/Images/blog/live/wordpress-interview-questions.webp" alt="WordPress interview questions on themes, plugins, hooks and WP_Query" loading="lazy" width="1200" height="630"></div>
+            <div class="blog-card-body">
+              <span class="blog-card-cat">Web Development</span>
+              <h3>WordPress Interview Questions and Answers for Freshers (2026)</h3>
+              <p>47 WordPress interview questions with code: themes, plugins, hooks, custom post types, WP_Query, security and speed.</p>
+              <div class="blog-card-meta"><span>16 min read</span><span>Read more &rarr;</span></div>
+            </div>
+          </a>
+          <a href="/blog/web-development-projects-for-beginners/" class="blog-card" style="text-decoration:none;" data-cat="Web Development">
+            <div class="blog-card-img"><img src="/Images/blog/live/web-development-projects-for-beginners.webp" alt="Web development projects for beginners: a ladder from HTML and CSS to a capstone" loading="lazy" width="1200" height="630"></div>
+            <div class="blog-card-body">
+              <span class="blog-card-cat">Web Development</span>
+              <h3>Web Development Projects for Beginners: 16 Ideas in the Right Order</h3>
+              <p>16 beginner web development projects in order, from HTML and CSS to JavaScript, databases and a capstone, with skills and a done-when check for each.</p>
+              <div class="blog-card-meta"><span>12 min read</span><span>Read more &rarr;</span></div>
+            </div>
+          </a>
           <a href="/blog/html-interview-questions/" class="blog-card" style="text-decoration:none;" data-cat="Web Development">
             <div class="blog-card-img"><img src="/Images/blog/live/html-interview-questions.webp" alt="HTML interview questions on semantic tags, forms and accessibility" loading="lazy" width="1200" height="630"></div>
             <div class="blog-card-body">

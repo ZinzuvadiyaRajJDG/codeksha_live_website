@@ -23,3 +23,23 @@ QA method: PHP built-in server with a router that mimics the course/blog rewrite
 - `college-internship-enquiry.php` was linked from nowhere (sitemap only). Added a footer link (all pages), retargeted title/OG/description to "Internship in Rajkot for BCA, MCA & IT Students", and linked it from the internship FAQ on `it-training-rajkot.php`.
 - QA: php -l on all changed files, local render 200, JSON-LD parses, no horizontal overflow at 390px, no page errors, sitemap auto-includes the new URLs, all internal links resolve. External CDNs are blocked in the sandbox, so fonts/icons were not visually checked.
 - Live checks: spam URLs return 404; events.js is served live (GTM-P83GZKCT). GA4 still shows 0 key events, so the remaining step is GA4/GTM admin (owner).
+
+## 2026-12-21 — backlog sweep (second pass, nothing committed or pushed)
+Done in the Claude desktop session from the automation tracker, using the built-in browser signed in to the owner's Google account (read-only).
+| Task | Result |
+|---|---|
+| T1 | Search Console checked (indexing, manual actions, security). Site is indexed with 110 clicks; no manual action; 657 legacy URLs not indexed. See T1 for the action list. No account changes made. |
+| T12 | Live UX audit of TOPS, RW Skill and Shree Academy Rajkot digital-marketing pages. See `competitor-findings.md`. |
+| T7 | `blog/node-js-interview-questions.php` (49 Q&A) + image + card |
+| T8 | `blog/seo-interview-questions.php` (56 Q&A) and `blog/digital-marketing-interview-questions.php` (52 Q&A) + images + cards |
+| T10 | `blog/wordpress-interview-questions.php` (47 Q&A) + image + card |
+| Not done | T9 (needs owner decision on React), T11 (needs verified placement facts), T16 (GA4 admin change needs owner approval), disavow (not warranted per GSC) |
+
+QA: php -l on all four posts and `blog.php`; each post returns 200 locally; one H1; BlogPosting, FAQPage and BreadcrumbList JSON-LD parse; every internal link and image resolves; no PHP warnings; sitemap auto-includes the new URLs; WordPress post rendered in the browser with no horizontal overflow. The posts were generated from one template script so they match `html-interview-questions.php` exactly (same CSS classes, expand/collapse, TOC scroll-spy, lead form, CTA).
+
+## 2026-12-21 — owner follow-ups done in the browser (nothing committed or pushed)
+| Task | Result |
+|---|---|
+| T-004 | GTM tag, trigger and published version checked; live dataLayer test; GA4 receives generate_lead, phone_click, whatsapp_click. `generate_lead` marked as a key event in GA4 property 553098117. |
+| T-001 | Manual actions and Security issues clean. Temporary removals submitted for all 11 spam URLs (Search Console, Removals). |
+| T-006 | `blog/web-development-projects-for-beginners.php` + image + card. |
