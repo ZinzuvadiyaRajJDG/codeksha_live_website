@@ -113,3 +113,12 @@ T7, T8, T10, T12 and T13 were completed on 2026-12-21 (see above). Still open: T
 | T14 | Link the orphaned internship page (footer, FAQ) and retarget its title | Ready for My Review |
 | T15 | Blog: Career after BCA | Ready for My Review (proposed 2026-12-24) |
 | T16 | GA4: mark generate_lead, phone_click, whatsapp_click as key events and verify the GTM tags | Owner action |
+
+## Run 5 additions (2026-12-28) - see the Google Sheet SEO_Task_Tracker for detail
+| ID | Task | Status |
+|---|---|---|
+| T-007 | Blog: Is digital marketing a good career | Ready for My Review |
+| T-008 | Blog: Frontend vs backend, which to learn first | Ready for My Review |
+| T-009 | GSC_Weekly / GA4_Weekly Apps Script not refreshing since 2026-12-14 | Blocked (owner) |
+| T-010 | Attach the SEO Dashboard MCP connector / confirm Codeksha in RankX | Blocked (owner) |
+T-002, T-003 and T-006 verified live on 2026-12-28 (Completed).

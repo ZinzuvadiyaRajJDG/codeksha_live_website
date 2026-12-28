@@ -1,17 +1,18 @@
 {
-  "last_run": "2026-12-21",
-  "run_number": 3,
+  "last_run": "2026-12-28",
+  "run_number": 5,
   "baseline_done": true,
-  "next_run": "2026-12-28",
+  "next_run": "2027-01-04",
   "tools": {
-    "ahrefs": "available (Standard plan; ~33k/200k API-key units used before run)",
+    "ahrefs": "available (Standard plan)",
     "ahrefs_project_codeksha": 10358329,
     "gsc_via_ahrefs": "NO DATA in Ahrefs; GSC read directly in the browser on 2026-12-21",
     "ga4": "not available in this environment",
     "google_business_profile": "not available",
-    "live_web_fetch": "built-in browser works for competitor pages and Search Console (2026-12-21)",
+    "live_web_fetch": "curl with a browser User-Agent works for all four competitors; codeksha.com/college-internship-enquiry/ returned a bot interstitial to a scripted fetch on 2026-12-28 (not bypassed)",
     "task_platform": "Asana/Notion/Monday failed to connect - using automation/task-tracker.md",
-    "ga4_gsc": "read via Google Sheet (latest WEEKLY_7D still 2026-12-05..11, refreshed 2026-12-14)"
+    "ga4_gsc": "Google Sheet fallback is stale: latest WEEKLY_7D 2026-12-05..11, refreshed 2026-12-14; Monday refreshes on 12-21 and 12-28 did not add rows (T-009)",
+    "seo_dashboard_mcp": "NOT attached in the 2026-12-28 run (list_sites/get_site_data unavailable); owner action T-010"
   },
   "baseline_metrics_2026-12-10_IN": {
     "codeksha.com": {
@@ -75,17 +76,16 @@
     "Images/blog/live/laravel-interview-questions.webp (new)",
     "automation/* (new)"
   ],
-  "committed": false,
-  "pushed": false,
+  "committed": true,
+  "pushed": true,
   "next_priorities": [
-    "T9 React claim (owner decision)",
-    "T11 placement page (needs verified facts)",
-    "T16 GA4 key events (owner, GA4/GTM admin)",
-    "Search Console: clear legacy 404 / crawled-not-indexed URLs (owner)",
-    "Add fee, syllabus PDF and FAQs to the retargeted DM course page once facts are confirmed",
-    "Next blog ideas: PHP interview questions (1k/mo), Python/other cluster only if a matching course exists"
+    "Owner: fix GSC/GA4 Apps Script refresh (T-009) and attach the SEO Dashboard MCP (T-010)",
+    "Owner: merge branch claude/sweet-cray-9be99s",
+    "T9 React claim (owner decision), T11 placement facts (owner)",
+    "Pause interview-question posts; candidate categories next: IT industry trends, practical projects, course selection",
+    "Re-read GA4 key events and spam-URL impressions once the data feed resumes"
   ],
-  "branch": "claude/sweet-cray-sj63xf",
+  "branch": "claude/sweet-cray-9be99s",
   "run_1_merged": "PR #1 merged into main (4f9bd6e)",
   "gsc_ga4_note": "GSC_Weekly period 2026-12-05..11 (same as last run); no new period yet. GA4 not read this run.",
   "modified_files_run2": [
@@ -95,8 +95,8 @@
     "course/frontend-development.php",
     "automation/*"
   ],
-  "cycle": "2026-12-21..2026-12-27",
-  "blogs_this_cycle": 5,
+  "cycle": "2026-12-28..2027-01-03",
+  "blogs_this_cycle": 2,
   "run3_changes": [
     "blog/career-after-bca-it-paths-and-skills.php (new, Career, proposed 2026-12-24)",
     "Images/blog/live/career-after-bca-it-paths-and-skills.webp (new)",
@@ -105,7 +105,7 @@
     "college-internship-enquiry.php: title/OG/description retargeted to internship in Rajkot for BCA/MCA/IT students",
     "it-training-rajkot.php: internship FAQ links to the form"
   ],
-  "t001_status": "Manual actions/Security issues clean; removal requests submitted for all 11 spam URLs on 2026-12-21; server-level 410 and WordPress remnants cleanup remain with owner",
+  "t001_status": "Spam URLs still 404 live (2026-12-28); removal requests submitted by owner 2026-12-21; server-level 410 and WordPress remnants remain with owner",
   "run4_changes": [
     "blog/node-js-interview-questions.php (new, proposed 2026-12-25)",
     "blog/seo-interview-questions.php (new, proposed 2026-12-26)",
@@ -140,5 +140,20 @@
     "gtm": "tag/trigger verified, version 3 published, live dataLayer ok",
     "gsc_removals": "11 spam URLs submitted, Processing request",
     "blog": "web-development-projects-for-beginners (proposed 2026-12-30)"
-  }
+  },
+  "run5_changes": [
+    "blog/is-digital-marketing-a-good-career.php (new, proposed 2026-12-31, Career guidance)",
+    "blog/frontend-vs-backend-development-which-to-learn-first.php (new, proposed 2027-01-03, comparison/course selection)",
+    "Images/blog/live/{is-digital-marketing-a-good-career,frontend-vs-backend-development-which-to-learn-first}.webp (new)",
+    "blog.php: 2 new cards",
+    "course/{digital-marketing-seo,frontend-development,backend-development,full-stack-web-development}.php: one contextual link each"
+  ],
+  "run5_commit": {
+    "branch": "claude/sweet-cray-9be99s",
+    "commit": "620feb3",
+    "pushed": true,
+    "merged": false
+  },
+  "deployment_safety": "deploy-hook.php only acts on refs/heads/main (verified in code 2026-12-28); non-main branches are ignored",
+  "interview_posts_in_repo": 10
 }

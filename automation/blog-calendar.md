@@ -15,3 +15,5 @@ Publishing requires the owner to push or deploy (no CMS scheduler). Dates are **
 | 2026-12-30 | /blog/web-development-projects-for-beginners/ | web development projects for beginners (60/mo KD 6, potential 1,500) | beginner web development projects, web development project ideas | Ready for My Review (T-006) |
 
 Featured images are generated locally (1200×630 WebP, same code-window style as the existing interview posts).
+| 2026-12-31 | /blog/is-digital-marketing-a-good-career/ | is digital marketing a good career (800/mo, KD 0) | digital marketing career in india, digital marketing for freshers | Ready for My Review (T-007, commit 620feb3) |
+| 2027-01-03 | /blog/frontend-vs-backend-development-which-to-learn-first/ | frontend vs backend developer (40/mo, KD 22) | learn frontend or backend first, full stack vs frontend | Ready for My Review (T-008, commit 620feb3) |
