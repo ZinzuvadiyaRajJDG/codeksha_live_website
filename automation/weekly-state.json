@@ -1,8 +1,8 @@
 {
-  "last_run": "2026-12-21",
-  "run_number": 3,
+  "last_run": "2026-12-28",
+  "run_number": 4,
   "baseline_done": true,
-  "next_run": "2026-12-28",
+  "next_run": "2027-01-04",
   "tools": {
     "ahrefs": "available (Standard plan; ~33k/200k API-key units used before run)",
     "ahrefs_project_codeksha": 10358329,
@@ -75,7 +75,7 @@
     "Images/blog/live/laravel-interview-questions.webp (new)",
     "automation/* (new)"
   ],
-  "committed": false,
+  "committed": true,
   "pushed": false,
   "next_priorities": [
     "T9 React claim (owner decision)",
@@ -95,8 +95,8 @@
     "course/frontend-development.php",
     "automation/*"
   ],
-  "cycle": "2026-12-21..2026-12-27",
-  "blogs_this_cycle": 5,
+  "cycle": "2026-12-28..2027-01-03",
+  "blogs_this_cycle": 0,
   "run3_changes": [
     "blog/career-after-bca-it-paths-and-skills.php (new, Career, proposed 2026-12-24)",
     "Images/blog/live/career-after-bca-it-paths-and-skills.webp (new)",
@@ -140,5 +140,33 @@
     "gtm": "tag/trigger verified, version 3 published, live dataLayer ok",
     "gsc_removals": "11 spam URLs submitted, Processing request",
     "blog": "web-development-projects-for-beginners (proposed 2026-12-30)"
+  },
+  "run5": {
+    "date": "2026-12-28",
+    "status": "Partially completed (read-only checks only)",
+    "blocked": [
+      "Google Sheets (docs.google.com blocked by agent proxy 403; no Sheets tool in session) - no writeback, GSC_Weekly/GA4_Weekly not read",
+      "Ahrefs (no tool in session)"
+    ],
+    "access": {
+      "codeksha.com": 200,
+      "shreeacademy.net.in": 200,
+      "ittrainingrajkot.com": "406 with default curl UA, 200 with browser UA",
+      "tops-int.com": 200,
+      "rwskill.edu.in": 200
+    },
+    "live_checks": [
+      "all 8 interview blogs + career + projects blog return 200 on live site (merged into main)",
+      "spam URL stake-odds... returns 404",
+      "sitemap, robots, llms.txt 200; sitemap lists 50 blog/compare URLs"
+    ],
+    "branches": "all Claude/feature branches are 0 commits ahead of main (everything merged)",
+    "blog_created": 0,
+    "blog_reason": "No Ahrefs/GSC/Sheets to validate a topic; 11 interview posts already exist so interview category is over-represented",
+    "next_priorities": [
+      "Restore Sheets + Ahrefs access, then run Competitor_Analysis/Keyword_Research/SEO_Task_Tracker/Blog_Calendar writeback from automation/*.md",
+      "Next blog must be non-interview: technology comparison, IT trend or course-selection guide",
+      "Optional: shorten titles of digital-marketing-interview-questions (69 chars) and web-development-projects-for-beginners (72 chars) to <=60"
+    ]
   }
 }
