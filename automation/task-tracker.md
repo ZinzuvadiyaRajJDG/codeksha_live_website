@@ -125,3 +125,4 @@ T-002, T-003 and T-006 verified live on 2026-12-28 (Completed).
 | T-011 | n8n vs Zapier title/meta rewrite | Ready for My Review |
 | T-012 | Digital marketing course meta description: live campaign capstone | Ready for My Review |
 | T-013 | Contextual links from older posts to the two new posts | Ready for My Review |
+| T-014 | Full stack roadmap meta description targets "how to become a web developer" | Ready for My Review |

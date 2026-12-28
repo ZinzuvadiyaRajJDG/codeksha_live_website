@@ -149,7 +149,8 @@
     "course/{digital-marketing-seo,frontend-development,backend-development,full-stack-web-development}.php: one contextual link each",
     "blog/n8n-vs-zapier.php: title/meta retargeted (T-011)",
     "course/digital-marketing-seo.php: meta/OG/Twitter description mentions the live campaign capstone (T-012)",
-    "blog/{digital-marketing-salary-in-india,importance-of-digital-marketing,full-stack-developer-roadmap,backend-developer-roadmap}.php: one contextual link each to the new posts (T-013)"
+    "blog/{digital-marketing-salary-in-india,importance-of-digital-marketing,full-stack-developer-roadmap,backend-developer-roadmap}.php: one contextual link each to the new posts (T-013)",
+    "blog/full-stack-developer-roadmap.php: meta/OG/Twitter/schema description retargeted to \"how to become a web developer\" (T-014)"
   ],
   "run5_commit": {
     "branch": "claude/sweet-cray-9be99s",
