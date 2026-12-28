@@ -43,3 +43,22 @@ QA: php -l on all four posts and `blog.php`; each post returns 200 locally; one 
 | T-004 | GTM tag, trigger and published version checked; live dataLayer test; GA4 receives generate_lead, phone_click, whatsapp_click. `generate_lead` marked as a key event in GA4 property 553098117. |
 | T-001 | Manual actions and Security issues clean. Temporary removals submitted for all 11 spam URLs (Search Console, Removals). |
 | T-006 | `blog/web-development-projects-for-beginners.php` + image + card. |
+
+## Run 5 - 2026-12-28 (branch claude/sweet-cray-9be99s, commit 620feb3, pushed, not merged)
+| File | Change | QA |
+|---|---|---|
+| blog/is-digital-marketing-a-good-career.php (new) | Career-guidance post (pros, catches, fit table, roles, AI search note, 2-week test, FAQ). Uses only verified course facts. Proposed publish 2026-12-31 | php -l OK; local render 200 at 1366px and 390px; 3/3 JSON-LD valid; 1 H1; no horizontal overflow; sitemap lists it |
+| blog/frontend-vs-backend-development-which-to-learn-first.php (new) | Comparison / course-selection post (table, 4-question test, 2-week trial, FAQ). Proposed publish 2027-01-03 | same checks |
+| Images/blog/live/*.webp (2 new) | Original featured images (campaign-report chart; split browser vs server) | visually checked |
+| blog.php | 2 new cards | 200 |
+| course/{digital-marketing-seo,frontend-development,backend-development,full-stack-web-development}.php | One contextual "keep reading" link each to the new posts | 200, links resolve |
+
+Deployment safety: `deploy-hook.php` returns "Ignored: not the main branch" for any ref other than `refs/heads/main`, so this push does not deploy.
+Not done: GSC/GA4 weekly comparison (sheet feed stale, dashboard MCP not attached), T-004 re-verification, T-001 impression trend. QA limits: external CDN fonts/icons are blocked in the sandbox.
+
+### Run 5, second pass (2026-12-28)
+| File | Change | QA |
+|---|---|---|
+| blog/n8n-vs-zapier.php | Title and meta description rewritten (pricing, features, self-hosting) for a page already near the top of page 1 with no clicks (T-011) | php -l, local render 200, JSON-LD valid |
+| course/digital-marketing-seo.php | Meta, OG and Twitter description now mention the live small-budget campaign and results report (verified in the course JSON-LD) (T-012) | php -l, render 200, JSON-LD valid |
+| 4 older blog posts | One contextual link each to the two new posts (T-013) | render 200, links resolve, no overflow at 390px |

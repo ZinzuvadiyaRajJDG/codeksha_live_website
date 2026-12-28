@@ -202,6 +202,7 @@
 </ol>
 
 <h2 id="start">How to Start: a Simple 4-Month Plan</h2>
+<p>Still deciding whether this field suits you? Read <a href="/blog/is-digital-marketing-a-good-career/">is digital marketing a good career in India</a> first, then use the plan below.</p>
 <div class="table-wrap"><table class="post-table">
 <thead><tr><th>Month</th><th>Learn</th><th>Make</th></tr></thead>
 <tbody>

@@ -5,20 +5,20 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Digital Marketing Course in Rajkot (SEO + Paid Ads, 4 Months) | Codeksha</title>
-    <meta name="description" content="4-month digital marketing course in Rajkot: basic and advanced SEO, AI SEO, GEO and AEO, Canva and AI ad creatives, Meta Ads, Google Ads and ChatGPT Ads." />
+    <meta name="description" content="4-month digital marketing course in Rajkot: SEO, AI SEO (GEO and AEO), Meta Ads, Google Ads and a live small-budget campaign with a results report." />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://codeksha.com/course/digital-marketing-seo/" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Codeksha" />
     <meta property="og:title" content="Digital Marketing Course in Rajkot (SEO + Paid Ads, 4 Months) | Codeksha" />
-    <meta property="og:description" content="4-month digital marketing course in Rajkot: basic and advanced SEO, AI SEO, GEO and AEO, Canva and AI ad creatives, Meta Ads, Google Ads and ChatGPT Ads." />
+    <meta property="og:description" content="4-month digital marketing course in Rajkot: SEO, AI SEO (GEO and AEO), Meta Ads, Google Ads and a live small-budget campaign with a results report." />
     <meta property="og:url" content="https://codeksha.com/course/digital-marketing-seo/" />
     <meta property="og:image" content="https://codeksha.com/Images/courses/digital-marketing-seo.jpg" />
     <meta property="og:locale" content="en_IN" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Digital Marketing Course in Rajkot (SEO + Paid Ads, 4 Months) | Codeksha" />
-    <meta name="twitter:description" content="4-month digital marketing course in Rajkot: basic and advanced SEO, AI SEO, GEO and AEO, Canva and AI ad creatives, Meta Ads, Google Ads and ChatGPT Ads." />
+    <meta name="twitter:description" content="4-month digital marketing course in Rajkot: SEO, AI SEO (GEO and AEO), Meta Ads, Google Ads and a live small-budget campaign with a results report." />
     <meta name="twitter:image" content="https://codeksha.com/Images/courses/digital-marketing-seo.jpg" />
 
     <?php require __DIR__ . '/../inc/partials/head.php'; ?>
@@ -343,7 +343,7 @@
             <p>The Digital Marketing Pro (SEO + Paid Ads) course runs for <strong>4 months</strong> of live classroom training at our Rajkot centre, about <strong>2 hours a day, 5 days a week</strong>. Weekend and fast-track batches can be scaled from the same plan.</p>
             <p>Fees depend on the batch, so our counsellor shares the current fee, batch dates and full syllabus directly. Tap <button type="button" class="link-btn" data-open-lead>Get Course Details</button> or call <a href="tel:+916355559016">+91 63555 59016</a>, with no obligation.</p>
             <p>Related reading: <a href="/blog/digital-marketing-salary-in-india/">Digital Marketing Salary in India 2026: What Freshers and Experienced Marketers Earn</a>.</p>
-            <p class="related-read"><i class="fa-solid fa-book-open"></i> Keep reading: <a href="/blog/importance-of-digital-marketing/">Importance of Digital Marketing: 10 Benefits for Business Growth</a></p>
+            <p class="related-read"><i class="fa-solid fa-book-open"></i> Keep reading: <a href="/blog/importance-of-digital-marketing/">Importance of Digital Marketing: 10 Benefits for Business Growth</a> and <a href="/blog/is-digital-marketing-a-good-career/">Is Digital Marketing a Good Career in India?</a></p>
 
             <h2>Frequently Asked Questions</h2>
             <div class="faq-list">

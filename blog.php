@@ -63,6 +63,24 @@
           <button class="category-filter-pill" data-filter="IT Training Rajkot">IT Training Rajkot</button>
         </div>
         <div class="blog-grid" id="blogGrid">
+          <a href="/blog/frontend-vs-backend-development-which-to-learn-first/" class="blog-card" style="text-decoration:none;" data-cat="Web Development">
+            <div class="blog-card-img"><img src="/Images/blog/live/frontend-vs-backend-development-which-to-learn-first.webp" alt="Split image comparing frontend page layout with backend server and database" loading="lazy" width="1200" height="630"></div>
+            <div class="blog-card-body">
+              <span class="blog-card-cat">Web Development</span>
+              <h3>Frontend vs Backend Development: Which Should You Learn First?</h3>
+              <p>A plain-language comparison, a four-question decision test and a two-week trial to pick your starting point.</p>
+              <div class="blog-card-meta"><span>7 min read</span><span>Read more &rarr;</span></div>
+            </div>
+          </a>
+          <a href="/blog/is-digital-marketing-a-good-career/" class="blog-card" style="text-decoration:none;" data-cat="Digital Marketing">
+            <div class="blog-card-img"><img src="/Images/blog/live/is-digital-marketing-a-good-career.webp" alt="Campaign report chart with the question: is digital marketing a good career?" loading="lazy" width="1200" height="630"></div>
+            <div class="blog-card-body">
+              <span class="blog-card-cat">Digital Marketing</span>
+              <h3>Is Digital Marketing a Good Career in India? An Honest Guide (2027)</h3>
+              <p>The upside, the catches, who it suits and a two-week test before you commit.</p>
+              <div class="blog-card-meta"><span>8 min read</span><span>Read more &rarr;</span></div>
+            </div>
+          </a>
           <a href="/blog/career-after-bca-it-paths-and-skills/" class="blog-card" style="text-decoration:none;" data-cat="Career">
             <div class="blog-card-img"><img src="/Images/blog/live/career-after-bca-it-paths-and-skills.webp" alt="Diagram showing BCA branching into five IT careers" loading="lazy" width="1200" height="630"></div>
             <div class="blog-card-body">
