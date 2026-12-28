@@ -354,7 +354,7 @@
             <p>The Backend Development course runs for <strong>4 months</strong> of live classroom training at our Rajkot centre, about <strong>2 hours a day, 5 days a week</strong>. Weekend and fast-track batches can be scaled from the same plan.</p>
             <p>Fees depend on the batch, so our counsellor shares the current fee, batch dates and full syllabus directly. Tap <button type="button" class="link-btn" data-open-lead>Get Course Details</button> or call <a href="tel:+916355559016">+91 63555 59016</a>, with no obligation.</p>
             <p>Related reading: <a href="/blog/backend-developer-roadmap/">Backend Developer Roadmap 2026: What to Learn, in Order</a>.</p>
-            <p class="related-read"><i class="fa-solid fa-book-open"></i> Keep reading: <a href="/blog/php-backend-training-rajkot/">PHP Backend Training in Rajkot</a></p>
+            <p class="related-read"><i class="fa-solid fa-book-open"></i> Keep reading: <a href="/blog/php-backend-training-rajkot/">PHP Backend Training in Rajkot</a> and <a href="/blog/frontend-vs-backend-development-which-to-learn-first/">Frontend vs Backend: Which to Learn First</a></p>
             <p class="related-read"><i class="fa-solid fa-briefcase"></i> Interview prep: <a href="/blog/laravel-interview-questions/">Laravel interview questions</a> and <a href="/blog/mongodb-interview-questions/">MongoDB interview questions</a></p>
 
             <h2>Frequently Asked Questions</h2>
