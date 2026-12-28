@@ -122,3 +122,6 @@ T7, T8, T10, T12 and T13 were completed on 2026-12-21 (see above). Still open: T
 | T-009 | GSC_Weekly / GA4_Weekly Apps Script not refreshing since 2026-12-14 | Blocked (owner) |
 | T-010 | Attach the SEO Dashboard MCP connector / confirm Codeksha in RankX | Blocked (owner) |
 T-002, T-003 and T-006 verified live on 2026-12-28 (Completed).
+| T-011 | n8n vs Zapier title/meta rewrite | Ready for My Review |
+| T-012 | Digital marketing course meta description: live campaign capstone | Ready for My Review |
+| T-013 | Contextual links from older posts to the two new posts | Ready for My Review |

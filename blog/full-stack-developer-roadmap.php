@@ -148,6 +148,7 @@
 
 <h2 id="choose-stack">Which Stack Should You Choose?</h2>
 <p>Pick <em>one</em> and go deep. All of these get people hired; the best choice is usually the one that matches the jobs and mentors around you.</p>
+<p>Not sure whether to start with the frontend or the backend? Read <a href="/blog/frontend-vs-backend-development-which-to-learn-first/">frontend vs backend: which to learn first</a>.</p>
 <div class="table-wrap"><table class="post-table">
 <thead><tr><th>Stack</th><th>Languages and tools</th><th>Good fit if</th></tr></thead>
 <tbody>

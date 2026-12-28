@@ -55,3 +55,10 @@ QA: php -l on all four posts and `blog.php`; each post returns 200 locally; one 
 
 Deployment safety: `deploy-hook.php` returns "Ignored: not the main branch" for any ref other than `refs/heads/main`, so this push does not deploy.
 Not done: GSC/GA4 weekly comparison (sheet feed stale, dashboard MCP not attached), T-004 re-verification, T-001 impression trend. QA limits: external CDN fonts/icons are blocked in the sandbox.
+
+### Run 5, second pass (2026-12-28)
+| File | Change | QA |
+|---|---|---|
+| blog/n8n-vs-zapier.php | Title and meta description rewritten (pricing, features, self-hosting) for a page already near the top of page 1 with no clicks (T-011) | php -l, local render 200, JSON-LD valid |
+| course/digital-marketing-seo.php | Meta, OG and Twitter description now mention the live small-budget campaign and results report (verified in the course JSON-LD) (T-012) | php -l, render 200, JSON-LD valid |
+| 4 older blog posts | One contextual link each to the two new posts (T-013) | render 200, links resolve, no overflow at 390px |

@@ -158,7 +158,7 @@
 </div>
 
 <h2 id="what">What Does a Backend Developer Do?</h2>
-<p>They write the server code, design the database, build APIs for web and mobile apps, keep data secure and make sure the service stays up.</p>
+<p>They write the server code, design the database, build APIs for web and mobile apps, keep data secure and make sure the service stays up. If you are still choosing between this path and the frontend, see <a href="/blog/frontend-vs-backend-development-which-to-learn-first/">frontend vs backend: which to learn first</a>.</p>
 
 <h2 id="language">Which Backend Language Should You Learn?</h2>
 <div class="table-wrap"><table class="post-table">

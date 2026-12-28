@@ -87,7 +87,7 @@
   ],
   "branch": "claude/sweet-cray-9be99s",
   "run_1_merged": "PR #1 merged into main (4f9bd6e)",
-  "gsc_ga4_note": "GSC_Weekly period 2026-12-05..11 (same as last run); no new period yet. GA4 not read this run.",
+  "gsc_ga4_note": "Apps Script re-run 2026-12-28 wrote BASELINE_28D 2026-11-28..12-25; no new WEEKLY_7D yet (T-009). GA4 now records key events (T-004).",
   "modified_files_run2": [
     "blog/html-interview-questions.php (new)",
     "Images/blog/live/html-interview-questions.webp (new)",
@@ -146,7 +146,10 @@
     "blog/frontend-vs-backend-development-which-to-learn-first.php (new, proposed 2027-01-03, comparison/course selection)",
     "Images/blog/live/{is-digital-marketing-a-good-career,frontend-vs-backend-development-which-to-learn-first}.webp (new)",
     "blog.php: 2 new cards",
-    "course/{digital-marketing-seo,frontend-development,backend-development,full-stack-web-development}.php: one contextual link each"
+    "course/{digital-marketing-seo,frontend-development,backend-development,full-stack-web-development}.php: one contextual link each",
+    "blog/n8n-vs-zapier.php: title/meta retargeted (T-011)",
+    "course/digital-marketing-seo.php: meta/OG/Twitter description mentions the live campaign capstone (T-012)",
+    "blog/{digital-marketing-salary-in-india,importance-of-digital-marketing,full-stack-developer-roadmap,backend-developer-roadmap}.php: one contextual link each to the new posts (T-013)"
   ],
   "run5_commit": {
     "branch": "claude/sweet-cray-9be99s",
