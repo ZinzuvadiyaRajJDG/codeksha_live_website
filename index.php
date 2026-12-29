@@ -149,7 +149,7 @@ $ld = [
 <link rel="stylesheet" href="/assets/home2.css?v=<?= $v('assets/home2.css') ?>">
 <link rel="preload" as="image" href="/Images/review1.webp" fetchpriority="high">
 <?php ck_diwali_part('head'); ?>
-<?php require_once __DIR__ . '/inc/christmas/christmas.php'; ck_xmas_head(['loc', 'home2']); /* seasonal theme — switch: inc/christmas/config.php */ ?>
+<?php require_once __DIR__ . '/inc/newyear/newyear.php'; ck_ny_head(['loc', 'home2']); /* seasonal theme — switch: inc/newyear/config.php */ ?>
 <?php foreach ($ld as $block): ?>
 <script type="application/ld+json"><?= json_encode($block, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
 <?php endforeach; ?>
@@ -204,6 +204,7 @@ $ld = [
   <?php ck_diwali_part('hero-decor'); ?>
   <?php require __DIR__ . '/inc/partials/mascot-walker.php'; ?>
 </section>
+<?php ck_ny_stage(); /* New Year countdown — prints nothing when off/expired */ ?>
 
 <div class="ticker-zone" aria-hidden="true">
   <div class="ticker"><div class="track">
