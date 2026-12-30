@@ -94,6 +94,16 @@ Options -Indexes
   # 2d) Common typo: plural /courses/<slug>/ -> singular /course/<slug>/
   RewriteRule ^courses/([a-zA-Z0-9_-]+)/?$ /course/$1/ [R=301,L]
 
+  # 2e) Nearby-town pages merged into the Rajkot and course pages (301)
+  RewriteRule ^it-training-(morbi|gondal|jamnagar|junagadh)/?$ /it-training-rajkot/ [R=301,L]
+  RewriteRule ^web-development-course-wankaner/?$ /course/frontend-development/ [R=301,L]
+  RewriteRule ^full-stack-development-course-jetpur/?$ /course/full-stack-web-development/ [R=301,L]
+  RewriteRule ^digital-marketing-course-(jasdan|surendranagar)/?$ /course/digital-marketing-seo/ [R=301,L]
+  RewriteRule ^graphic-design-course-dhoraji/?$ /course/graphic-design/ [R=301,L]
+  RewriteRule ^ui-ux-design-course-upleta/?$ /course/ui-ux-design/ [R=301,L]
+  RewriteRule ^wordpress-development-course-botad/?$ /course/wordpress-development/ [R=301,L]
+  RewriteRule ^ai-automation-course-limbdi/?$ /course/ai-automation/ [R=301,L]
+
   # Competitor comparison pages: /compare/ and /compare/<slug>/ (data in inc/compare-data.php)
   RewriteRule ^compare$ /compare/ [R=301,L]
   RewriteRule ^compare/$ compare-hub.php [L]

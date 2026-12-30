@@ -558,16 +558,6 @@ $highlights = [
   </div>
 </section>
 
-<?php if ($nearbyLinks !== ''): ?>
-<!-- ============ 10a NEARBY TOWNS ============ -->
-<section class="section" id="nearby" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head reveal"><div><span class="eyebrow">More from Codeksha</span><h2 class="h-sec">Students from <em>nearby towns</em>.</h2></div></div>
-    <div class="chips"><?= $nearbyLinks ?></div>
-  </div>
-</section>
-<?php endif; ?>
-
 <!-- ============ 10b VISIT ============ -->
 <section class="section" id="visit" style="padding-top:0">
   <div class="wrap">
@@ -690,7 +680,7 @@ $highlights = [
       </div>
       <div>
         <h4>Quick links</h4>
-        <ul><li><a href="/about-us/">About Codeksha</a></li><li><a href="#courses">All Courses</a></li><li><a href="#categories">Categories</a></li><li><a href="#stories">Student Reviews</a></li><li><a href="/faqs/">FAQs</a></li><li><a href="#contact">Book a Free Demo</a></li></ul>
+        <ul><li><a href="/about-us/">About Codeksha</a></li><li><a href="/it-training-rajkot/">IT Training in Rajkot</a></li><li><a href="#courses">All Courses</a></li><li><a href="#categories">Categories</a></li><li><a href="#stories">Student Reviews</a></li><li><a href="/faqs/">FAQs</a></li><li><a href="#contact">Book a Free Demo</a></li></ul>
       </div>
       <div>
         <h4>Courses</h4>
@@ -707,14 +697,6 @@ $highlights = [
       </div>
     </div>
 <?php require __DIR__ . '/partials/batch-timings.php'; ?>
-    <div class="foot-towns">
-      <h4>Students from nearby towns</h4>
-      <ul>
-        <?php foreach ($footLinks as $fl): ?>
-        <li><a href="<?= e($fl[0]) ?>"><?= e($fl[1]) ?></a></li>
-        <?php endforeach; ?>
-      </ul>
-    </div>
     <div class="giant" aria-hidden="true">Codeksha<span>.</span></div>
     <div class="foot-bot">
       <span>© 2026 Codeksha. All rights reserved.</span>

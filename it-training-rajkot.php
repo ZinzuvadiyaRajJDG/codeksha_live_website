@@ -220,6 +220,35 @@
       </div>
     </section>
 
+    <!-- STUDENTS FROM OUTSIDE RAJKOT -->
+<?php ob_start(); require __DIR__ . '/inc/partials/batch-timings.php'; ob_end_clean(); /* same $ck_batches as the footer */ ?>
+    <section class="courses-page-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="sub-title">STUDENTS FROM OTHER TOWNS</span>
+          <h2>Coming From <span>Outside Rajkot?</span></h2>
+          <p>All classes are held in person at our Rajkot centre. Plan these three things before you join.</p>
+        </div>
+        <div class="info-card-grid cols-3">
+          <div class="info-card">
+            <div class="info-card-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <h3>Getting Here</h3>
+            <p>A-1110, RK Iconic, Near Sheetal Park, 150 Feet Ring Rd, Rajkot 360006.</p>
+          </div>
+          <div class="info-card">
+            <div class="info-card-icon"><i class="fa-regular fa-clock"></i></div>
+            <h3>Batch Timings</h3>
+            <p>Classes run Monday to Friday. Pick the slot that suits your travel time.<?php foreach ($ck_batches as $ck_bn => $ck_slots): ?><br><strong><?= $ck_bn ?>:</strong> <?= implode(', ', $ck_slots) ?><?php endforeach; ?></p>
+          </div>
+          <div class="info-card">
+            <div class="info-card-icon"><i class="fa-solid fa-circle-play"></i></div>
+            <h3>Free Demo Class</h3>
+            <p>Sit in a class and meet the mentors before you decide. <a href="/book-demo/">Book a free demo</a> or call <a href="tel:+916355559016">+91 63555 59016</a> before you travel.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- RAJKOT FAQ -->
     <section class="faqs-page-section">
       <div class="container">

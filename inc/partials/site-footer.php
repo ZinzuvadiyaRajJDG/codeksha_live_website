@@ -1,6 +1,5 @@
 <?php /* Shared site footer + promo popup — included by every public page.
    Styles: /assets/loc/styles.css (footer) + /assets/home2.css (promo popup). Behaviour: /assets/site.js */ ?>
-<?php require_once __DIR__ . '/../locations.php'; ?>
 <?php $ck_h = static fn ($s): string => htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8'); ?>
     <!-- ============ FOOTER ============ -->
     <footer>
@@ -21,7 +20,7 @@
           </div>
           <div>
             <h4>Quick links</h4>
-            <ul><li><a href="/about-us/">About Codeksha</a></li><li><a href="/courses/">All Courses</a></li><li><a href="/gallery/">Gallery</a></li><li><a href="/blog/">Blog</a></li><li><a href="/college-internship-enquiry/">College Internship</a></li></ul>
+            <ul><li><a href="/about-us/">About Codeksha</a></li><li><a href="/courses/">All Courses</a></li><li><a href="/it-training-rajkot/">IT Training in Rajkot</a></li><li><a href="/gallery/">Gallery</a></li><li><a href="/blog/">Blog</a></li><li><a href="/college-internship-enquiry/">College Internship</a></li></ul>
           </div>
           <div>
             <h4>Get in touch</h4>
@@ -33,14 +32,6 @@
           </div>
         </div>
 <?php require __DIR__ . '/batch-timings.php'; ?>
-        <div class="foot-towns">
-          <h4>Students from nearby towns</h4>
-          <ul>
-            <?php foreach ($CK_LOC as $ck_k => $ck_r): ?>
-            <li><a href="/<?= $ck_h($ck_k) ?>/"><?= $ck_h($CK_FOCUS[$ck_r['focus']]['h1'] . ' for Students from ' . $ck_r['name']) ?></a></li>
-            <?php endforeach; ?>
-          </ul>
-        </div>
         <?php require_once __DIR__ . '/../compare-data.php'; ?>
         <div class="foot-towns foot-compare">
           <h4>Compare Codeksha with other Rajkot institutes</h4>

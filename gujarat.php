@@ -114,13 +114,6 @@ $ldBlocks = [
     ], $faqs)],
 ];
 
-// ---- links to every location page (shown in the footer) -------------------------------
-$footLinks = [];
-foreach ($CK_LOC as $k => $r) {
-    $footLinks[] = ['/' . $k . '/', $CK_FOCUS[$r['focus']]['h1'] . ' for Students from ' . $r['name']];
-}
-$nearbyLinks = ''; // the old chip band above the footer is replaced by the footer block
-
 // ---- render the template, then adapt it to this page's course focus --------------------
 header('Content-Type: text/html; charset=utf-8');
 if (!$indexable) {
